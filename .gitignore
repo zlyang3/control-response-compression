@@ -7,3 +7,4 @@ collected/
 *.npy
 *.pth
 *.ply
+configs/teachers.json
