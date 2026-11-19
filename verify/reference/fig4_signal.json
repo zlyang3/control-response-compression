@@ -1,0 +1,128 @@
+{
+ "HRAvatar|R_vs_S_id": {
+  "n_units": 7,
+  "n_unit_rate": 21,
+  "mean_reduction": 0.06584757401815036,
+  "ci_identity_level": [
+   0.034052879001886076,
+   0.09773146557331412
+  ],
+  "units_better": 6,
+  "strict_wins_unit_rate": 16,
+  "ties_unit_rate": 5
+ },
+ "HRAvatar|R_vs_S_sh": {
+  "n_units": 7,
+  "n_unit_rate": 21,
+  "mean_reduction": 0.12010395277392123,
+  "ci_identity_level": [
+   0.05210315087067633,
+   0.18773585536959622
+  ],
+  "units_better": 6,
+  "strict_wins_unit_rate": 19,
+  "ties_unit_rate": 0
+ },
+ "GaussianAvatars|R_vs_S_id": {
+  "n_units": 7,
+  "n_unit_rate": 21,
+  "mean_reduction": 0.39011962779983034,
+  "ci_identity_level": [
+   0.11573491881975703,
+   0.5948588386301494
+  ],
+  "units_better": 5,
+  "strict_wins_unit_rate": 15,
+  "ties_unit_rate": 6
+ },
+ "GaussianAvatars|R_vs_S_sh": {
+  "n_units": 7,
+  "n_unit_rate": 21,
+  "mean_reduction": 0.6019199271163036,
+  "ci_identity_level": [
+   0.41396035754835864,
+   0.712436332834743
+  ],
+  "units_better": 7,
+  "strict_wins_unit_rate": 20,
+  "ties_unit_rate": 1
+ },
+ "R3DG|R_vs_S_id": {
+  "n_units": 8,
+  "n_unit_rate": 24,
+  "mean_reduction": 0.04482002240779785,
+  "ci_identity_level": [
+   -0.028155851077369006,
+   0.12023094216353966
+  ],
+  "units_better": 6,
+  "strict_wins_unit_rate": 16,
+  "ties_unit_rate": 2
+ },
+ "R3DG|R_vs_S_sh": {
+  "n_units": 8,
+  "n_unit_rate": 24,
+  "mean_reduction": -0.00780531173314404,
+  "ci_identity_level": [
+   -0.04079172129000654,
+   0.02392993176664864
+  ],
+  "units_better": 5,
+  "strict_wins_unit_rate": 17,
+  "ties_unit_rate": 1
+ },
+ "HRAvatar|S_shared_vs_own": {
+  "n_units": 7,
+  "mean_change": 0.10337208007209539,
+  "ci_identity_level": [
+   0.026473330714249118,
+   0.197059746740482
+  ],
+  "units_worse": 6
+ },
+ "HRAvatar|R_shared_vs_own": {
+  "n_units": 7,
+  "mean_change": 0.025279222373750916,
+  "ci_identity_level": [
+   -0.01060228672296104,
+   0.06341554279608155
+  ],
+  "units_worse": 3
+ },
+ "GaussianAvatars|S_shared_vs_own": {
+  "n_units": 7,
+  "mean_change": 0.3783404509616112,
+  "ci_identity_level": [
+   0.07460113612427373,
+   0.9247105007886691
+  ],
+  "units_worse": 7
+ },
+ "GaussianAvatars|R_shared_vs_own": {
+  "n_units": 7,
+  "mean_change": -0.08671667851744154,
+  "ci_identity_level": [
+   -0.2693060159459798,
+   0.014548363117155612
+  ],
+  "units_worse": 3
+ },
+ "R3DG|S_shared_vs_own": {
+  "n_units": 8,
+  "mean_change": 0.006734419053408814,
+  "ci_identity_level": [
+   -0.09122118710798524,
+   0.10263099161193964
+  ],
+  "units_worse": 6
+ },
+ "R3DG|R_shared_vs_own": {
+  "n_units": 8,
+  "mean_change": 0.027403399980494948,
+  "ci_identity_level": [
+   -0.005145232888300886,
+   0.05607791718193274
+  ],
+  "units_worse": 6
+ }
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+configs/paths.json
+outputs/
+collected/
+*.npz
+*.npy
+*.pth
+*.ply

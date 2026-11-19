@@ -1,0 +1,6 @@
+{
+  "third_party": "/path/to/third_party",
+  "data": "/path/to/data",
+  "teachers": "/path/to/teachers",
+  "outputs": "/path/to/outputs"
+}

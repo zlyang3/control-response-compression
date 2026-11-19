@@ -1,0 +1,182 @@
+{
+ "HRAvatar|R_sh_vs_U": {
+  "mean": -0.3843182731556519,
+  "ci": [
+   -0.4167183546136126,
+   -0.3550260386104088
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "HRAvatar|S_sh_vs_U": {
+  "mean": -0.29275297220140806,
+  "ci": [
+   -0.3661121862557745,
+   -0.22235350442186638
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "HRAvatar|R_id_vs_U": {
+  "mean": -0.3967923595201584,
+  "ci": [
+   -0.4337838571710373,
+   -0.35834505081199325
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "HRAvatar|P_vs_U": {
+  "mean": 0.5037403479923969,
+  "ci": [
+   0.44863989808897325,
+   0.5615445185856289
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 7
+ },
+ "HRAvatar|P_L1_vs_U": {
+  "mean": 3.278654859149996,
+  "ci": [
+   2.9193010473075014,
+   3.605824128969377
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   2
+  ],
+  "units_worse": 7
+ },
+ "GaussianAvatars|R_sh_vs_U": {
+  "mean": -0.7719202987080347,
+  "ci": [
+   -0.7997174419689602,
+   -0.7411026013947476
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "GaussianAvatars|S_sh_vs_U": {
+  "mean": -0.30905995958497284,
+  "ci": [
+   -0.48373032271635186,
+   -0.20094748997320916
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "GaussianAvatars|R_id_vs_U": {
+  "mean": -0.7020077279525724,
+  "ci": [
+   -0.8009624193049885,
+   -0.5354539081633918
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "GaussianAvatars|P_vs_U": {
+  "mean": -0.05631240152306331,
+  "ci": [
+   -0.13027325577147222,
+   0.05188066325443374
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 1
+ },
+ "GaussianAvatars|P_L1_vs_U": {
+  "mean": -0.09038876511848304,
+  "ci": [
+   -0.16660358928427482,
+   -0.01678275189655682
+  ],
+  "n_units": 7,
+  "rates_per_unit": [
+   1
+  ],
+  "units_worse": 2
+ },
+ "R3DG|R_sh_vs_U": {
+  "mean": -0.8927085174097228,
+  "ci": [
+   -0.9215726943487406,
+   -0.8611661685871431
+  ],
+  "n_units": 8,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "R3DG|S_sh_vs_U": {
+  "mean": -0.8902082497051731,
+  "ci": [
+   -0.9168294492402908,
+   -0.8631059762595465
+  ],
+  "n_units": 8,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "R3DG|R_id_vs_U": {
+  "mean": -0.8953613934550085,
+  "ci": [
+   -0.9224343526301173,
+   -0.8650401484007448
+  ],
+  "n_units": 8,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 0
+ },
+ "R3DG|P_vs_U": {
+  "mean": 0.9439181600859836,
+  "ci": [
+   0.7283985890384562,
+   1.3107656026315027
+  ],
+  "n_units": 8,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 8
+ },
+ "R3DG|P_L1_vs_U": {
+  "mean": -0.0767793491558289,
+  "ci": [
+   -0.1773250406899517,
+   0.04366570595101049
+  ],
+  "n_units": 8,
+  "rates_per_unit": [
+   3
+  ],
+  "units_worse": 2
+ }
+}

@@ -1,0 +1,36 @@
+name: gs_faceolat
+channels:
+  - pytorch3d
+  - pytorch
+  - nvidia
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pytorch=2.2.*
+  - pytorch-cuda=11.8
+  - torchvision=0.17.0
+  - pytorch3d=0.7.8
+  - numpy<2
+  - plyfile
+  - pillow
+  - scikit-image
+  - natsort
+  - opencv
+  - pyshtools
+  - pip
+  - pip:
+      - chumpy
+      - face-alignment==1.4.1
+      - gdown
+      - iopath
+      - kornia==0.7.3
+      - lpips==0.1.4
+      - loguru==0.7.2
+      - mediapipe==0.10.35
+      - roma==1.5.0
+      - tensorboard
+      - timm==0.6.7
+      - torchfile==0.1.0
+      - yacs==0.1.8
+      - git+https://github.com/patlevin/face-detection-tflite.git@275cc00ba1294ebfbdf7732e06101553cf0bc7c0

@@ -1,0 +1,157 @@
+diff --git a/model/FCGS_model.py b/model/FCGS_model.py
+index d95ce53..f7c6a17 100644
+--- a/model/FCGS_model.py
++++ b/model/FCGS_model.py
+@@ -1,6 +1,7 @@
+ import os.path
+ import time
+ 
++import numpy as np
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as nnf
+@@ -10,7 +11,7 @@ from model.entropy_models import (Entropy_gaussian, Entropy_gaussian_mix_prob_3,
+                                   Entropy_factorized,
+                                   )
+ from model.grid_utils import normalize_xyz, _grid_creater, _grid_encoder, FreqEncoder
+-from model.gpcc_utils import sorted_voxels, sorted_orig_voxels, compress_gaussian_params, decompress_gaussian_params
++from model.gpcc_utils import sorted_voxels, sorted_orig_voxels, compress_gaussian_params, decompress_gaussian_params, voxelize
+ from model.encodings_cuda import (STE_multistep, encoder, decoder,
+                              encoder_gaussian_mixed_chunk, decoder_gaussian_mixed_chunk,
+                              encoder_factorized_chunk, decoder_factorized_chunk,
+@@ -339,6 +340,10 @@ class FCGS(nn.Module):
+ 
+     def compress(self, g_xyz, g_fea, means=None, stds=None, testing=True, root_path='./', chunk_size_list=(), determ_codec=False):
+         c_size_fea, c_size_feq, c_size_geo = chunk_size_list
++        means_np = g_xyz.detach().cpu().numpy().astype(np.float32)
++        voxelized_means, _, _ = voxelize(means=means_np)
++        morton_keys = voxelized_means @ np.power(voxelized_means.max() + 1, np.arange(voxelized_means.shape[1]))
++        morton_indices = np.argsort(morton_keys, axis=0)
+         g_xyz, g_fea = sorted_orig_voxels(g_xyz, g_fea)  # to morton order
+         # doing compression
+         print('Start compressing xyz...')
+@@ -348,6 +353,8 @@ class FCGS(nn.Module):
+         )[-1]['file_size']['total'] * 8 * 1024 * 1024
+         torch.manual_seed(1)
+         shuffled_indices = torch.randperm(g_xyz.size(0))
++        final_order = morton_indices[shuffled_indices.detach().cpu().numpy()]
++        np.save(os.path.join(root_path, 'fcgs_final_order.npy'), final_order.astype(np.int64))
+         g_xyz = g_xyz[shuffled_indices]  # [N_g, 3]
+         g_fea = g_fea[shuffled_indices]  # [N_g, 56]
+         fe, op, sc, ro = torch.split(g_fea, split_size_or_sections=[3 + 45, 1, 3, 4], dim=-1)  # [N_g, x] for each
+diff --git a/submodules/freqencoder/backend.py b/submodules/freqencoder/backend.py
+index 3bd9131..c363f27 100644
+--- a/submodules/freqencoder/backend.py
++++ b/submodules/freqencoder/backend.py
+@@ -4,13 +4,13 @@ from torch.utils.cpp_extension import load
+ _src_path = os.path.dirname(os.path.abspath(__file__))
+ 
+ nvcc_flags = [
+-    '-O3', '-std=c++14',
++    '-O3', '-std=c++17',
+     '-U__CUDA_NO_HALF_OPERATORS__', '-U__CUDA_NO_HALF_CONVERSIONS__', '-U__CUDA_NO_HALF2_OPERATORS__',
+     '-use_fast_math'
+ ]
+ 
+ if os.name == "posix":
+-    c_flags = ['-O3', '-std=c++14']
++    c_flags = ['-O3', '-std=c++17']
+ elif os.name == "nt":
+     c_flags = ['/O2', '/std:c++17']
+ 
+diff --git a/submodules/freqencoder/setup.py b/submodules/freqencoder/setup.py
+index 3eb4af7..c4a5517 100644
+--- a/submodules/freqencoder/setup.py
++++ b/submodules/freqencoder/setup.py
+@@ -5,13 +5,13 @@ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ _src_path = os.path.dirname(os.path.abspath(__file__))
+ 
+ nvcc_flags = [
+-    '-O3', '-std=c++14',
++    '-O3', '-std=c++17',
+     '-U__CUDA_NO_HALF_OPERATORS__', '-U__CUDA_NO_HALF_CONVERSIONS__', '-U__CUDA_NO_HALF2_OPERATORS__',
+     '-use_fast_math'
+ ]
+ 
+ if os.name == "posix":
+-    c_flags = ['-O3', '-std=c++14']
++    c_flags = ['-O3', '-std=c++17']
+ elif os.name == "nt":
+     c_flags = ['/O2', '/std:c++17']
+ 
+diff --git a/submodules/gridcreater/backend.py b/submodules/gridcreater/backend.py
+index 25eabb6..9995159 100644
+--- a/submodules/gridcreater/backend.py
++++ b/submodules/gridcreater/backend.py
+@@ -4,12 +4,12 @@ from torch.utils.cpp_extension import load
+ _src_path = os.path.dirname(os.path.abspath(__file__))
+ 
+ nvcc_flags = [
+-    '-O3', '-std=c++14',
++    '-O3', '-std=c++17',
+     '-U__CUDA_NO_HALF_OPERATORS__', '-U__CUDA_NO_HALF_CONVERSIONS__', '-U__CUDA_NO_HALF2_OPERATORS__',
+ ]
+ 
+ if os.name == "posix":
+-    c_flags = ['-O3', '-std=c++14']
++    c_flags = ['-O3', '-std=c++17']
+ elif os.name == "nt":
+     c_flags = ['/O2', '/std:c++17']
+ 
+diff --git a/submodules/gridcreater/setup.py b/submodules/gridcreater/setup.py
+index 0ff9538..8e6d803 100644
+--- a/submodules/gridcreater/setup.py
++++ b/submodules/gridcreater/setup.py
+@@ -5,12 +5,12 @@ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ _src_path = os.path.dirname(os.path.abspath(__file__))
+ 
+ nvcc_flags = [
+-    '-O3', '-std=c++14',
++    '-O3', '-std=c++17',
+     '-U__CUDA_NO_HALF_OPERATORS__', '-U__CUDA_NO_HALF_CONVERSIONS__', '-U__CUDA_NO_HALF2_OPERATORS__',
+ ]
+ 
+ if os.name == "posix":
+-    c_flags = ['-O3', '-std=c++14']
++    c_flags = ['-O3', '-std=c++17']
+ elif os.name == "nt":
+     c_flags = ['/O2', '/std:c++17']
+ 
+diff --git a/submodules/gridencoder/backend.py b/submodules/gridencoder/backend.py
+index d99acb1..fa7b1f5 100644
+--- a/submodules/gridencoder/backend.py
++++ b/submodules/gridencoder/backend.py
+@@ -4,12 +4,12 @@ from torch.utils.cpp_extension import load
+ _src_path = os.path.dirname(os.path.abspath(__file__))
+ 
+ nvcc_flags = [
+-    '-O3', '-std=c++14',
++    '-O3', '-std=c++17',
+     '-U__CUDA_NO_HALF_OPERATORS__', '-U__CUDA_NO_HALF_CONVERSIONS__', '-U__CUDA_NO_HALF2_OPERATORS__',
+ ]
+ 
+ if os.name == "posix":
+-    c_flags = ['-O3', '-std=c++14']
++    c_flags = ['-O3', '-std=c++17']
+ elif os.name == "nt":
+     c_flags = ['/O2', '/std:c++17']
+ 
+diff --git a/submodules/gridencoder/setup.py b/submodules/gridencoder/setup.py
+index 714bf1c..69028a7 100644
+--- a/submodules/gridencoder/setup.py
++++ b/submodules/gridencoder/setup.py
+@@ -5,12 +5,12 @@ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ _src_path = os.path.dirname(os.path.abspath(__file__))
+ 
+ nvcc_flags = [
+-    '-O3', '-std=c++14',
++    '-O3', '-std=c++17',
+     '-U__CUDA_NO_HALF_OPERATORS__', '-U__CUDA_NO_HALF_CONVERSIONS__', '-U__CUDA_NO_HALF2_OPERATORS__',
+ ]
+ 
+ if os.name == "posix":
+-    c_flags = ['-O3', '-std=c++14']
++    c_flags = ['-O3', '-std=c++17']
+ elif os.name == "nt":
+     c_flags = ['/O2', '/std:c++17']
+ 

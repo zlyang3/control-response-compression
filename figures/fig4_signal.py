@@ -1,0 +1,78 @@
+"""Fig. 3 draft: (a) response vs image sensitivity, per unit, own and shared; (b) transfer cost shared/own for S and R. Pooled over uniform-budget rates. Reads fig2_data.csv."""
+import csv, json, sys
+from collections import defaultdict
+import numpy as np
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
+data, out = sys.argv[1], sys.argv[2]
+plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 0,
+                     'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42})
+INK, INK2, MUTED, GRID = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1'
+C = {'R': '#2a78d6', 'S': '#1baf7a'}
+v = defaultdict(dict)
+for r in csv.DictReader(open(data)): v[(r['asset'], r['unit'], r['rate'])][r['design']] = float(r['resp'])
+ASSETS = [('HRAvatar', 'HRAvatar', 'relighting'), ('GaussianAvatars', 'GaussianAvatars', 'expression'), ('R3DG', 'Relightable scenes', 'relighting')]
+def unit_means(a, f):
+    """identity-level: average the per-rate values within each identity/scene (balanced design: 3 rates each)."""
+    g = defaultdict(list)
+    for kk, e in v.items():
+        if kk[0] == a: g[kk[1]].append(f(e))
+    return np.array([np.mean(x) for x in g.values()]), len(g)
+def boot(x):
+    rng = np.random.default_rng(1711); b = np.array([rng.choice(x, len(x)).mean() for _ in range(20000)]); return np.percentile(b, [2.5, 97.5]).tolist()
+stats = {}
+fig = plt.figure(figsize=(183 / 25.4, 62 / 25.4))
+ga = fig.add_gridspec(1, 1, left=0.17, right=0.49, top=0.74, bottom=0.22); gb = fig.add_gridspec(1, 1, left=0.69, right=0.985, top=0.74, bottom=0.22)
+# a: R/S per unit
+ax = fig.add_subplot(ga[0, 0]); rows = []
+for ai, (a, name, ctrl) in enumerate(ASSETS):
+    for k, lab in [('id', 'own'), ('sh', 'shared')]:
+        rows.append((a, name, ctrl, k, lab))
+for yi, (a, name, ctrl, k, lab) in enumerate(rows):
+    y = len(rows) - 1 - yi - (yi // 2) * 0.5
+    r = np.array([e[f'R_{k}'] / e[f'S_{k}'] for kk, e in v.items() if kk[0] == a])
+    um, nu = unit_means(a, lambda e: 1 - e[f'R_{k}'] / e[f'S_{k}']); m = um.mean(); ci = boot(um)   # identity-level bootstrap
+    stats[f'{a}|R_vs_S_{k}'] = dict(n_units=nu, n_unit_rate=len(r), mean_reduction=float(m), ci_identity_level=ci, units_better=int((um > 1e-12).sum()),
+                                    strict_wins_unit_rate=int((r < 1 - 1e-12).sum()), ties_unit_rate=int((np.abs(r - 1) <= 1e-12).sum()))
+    jit = np.random.default_rng(11 + yi).uniform(-0.16, 0.16, len(r))
+    ax.scatter(r, y + jit, s=7, color=C['R'], alpha=0.35, linewidths=0, zorder=2, marker='o' if k == 'sh' else 'o')
+    ax.plot([1 - ci[1], 1 - ci[0]], [y, y], color=INK2, lw=1.0, zorder=3)
+    ax.scatter([1 - m], [y], s=30, color=C['R'] if k == 'sh' else '#fcfcfb', edgecolors=C['R'], linewidths=1.1, zorder=4)
+    ax.text(1.9, y, f'{m * 100:+.0f}%'.replace('+', '\u2212') if m > 0 else f'+{-m * 100:.0f}%', va='center', ha='right', fontsize=6.5, color=INK)
+    ax.text(-0.02, y, lab, va='center', ha='right', fontsize=6, color=INK2, transform=ax.get_yaxis_transform())
+    if k == 'id': ax.text(-0.02, y + 0.55, name, va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=ax.get_yaxis_transform())
+ax.set_ylim(-1.5, 5.9); ax.set_xscale('log'); ax.set_xlim(0.2, 1.95); ax.axvline(1, color=INK2, lw=0.8, zorder=1); ax.axvspan(1, 1.95, color='#f3f2ee', lw=0, zorder=0)
+ax.xaxis.set_major_locator(FixedLocator([0.3, 0.5, 1, 1.5])); ax.xaxis.set_major_formatter(FixedFormatter(['0.3', '0.5', '1', '1.5'])); ax.xaxis.set_minor_locator(NullLocator())
+for x in [0.3, 0.5, 1.5]: ax.axvline(x, color=GRID, lw=0.5, zorder=0)
+ax.set_yticks([]); [ax.spines[s].set_visible(False) for s in ['top', 'right', 'left']]
+ax.set_xlabel('Response error, R design / S design (log)', color=INK2)
+ax.set_title('Response vs image sensitivity', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=16)
+ax.text(0, 1.03, 'dots: identity or scene × rate; marker: mean; bar: 95% CI over identities or scenes', transform=ax.transAxes, fontsize=6, color=INK2, va='bottom')
+fig.text(0.005, 0.93, 'a', fontsize=9, fontweight='bold', color=INK)
+# b: transfer cost shared / own
+bx = fig.add_subplot(gb[0, 0]); rows = []
+for a, name, ctrl in ASSETS:
+    for q in ['S', 'R']: rows.append((a, name, q))
+for yi, (a, name, q) in enumerate(rows):
+    y = len(rows) - 1 - yi - (yi // 2) * 0.5
+    r = np.array([e[f'{q}_sh'] / e[f'{q}_id'] for kk, e in v.items() if kk[0] == a])
+    um, nu = unit_means(a, lambda e: e[f'{q}_sh'] / e[f'{q}_id'] - 1); m = um.mean(); ci = boot(um)   # identity-level bootstrap
+    stats[f'{a}|{q}_shared_vs_own'] = dict(n_units=nu, mean_change=float(m), ci_identity_level=ci, units_worse=int((um > 1e-12).sum()))
+    jit = np.random.default_rng(31 + yi).uniform(-0.16, 0.16, len(r))
+    bx.scatter(r, y + jit, s=7, color=C[q], alpha=0.35, linewidths=0, zorder=2)
+    bx.plot([1 + ci[0], 1 + ci[1]], [y, y], color=INK2, lw=1.0, zorder=3)
+    bx.scatter([1 + m], [y], s=30, color=C[q], edgecolors='#fcfcfb', linewidths=1.0, zorder=4)
+    bx.text(3.9, y, f'{m * 100:+.0f}%'.replace('-', '\u2212'), va='center', ha='right', fontsize=6.5, color=INK)
+    bx.text(-0.02, y, {'S': 'image (S)', 'R': 'response (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=bx.get_yaxis_transform())
+    if q == 'S': bx.text(-0.02, y + 0.55, name, va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=bx.get_yaxis_transform())
+bx.set_ylim(-1.5, 5.9); bx.set_xscale('log'); bx.set_xlim(0.4, 4.0); bx.axvline(1, color=INK2, lw=0.8, zorder=1); bx.axvspan(1, 4.0, color='#f3f2ee', lw=0, zorder=0)
+bx.xaxis.set_major_locator(FixedLocator([0.5, 1, 2, 3])); bx.xaxis.set_major_formatter(FixedFormatter(['0.5', '1', '2', '3'])); bx.xaxis.set_minor_locator(NullLocator())
+for x in [0.5, 2, 3]: bx.axvline(x, color=GRID, lw=0.5, zorder=0)
+bx.set_yticks([]); [bx.spines[s].set_visible(False) for s in ['top', 'right', 'left']]
+bx.set_xlabel('Response error, shared design / own design (log)', color=INK2)
+bx.set_title('Cost of transferring sensitivities', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=16)
+bx.text(0, 1.03, 'shared: sensitivities measured on other identities or scenes', transform=bx.transAxes, fontsize=6, color=INK2, va='bottom')
+fig.text(0.55, 0.93, 'b', fontsize=9, fontweight='bold', color=INK)
+fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=300); json.dump(stats, open(out + '_summary.json', 'w'), indent=1)
+for k, x in stats.items(): print(k, x)

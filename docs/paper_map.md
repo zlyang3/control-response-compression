@@ -1,0 +1,31 @@
+# Where each result comes from
+
+Experiments write one folder per stage under `outputs/`. The folder names below are the ones used for the paper;
+`verify/` recomputes the paper's schedules and statistics from them.
+
+| Paper item | Experiment stage | Output folder | Analysis |
+|---|---|---|---|
+| Fig. 1b, Fig. 2 (examples) | qualitative renders | `qualitative_fig_20261119/` | `figures/fig1_concept.py`, `figures/fig2_examples.py` |
+| Fig. 3a, Supplementary Tables S1–S3, S13 | HRAvatar 176 bits: calibration, designs, evaluation | `allocation_headroom_h2_20261118/hravatar/{sens,eval}` | `analysis/collect.py` → `analysis/paper_statistics.py` |
+| | HRAvatar 144 / 152 / 208 bits | `rate_tiers_h3_20261118/hravatar` | same |
+| | GaussianAvatars 590 / 708 bits | `allocation_headroom_h2_20261118/ga/{sens,eval}` | same |
+| | GaussianAvatars 472 / 496 bits | `rate_tiers_h3_20261118/ga` | same |
+| | R3DG, stored-tensor groups, all rates | `r3dg_allocation_h4b_20261119/{sens,eval}` | same |
+| Fig. 3b (headroom) | local search on three HRAvatar identities | `allocation_headroom_h2_20261118/hravatar/oracle` | `figures/fig3_allocation.py` |
+| Fig. 4 | as Fig. 3a | | `analysis/paper_statistics.py` (`r_vs_s`, `shared_cost`) |
+| Fig. 5a,b | FC-GS placement (HRAvatar, 144 / 208 bits with 8 / 12-bit dynamics) | `fcgs_placement_h5_20261118/hravatar` | `figures/fig5_rates.py` |
+| Fig. 5c | codec-heuristic rate (152 / 496 / 552 bits) | `rate_tiers_h3_*`, `r3dg_allocation_h4b_*` (`bH`) | `analysis/paper_statistics.py` (`heuristic`) |
+| Fig. 6a,b | R3DG under one merged and stored-tensor grouping | `r3dg_allocation_h4_20261118`, `r3dg_allocation_h4b_20261119` | `figures/fig6_r3dg.py` |
+| Fig. 6c, Supplementary Table S11 | re-traced visibility (three scenes, 660 bits) | `r3dg_allocation_h4_20261118/retrace` | `figures/fig6_r3dg.py` |
+| Supplementary S5 (stability) | leave-one-identity-out on calibration data | `allocation_headroom_h2_20261118/sens_stability_posthoc.json` | `analysis/sensitivity_stability.py` |
+| Supplementary S6 (multi-control) | HRAvatar 176 bits, mixed sensitivities | `multicontrol_h6_20261118/hravatar` | `analysis/paper_statistics.py` |
+| Supplementary S8 (LPIPS) | rendered with the rate stages | `rate_tiers_h3_*` | `tables/supplement_tables.py` |
+| Supplementary S11 (FC-GS checkpoint) | FC-GS sweep on development identities | (pre-existing comparison) | — |
+
+## Verification status
+
+| Check | Command | Result |
+|---|---|---|
+| All 847 schedules and 1,064 sensitivities, three asset families | `python verify/reproduce_designs.py <outputs>` | identical |
+| All 99 pooled means and intervals in Figs. 3–5 and Table S13 | `python analysis/collect.py <outputs> coll && python analysis/paper_statistics.py coll s.json && python verify/reproduce_statistics.py s.json` | identical |
+| Re-rendering a sample of evaluations with the cleaned pipeline | `verify/rerender_sample.sh` | pending (pipeline port in progress) |
