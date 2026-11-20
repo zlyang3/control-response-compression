@@ -13,14 +13,14 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 | | R3DG, stored-tensor groups, all rates | `r3dg_allocation_h4b_20261119/{sens,eval}` | same |
 | Fig. 3b (headroom) | local search on three HRAvatar identities | `allocation_headroom_h2_20261118/hravatar/oracle` | `figures/fig3_allocation.py` |
 | Fig. 4 | as Fig. 3a | | `analysis/paper_statistics.py` (`r_vs_s`, `shared_cost`) |
-| Fig. 5a,b | FC-GS placement (HRAvatar, 144 / 208 bits with 8 / 12-bit dynamics) | `fcgs_placement_h5_20261118/hravatar` | `figures/fig5_rates.py` |
+| Fig. 5a,b | GSCodec designs at 144 / 176 / 208 bits (dynamic 8 / 10 / 12 bits) and FC-GS at the same three levels | `fcgs_placement_h5_20261118/hravatar`, `hr_fcgs_multiview_mid_20261112`, `hr_fcgs_endpoints_20261112` | `experiments/hravatar.py evaluate --rate t144 --dynamic-bits 8` etc.; `experiments/fcgs.py evaluate --level low|middle|high`; `figures/fig5_rates.py` |
 | Fig. 5c | codec-heuristic rate (152 / 496 / 552 bits) | `rate_tiers_h3_*`, `r3dg_allocation_h4b_*` (`bH`) | `analysis/paper_statistics.py` (`heuristic`) |
 | Fig. 6a,b | R3DG under one merged and stored-tensor grouping | `r3dg_allocation_h4_20261118`, `r3dg_allocation_h4b_20261119` | `figures/fig6_r3dg.py` |
 | Fig. 6c, Supplementary Table S11 | re-traced visibility (three scenes, 660 bits) | `r3dg_allocation_h4_20261118/retrace` | `figures/fig6_r3dg.py` |
 | Supplementary S5 (stability) | leave-one-identity-out on calibration data | `allocation_headroom_h2_20261118/sens_stability_posthoc.json` | `analysis/sensitivity_stability.py` |
 | Supplementary S6 (multi-control) | HRAvatar 176 bits, mixed sensitivities | `multicontrol_h6_20261118/hravatar` | `analysis/paper_statistics.py` |
 | Supplementary S8 (LPIPS) | rendered with the rate stages | `rate_tiers_h3_*` | `tables/supplement_tables.py` |
-| Supplementary S11 (FC-GS checkpoint) | FC-GS sweep on development identities | (pre-existing comparison) | — |
+| Supplementary S11, Table S15 (FC-GS checkpoint) | FC-GS checkpoint sweep on development identities, 12-bit sidecars | `hr_fcgs_native_development_20261112` | `experiments/fcgs.py sweep justin nf_02 person_0004` |
 
 ## Verification status
 
@@ -32,6 +32,7 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 | HRAvatar back-end: error table and 176-bit U / R_sh evaluation of nf_03 | `python verify/rerender_hravatar.py <outputs> nf_03` | identical (0.0 relative difference) |
 | GaussianAvatars back-end: 10-bit error table and 590-bit U / R_sh evaluation of nf_03 | `python verify/rerender_gaussianavatars.py <outputs> nf_03` | identical |
 | R3DG back-end: error table and 660-bit U / R_sh evaluation of jugs (stored visibility) | `python verify/rerender_r3dg.py <outputs> jugs` | identical |
+| FC-GS: re-encoded bitstream and Gaussian order of nf_03; low / middle / high packets decoded and rendered at five yaws | `python verify/rerender_fcgs.py <outputs> <legacy artifacts> nf_03 --encode` | bitstream identical; metrics within 2.2e-9 relative (original renders used an earlier render script) |
 
 The driver stages map to the original output folders as follows: HRAvatar `calibrate` = `.../hravatar/sens`,
 `design` + `evaluate --rate t176` = `.../hravatar/eval`, other rates = `rate_tiers_h3_20261118/hravatar`,

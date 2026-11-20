@@ -11,6 +11,7 @@ at the commits below into one folder and point `third_party` in `configs/paths.j
 | `FCGS` | https://github.com/YihangChen-ee/FCGS | `31e59a4` | `patches/fcgs.patch` |
 | `Relightable3DGaussian` | https://github.com/NJU-3DV/Relightable3DGaussian | `a102f14` | none |
 | `INSTA` | https://github.com/Zielon/INSTA | `3982701` | none (data only) |
+| `mpeg-pcc-tmc13` | https://github.com/MPEGGroup/mpeg-pcc-tmc13 | `a3d15c5` | none (G-PCC geometry codec used by FC-GS; build `build/tmc3/tmc3`) |
 
 ```bash
 git clone https://github.com/Pixel-Talk/HRAvatar && git -C HRAvatar checkout 2230ce1
@@ -18,9 +19,10 @@ git clone https://github.com/ShenhanQian/GaussianAvatars && git -C GaussianAvata
 git clone https://github.com/JasonLSC/GSCodec_Studio && git -C GSCodec_Studio checkout 810ee4a
 git clone https://github.com/YihangChen-ee/FCGS && git -C FCGS checkout 31e59a4 && git -C FCGS apply ../control-response-compression/third_party/patches/fcgs.patch
 git clone --recursive https://github.com/NJU-3DV/Relightable3DGaussian && git -C Relightable3DGaussian checkout a102f14
+git clone https://github.com/MPEGGroup/mpeg-pcc-tmc13 && git -C mpeg-pcc-tmc13 checkout a3d15c5
 ```
 
-Build each repository's CUDA extensions as its own README describes.
+Build each repository's CUDA extensions as its own README describes. FC-GS runs in its own environment (Python 3.7, PyTorch 1.12, as in its README, with the official checkpoints in `FCGS/checkpoints/`); point `CRC_FCGS_PYTHON` at that environment's python.
 
 ## Patches
 

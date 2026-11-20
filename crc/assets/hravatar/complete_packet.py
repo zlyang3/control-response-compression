@@ -21,6 +21,7 @@ from .dynamic_packet import packet_summary as dynamic_packet_summary
 from .dynamic_packet import read_packet as read_dynamic_packet
 from .repack import reconstruct_f_dc_from_raw_albedo, write_geometry_ply
 from crc.codecs import gscodec
+from . import fcgs_packet
 
 GSCODEC_PTQ_SCHEMA = gscodec.SCHEMA
 DATA_PREFIXES: dict[str, str] = {}   # set by crc.assets.hravatar.backend: original data prefix -> local data folder
@@ -47,6 +48,12 @@ STATIC_DISPATCH = {
         "packet_files": lambda d: [d / gscodec.METADATA, d / gscodec.PAYLOAD],
         "read": gscodec.read_static_packet,
         "summary": _gscodec_summary,
+    },
+    fcgs_packet.SCHEMA: {   # FC-GS geometry + uniform material attributes (external-codec comparison)
+        "files": (fcgs_packet.METADATA_NAME,),
+        "packet_files": fcgs_packet.packet_files,
+        "read": fcgs_packet.read_packet,
+        "summary": fcgs_packet.packet_summary,
     },
 }
 
@@ -271,7 +278,7 @@ def build_packet(
         "attribute_scalars": scalar_attrs,
         "dynamic": dynamic_packet_summary(dynamic_packet_dir, dynamic_metadata),
         "static": static_summary,
-        "derived_fields": {"f_dc": "RGB2SH(sigmoid(decoded albedo))"},
+        "derived_fields": {} if static_schema == fcgs_packet.SCHEMA else {"f_dc": "RGB2SH(sigmoid(decoded albedo))"},
         "excluded": {
             "source_checkpoint": str(source_saved),
             "encoder_side_source_copies": ["source_copy/point_cloud.ply", "source_copy/attributes_params.pth"],

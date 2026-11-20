@@ -64,6 +64,7 @@ python experiments/hravatar.py headroom biden marcel nf_01
 python experiments/gaussianavatars.py calibrate|design|evaluate <identities> [--rate b8|bH|b10|b12]
 python experiments/r3dg.py calibrate <scenes> [--grouping stored|merged]; python experiments/r3dg.py design; python experiments/r3dg.py evaluate <scenes>
 python experiments/r3dg.py retrace hotdog air_baloons chair --grouping merged
+CRC_FCGS_PYTHON=<FC-GS env python> python experiments/fcgs.py encode|evaluate <identities> [--level low|middle|high]
 ```
 
 Data preparation and teacher training are described in `preprocessing/README.md`; which stage produces which figure
@@ -75,8 +76,8 @@ or table is listed in `docs/paper_map.md`.
   from stored results (`verify/reproduce_designs.py`, `verify/reproduce_statistics.py`).
 - The three asset back-ends were re-run on the GPU against stored results: error tables and rendered evaluation
   metrics are bit-identical for HRAvatar, GaussianAvatars and R3DG (`verify/rerender_*.py`).
-- The FC-GS comparison (Fig. 5a,b; Supplementary S11) uses the patched FC-GS checkpoint evaluation of the original
-  study; its adapter is not yet part of this repository.
+- The FC-GS comparison (Fig. 5a,b; Supplementary S11) is in `experiments/fcgs.py` (FC-GS geometry, uniform material and
+  dynamic attributes in FC-GS decoder order); see `verify/rerender_fcgs.py`.
 
 ## Citation
 
