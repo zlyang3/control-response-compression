@@ -1,6 +1,7 @@
 """Scores for the new Extended Data examples (same rules as score_pairs.py)."""
 import numpy as np, json
-Q = '/media/ubuntu3/data1/YZL/RePAC/outputs/qualitative_fig_20261119/'
+import sys
+Q = sys.argv[1].rstrip('/') + '/'   # usage: score_pairs2.py <results root>/qualitative_fig_20261119
 D = ['U', 'P', 'S_sh', 'R_sh']; out = {}
 for s in ['person_0000', 'yufeng']:
     z = np.load(Q + f'hr2_{s}/renders.npz'); f = lambda k: z[k].astype(np.float64); rows = []
