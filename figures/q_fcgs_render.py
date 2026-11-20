@@ -5,7 +5,7 @@ evaluation frames and lights at yaw 0. Run from the control-response-compression
 import json, shutil, sys
 from pathlib import Path
 import numpy as np
-REPO = Path('.'); sys.path[:0] = [str(REPO), str(REPO / 'experiments')]
+REPO = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(REPO), str(REPO / 'experiments')]
 from crc.assets.hravatar.backend import HRAvatar
 from crc.assets.hravatar import fcgs_packet
 from crc.protocol import HRAVATAR as P
