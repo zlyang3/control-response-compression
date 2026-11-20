@@ -9,6 +9,18 @@ data, h1, out = sys.argv[1], sys.argv[2], sys.argv[3]
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
                      'xtick.major.size': 2.5, 'ytick.major.size': 0, 'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42, 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic', 'mathtext.bf': 'Liberation Sans:bold'})
 INK, INK2, MUTED, GRID = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1'
+
+
+def better(ax, where='left', text='better'):
+    """Grey cue for the favourable direction, inside the axes along the bottom edge."""
+    kw = dict(transform=ax.transAxes, fontsize=6.3, color='#52514e', va='bottom', zorder=6)
+    if where == 'left':
+        ax.text(0.015, 0.02, '← ' + text, ha='left', **kw)
+    elif where == 'right':
+        ax.text(0.985, 0.02, text + ' →', ha='right', **kw)
+    elif where == 'down-left':
+        ax.annotate(text, xy=(0.04, 0.05), xytext=(0.17, 0.17), xycoords='axes fraction', textcoords='axes fraction', fontsize=6.3,
+                    color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'R': '#2a78d6', 'P': '#eb6834', 'S': '#1baf7a'}          # categorical slots 1-3, validated all-pairs (light)
 ROWS = [('P_L1', 'Parameter fidelity:\nraw L1 (P$_{L1}$)', 'P', 'D'), ('P', 'Parameter fidelity:\nnormalized MSE (P)', 'P', 's'),
         ('S_sh', 'Source-view image\nsensitivity (S)', 'S', 'o'), ('R_sh', 'Control-response\nsensitivity (R)', 'R', 'o')]
@@ -31,7 +43,7 @@ for ci, (a, title, ctrl, rates) in enumerate(ASSETS):
         ax.scatter([m], [y], s=34, color=C[fam], edgecolors='#fcfcfb', linewidths=1.0, marker=mk, zorder=4)
         ax.annotate(f'{(m - 1) * 100:+.0f}%'.replace('-', '−'), (m, y), xytext=(0, 10), textcoords='offset points', ha='center', va='bottom', fontsize=6.5, color=INK, zorder=6, bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.85))
     ax.set_xscale('log'); ax.set_xlim(0.02, 12); ax.set_ylim(-0.7, len(ROWS) - 0.35)
-    ax.axvline(1, color=INK2, lw=0.8, zorder=1); ax.axvspan(1, 12, color='#f3f2ee', zorder=0, lw=0)
+    ax.axvline(1, color=INK2, lw=0.8, zorder=1); ax.axvspan(1, 12, color='#f3f2ee', zorder=0, lw=0); better(ax, 'left')
     ax.xaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1, 3, 10])); ax.xaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1', '3', '10'])); ax.xaxis.set_minor_locator(NullLocator())
     for x in [0.1, 0.3, 3, 10]: ax.axvline(x, color=GRID, lw=0.5, zorder=0)
     ax.set_yticks(range(len(ROWS))); ax.set_yticklabels([r[1] for r in ROWS[::-1]] if ci == 0 else [])
@@ -49,7 +61,7 @@ for yi, (d, fam, mk, filled) in enumerate(BR):
     axb.barh(y, m, height=0.55, color=C[fam] if filled else '#fcfcfb', edgecolor=C[fam], linewidth=1.0, zorder=2)
     axb.scatter(c, [y] * len(c), s=8, color=INK2, zorder=3, linewidths=0)
     axb.text(165, y, f'{m:.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6.5, color=INK)
-axb.axvline(0, color=INK2, lw=0.8); axb.axvline(100, color=MUTED, lw=0.6, ls=(0, (2, 2)))
+axb.axvline(0, color=INK2, lw=0.8); better(axb, 'right'); axb.axvline(100, color=MUTED, lw=0.6, ls=(0, (2, 2)))
 axb.set_xlim(-125, 168); axb.set_ylim(-0.7, len(BR) - 0.35); axb.set_yticks(range(len(BR)))
 axb.set_yticklabels(['R, own', 'R, shared', 'S, own', 'S, shared', 'P'][::1][::-1][::-1])
 axb.set_yticklabels([b[0].replace('_sh', ', shared').replace('_id', ', own') for b in BR][::-1]); axb.tick_params(axis='y', pad=2)

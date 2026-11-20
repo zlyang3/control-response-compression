@@ -9,6 +9,18 @@ cdata, out = sys.argv[1], sys.argv[2]
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 2.5,
                      'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#52514e', 'pdf.fonttype': 42, 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic', 'mathtext.bf': 'Liberation Sans:bold'})
 INK, INK2, MUTED, GRID = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1'
+
+
+def better(ax, where='left', text='better'):
+    """Grey cue for the favourable direction, inside the axes along the bottom edge."""
+    kw = dict(transform=ax.transAxes, fontsize=6.3, color='#52514e', va='bottom', zorder=6)
+    if where == 'left':
+        ax.text(0.015, 0.02, '← ' + text, ha='left', **kw)
+    elif where == 'right':
+        ax.text(0.985, 0.02, text + ' →', ha='right', **kw)
+    elif where == 'down-left':
+        ax.annotate(text, xy=(0.04, 0.05), xytext=(0.17, 0.17), xycoords='axes fraction', textcoords='axes fraction', fontsize=6.3,
+                    color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'R': '#2a78d6', 'S': '#1baf7a', 'U': '#8a8984', 'F': '#0b0b0b'}
 APOS = '’'
 # MAE x1e3 (expression response, relighting response). Low/high: H5 (manuscript tier settings); middle: H2' (= manuscript middle GSCodec row). FC-GS: manuscript rows.
@@ -31,7 +43,7 @@ for pi, (mi, ttl) in enumerate([(1, 'Relighting response'), (0, 'Expression resp
         xs = [FMB[t] if n == 'FCGS' else MB[t] for t in TIERS]; ys = [T[n][t][mi] for t in TIERS]
         ax.plot(xs, ys, color=col, lw=1.2 if n != 'R_id' else 1.0, ls=ls, zorder=3)
         ax.scatter(xs, ys, s=18, marker=mk, color=col if filled else '#fcfcfb', edgecolors='#fcfcfb' if filled else col, linewidths=0.8 if filled else 1.0, zorder=4)
-    ax.set_yscale('log'); ax.set_ylim(0.025, 1.8); ax.set_xlim(43, 71)
+    ax.set_yscale('log'); ax.set_ylim(0.025, 1.8); ax.set_xlim(43, 71); better(ax, 'down-left')
     ax.yaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1])); ax.yaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1'])); ax.yaxis.set_minor_locator(NullLocator())
     ax.set_xticks([46, 57, 69])
     for yv in [0.03, 0.1, 0.3, 1]: ax.axhline(yv, color=GRID, lw=0.5, zorder=0)
@@ -60,14 +72,14 @@ for yi, (a, q) in enumerate(rows):
     cx.text(-0.02, y, {'S': 'image (S)', 'R': 'response (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=cx.get_yaxis_transform())
     if q == 'S':
         cx.text(-0.02, y + 0.55, 'Relightable scenes' if a == 'R3DG' else a, va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=cx.get_yaxis_transform())
-cx.set_ylim(-1.5, 5.9); cx.set_xscale('log'); cx.set_xlim(0.15, 3.7); cx.axvline(1, color=INK2, lw=0.8); cx.axvspan(1, 3.7, color='#f3f2ee', lw=0, zorder=0)
+cx.set_ylim(-2.1, 5.9); cx.set_xscale('log'); cx.set_xlim(0.15, 3.7); cx.axvline(1, color=INK2, lw=0.8); cx.axvspan(1, 3.7, color='#f3f2ee', lw=0, zorder=0); better(cx, 'left')
 cx.xaxis.set_major_locator(FixedLocator([0.2, 0.5, 1, 2])); cx.xaxis.set_major_formatter(FixedFormatter(['0.2', '0.5', '1', '2'])); cx.xaxis.set_minor_locator(NullLocator())
 for xv in [0.2, 0.5, 2]: cx.axvline(xv, color=GRID, lw=0.5, zorder=0)
 cx.set_yticks([])
 for s in ['top', 'right', 'left']: cx.spines[s].set_visible(False)
-cx.set_xlabel('Response error / codec default heuristic (log)', color=INK2)
-cx.set_title(f'Against the codec{APOS}s own heuristic', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=12)
-cx.text(0, 1.03, f'at the heuristic{APOS}s rate, shared sensitivities, 95% CI', transform=cx.transAxes, fontsize=6, color=INK2, va='bottom')
+cx.set_xlabel('Response error / codec default rule (log)', color=INK2)
+cx.set_title(f'Against the codec{APOS}s default rule', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=12)
+cx.text(0, 1.03, f'at the default rule{APOS}s storage, shared sensitivities, 95% CI', transform=cx.transAxes, fontsize=6, color=INK2, va='bottom')
 fig.text(0.545, 0.93, 'c', fontsize=9, fontweight='bold', color=INK)
 fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=300); json.dump(stats, open(out + '_summary.json', 'w'), indent=1)
 for k, x in stats.items(): print(k, x)

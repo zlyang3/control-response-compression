@@ -9,6 +9,18 @@ data, out = sys.argv[1], sys.argv[2]
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 0,
                      'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42})
 INK, INK2, MUTED, GRID, SH = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1', '#f3f2ee'
+
+
+def better(ax, where='left', text='better'):
+    """Grey cue for the favourable direction, inside the axes along the bottom edge."""
+    kw = dict(transform=ax.transAxes, fontsize=6.3, color='#52514e', va='bottom', zorder=6)
+    if where == 'left':
+        ax.text(0.015, 0.02, '← ' + text, ha='left', **kw)
+    elif where == 'right':
+        ax.text(0.985, 0.02, text + ' →', ha='right', **kw)
+    elif where == 'down-left':
+        ax.annotate(text, xy=(0.04, 0.05), xytext=(0.17, 0.17), xycoords='axes fraction', textcoords='axes fraction', fontsize=6.3,
+                    color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'R': '#2a78d6', 'S': '#1baf7a'}
 v = defaultdict(dict)
 for r in csv.DictReader(open(data)): v[(r['set'], r['unit'], r['tier'])][r['design']] = float(r['resp'])
@@ -22,7 +34,7 @@ stats = {}
 fig = plt.figure(figsize=(183 / 25.4, 64 / 25.4))
 G = [fig.add_gridspec(1, 1, left=l, right=r, top=0.72, bottom=0.21) for l, r in [(0.085, 0.33), (0.47, 0.66), (0.80, 0.985)]]
 # a
-ax = fig.add_subplot(G[0][0, 0]); rows = [('b8', 'U', '528 bits'), ('b10', 'U', '660'), ('b12', 'U', '792'), ('bH', 'H', '552, vs heuristic')]
+ax = fig.add_subplot(G[0][0, 0]); rows = [('b8', 'U', '528 bits'), ('b10', 'U', '660'), ('b12', 'U', '792'), ('bH', 'H', '552')]
 for yi, (t, base, lab) in enumerate(rows):
     y = len(rows) - 1 - yi
     for gi, (g, filled, dy) in enumerate([('merged', False, 0.17), ('native', True, -0.17)]):
@@ -34,7 +46,7 @@ for yi, (t, base, lab) in enumerate(rows):
         ax.text(9.5, y + dy, f'{(m - 1) * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6, color=INK)
     ax.text(-0.02, y, t if base == 'U' else 'bH', va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=ax.get_yaxis_transform())
     ax.text(-0.02, y - 0.32, lab, va='center', ha='right', fontsize=5.5, color=INK2, transform=ax.get_yaxis_transform())
-ax.set_xscale('log'); ax.set_xlim(0.02, 10); ax.set_ylim(-0.6, 3.6); ax.axvline(1, color=INK2, lw=0.8); ax.axvspan(1, 10, color=SH, lw=0, zorder=0)
+ax.set_xscale('log'); ax.set_xlim(0.02, 10); ax.set_ylim(-0.95, 3.6); ax.axvline(1, color=INK2, lw=0.8); ax.axvspan(1, 10, color=SH, lw=0, zorder=0); better(ax, 'left')
 ax.xaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1, 3])); ax.xaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1', '3'])); ax.xaxis.set_minor_locator(NullLocator())
 for x in [0.03, 0.1, 0.3, 3]: ax.axvline(x, color=GRID, lw=0.5, zorder=0)
 style(ax); ax.set_xlabel('R design / baseline (log)', color=INK2)
@@ -54,7 +66,7 @@ for yi, (g, filled, lab) in enumerate([('merged', False, 'one group'), ('native'
     bx.scatter([1 - m], [y], s=26, color=C['R'] if filled else '#fcfcfb', edgecolors=C['R'], linewidths=1.0, zorder=4)
     bx.text(1.95, y, f'{-m * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6, color=INK)
     bx.text(-0.02, y, lab, va='center', ha='right', fontsize=6, color=INK2, transform=bx.get_yaxis_transform())
-bx.set_xscale('log'); bx.set_xlim(0.45, 2.0); bx.set_ylim(-0.6, 1.6); bx.axvline(1, color=INK2, lw=0.8); bx.axvspan(1, 2.0, color=SH, lw=0, zorder=0)
+bx.set_xscale('log'); bx.set_xlim(0.45, 2.0); bx.set_ylim(-0.95, 1.6); bx.axvline(1, color=INK2, lw=0.8); bx.axvspan(1, 2.0, color=SH, lw=0, zorder=0); better(bx, 'left', 'favours R'); better(bx, 'right', 'favours S')
 bx.xaxis.set_major_locator(FixedLocator([0.5, 1, 1.5])); bx.xaxis.set_major_formatter(FixedFormatter(['0.5', '1', '1.5'])); bx.xaxis.set_minor_locator(NullLocator())
 style(bx); bx.set_xlabel('R design / S design (log)', color=INK2)
 bx.set_title('Response vs image', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=24)
@@ -72,7 +84,7 @@ for yi, (s, q) in enumerate(rows):
     cx.scatter([rt], [y], s=22, color='#fcfcfb', edgecolors=C[q], linewidths=1.0, zorder=3)
     cx.text(-0.02, y, {'S': 'image (S)', 'R': 'response (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=cx.get_yaxis_transform())
     if q == 'S': cx.text(-0.02, y + 0.55, s.replace('_', ' '), va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=cx.get_yaxis_transform())
-cx.set_xscale('log'); cx.set_xlim(0.03, 1.05); cx.set_ylim(-1.6, 5.9); cx.axvline(1, color=INK2, lw=0.8)
+cx.set_xscale('log'); cx.set_xlim(0.03, 1.05); cx.set_ylim(-1.6, 5.9); cx.axvline(1, color=INK2, lw=0.8); better(cx, 'left')
 cx.xaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1])); cx.xaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1'])); cx.xaxis.set_minor_locator(NullLocator())
 for x in [0.1, 0.3]: cx.axvline(x, color=GRID, lw=0.5, zorder=0)
 style(cx); cx.set_xlabel('Design / uniform bits (log)', color=INK2)

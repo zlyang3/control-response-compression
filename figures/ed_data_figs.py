@@ -23,8 +23,20 @@ plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'pdf.font
                      'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#52514e',
                      'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic'})
 INK, INK2, GRID = '#0b0b0b', '#52514e', '#e6e5e1'
+
+
+def better(ax, where='left', text='better'):
+    """Grey cue for the favourable direction, inside the axes along the bottom edge."""
+    kw = dict(transform=ax.transAxes, fontsize=6.3, color='#52514e', va='bottom', zorder=6)
+    if where == 'left':
+        ax.text(0.015, 0.02, '← ' + text, ha='left', **kw)
+    elif where == 'right':
+        ax.text(0.985, 0.02, text + ' →', ha='right', **kw)
+    elif where == 'down-left':
+        ax.annotate(text, xy=(0.04, 0.05), xytext=(0.17, 0.17), xycoords='axes fraction', textcoords='axes fraction', fontsize=6.3,
+                    color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'U': '#8a8984', 'H': '#0b0b0b', 'P': '#eb6834', 'S_sh': '#1baf7a', 'R_sh': '#2a78d6'}
-LAB = {'U': 'uniform bits', 'H': 'codec heuristic', 'P': 'parameter fidelity (P)', 'S_sh': 'image-guided (S)', 'R_sh': 'response-guided (R)'}
+LAB = {'U': 'uniform bits', 'H': 'codec default rule', 'P': 'parameter fidelity (P)', 'S_sh': 'image-guided (S)', 'R_sh': 'response-guided (R)'}
 ASSETS = [('HRAvatar', 'HRAvatar', 'relighting response'), ('GaussianAvatars', 'GaussianAvatars', 'expression response'),
           ('R3DG', 'Relightable scenes', 'relighting response')]
 BUDGET = {'HRAvatar': {'144': 144, '176': 176, '208': 208}, 'GaussianAvatars': {'b8': 472, 'b10': 590, 'b12': 708},
@@ -61,7 +73,7 @@ for i, (a, name, ctrl) in enumerate(ASSETS):
         ax.plot(xs, ys, '-o', color=C[d], ms=3.2, lw=1.2, label=LAB[d], zorder=3)
     hv = [e['H'] for (aa, u), e in heur.items() if aa == a]
     ax.plot([HBUD[a]], [np.mean(hv) * 1e4], 's', color=C['H'], ms=4, label=LAB['H'], zorder=4)
-    ax.set_yscale('log'); ax.set_xticks(list(BUDGET[a].values()) + [HBUD[a]])
+    ax.set_yscale('log'); ax.set_xticks(list(BUDGET[a].values()) + [HBUD[a]]); better(ax, 'down-left')
     ax.tick_params(axis='x', labelsize=5.8); ax.grid(axis='y', color=GRID, lw=0.5, which='both'); ax.set_axisbelow(True)
     ax.set_xlabel('Bits per Gaussian', color=INK2); ax.set_ylabel(r'Response MAE ($\times10^{-4}$)' if i == 0 else '', color=INK2)
     ax.set_title(name, fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=12)
@@ -97,7 +109,7 @@ for i, a in enumerate(['HRAvatar', 'GaussianAvatars']):
         ax.fill_between(xs, lo, hi, color=C[d], alpha=0.12, lw=0); ax.plot(xs, m, '-o', color=C[d], ms=3, lw=1.2, label=LAB[d])
     ax.axhline(1, color=INK2, lw=0.8); ax.set_yscale('log'); ax.set_xticks(xs)
     ax.set_yticks([0.2, 0.5, 1, 2]); ax.set_yticklabels(['0.2', '0.5', '1', '2']); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax.set_xlabel('Camera yaw (degrees)', color=INK2); ax.set_ylabel('Error / uniform bits' if i == 0 else '', color=INK2)
+    ax.set_xlabel('Camera yaw (degrees)', color=INK2); ax.set_ylabel('Error / uniform bits (lower is better)' if i == 0 else '', color=INK2)
     ax.set_title(a, fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=12)
     ax.text(0, 1.03, '176 bits, relighting' if a == 'HRAvatar' else '590 bits, expression', transform=ax.transAxes, fontsize=6, color=INK2)
     letter(fig, 0.005 + i * 0.5, 0.97, 'ab'[i])

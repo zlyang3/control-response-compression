@@ -9,6 +9,18 @@ data, out = sys.argv[1], sys.argv[2]
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 0,
                      'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42})
 INK, INK2, MUTED, GRID = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1'
+
+
+def better(ax, where='left', text='better'):
+    """Grey cue for the favourable direction, inside the axes along the bottom edge."""
+    kw = dict(transform=ax.transAxes, fontsize=6.3, color='#52514e', va='bottom', zorder=6)
+    if where == 'left':
+        ax.text(0.015, 0.02, '← ' + text, ha='left', **kw)
+    elif where == 'right':
+        ax.text(0.985, 0.02, text + ' →', ha='right', **kw)
+    elif where == 'down-left':
+        ax.annotate(text, xy=(0.04, 0.05), xytext=(0.17, 0.17), xycoords='axes fraction', textcoords='axes fraction', fontsize=6.3,
+                    color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'R': '#2a78d6', 'S': '#1baf7a'}
 v = defaultdict(dict)
 for r in csv.DictReader(open(data)): v[(r['asset'], r['unit'], r['rate'])][r['design']] = float(r['resp'])
@@ -42,7 +54,7 @@ for yi, (a, name, ctrl, k, lab) in enumerate(rows):
     ax.text(1.9, y, f'{m * 100:+.0f}%'.replace('+', '\u2212') if m > 0 else f'+{-m * 100:.0f}%', va='center', ha='right', fontsize=6.5, color=INK)
     ax.text(-0.02, y, lab, va='center', ha='right', fontsize=6, color=INK2, transform=ax.get_yaxis_transform())
     if k == 'id': ax.text(-0.02, y + 0.55, name, va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=ax.get_yaxis_transform())
-ax.set_ylim(-1.5, 5.9); ax.set_xscale('log'); ax.set_xlim(0.2, 1.95); ax.axvline(1, color=INK2, lw=0.8, zorder=1); ax.axvspan(1, 1.95, color='#f3f2ee', lw=0, zorder=0)
+ax.set_ylim(-2.1, 5.9); ax.set_xscale('log'); ax.set_xlim(0.2, 1.95); ax.axvline(1, color=INK2, lw=0.8, zorder=1); ax.axvspan(1, 1.95, color='#f3f2ee', lw=0, zorder=0); better(ax, 'left', 'favours R'); better(ax, 'right', 'favours S')
 ax.xaxis.set_major_locator(FixedLocator([0.3, 0.5, 1, 1.5])); ax.xaxis.set_major_formatter(FixedFormatter(['0.3', '0.5', '1', '1.5'])); ax.xaxis.set_minor_locator(NullLocator())
 for x in [0.3, 0.5, 1.5]: ax.axvline(x, color=GRID, lw=0.5, zorder=0)
 ax.set_yticks([]); [ax.spines[s].set_visible(False) for s in ['top', 'right', 'left']]
@@ -66,7 +78,7 @@ for yi, (a, name, q) in enumerate(rows):
     bx.text(3.9, y, f'{m * 100:+.0f}%'.replace('-', '\u2212'), va='center', ha='right', fontsize=6.5, color=INK)
     bx.text(-0.02, y, {'S': 'image (S)', 'R': 'response (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=bx.get_yaxis_transform())
     if q == 'S': bx.text(-0.02, y + 0.55, name, va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=bx.get_yaxis_transform())
-bx.set_ylim(-1.5, 5.9); bx.set_xscale('log'); bx.set_xlim(0.4, 4.0); bx.axvline(1, color=INK2, lw=0.8, zorder=1); bx.axvspan(1, 4.0, color='#f3f2ee', lw=0, zorder=0)
+bx.set_ylim(-2.1, 5.9); bx.set_xscale('log'); bx.set_xlim(0.4, 4.0); bx.axvline(1, color=INK2, lw=0.8, zorder=1); bx.axvspan(1, 4.0, color='#f3f2ee', lw=0, zorder=0); better(bx, 'left')
 bx.xaxis.set_major_locator(FixedLocator([0.5, 1, 2, 3])); bx.xaxis.set_major_formatter(FixedFormatter(['0.5', '1', '2', '3'])); bx.xaxis.set_minor_locator(NullLocator())
 for x in [0.5, 2, 3]: bx.axvline(x, color=GRID, lw=0.5, zorder=0)
 bx.set_yticks([]); [bx.spines[s].set_visible(False) for s in ['top', 'right', 'left']]
