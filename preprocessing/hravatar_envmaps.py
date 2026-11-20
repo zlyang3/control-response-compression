@@ -1,5 +1,9 @@
-#!/usr/bin/env python3
-"""Prepare and hash-audit the six frozen RSCE static-response HDR assets."""
+"""Prefilter the six HDR environment maps used for HRAvatar relighting (cmft radiance + irradiance), with hash checks.
+
+    python preprocessing/hravatar_envmaps.py --cmft <cmftRelease> --hdr-dir <folder with the 2k .hdr files> --out-root <data>/hravatar_envmaps
+
+The HDRs are Poly Haven assets (CC0); download URLs and SHA-256 hashes are in hravatar_envmaps_assets.json.
+"""
 
 from __future__ import annotations
 
@@ -13,11 +17,9 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parents[1]
-FREEZE = ROOT / "metrics/rsce_static_v01/protocol/static_hdr_asset_freeze.json"
-DEFAULT_CMFT = Path("/media/YZL/code/cmft/_build/linux64_gcc/bin/cmftRelease")
-OUT_ROOT = ROOT / "outputs/rsce_static_v01_hdr_envmaps"
-MANIFEST = ROOT / "metrics/rsce_static_v01/protocol/static_hdr_cmft_manifest.json"
+ROOT = Path(__file__).resolve().parent
+FREEZE = ROOT / "hravatar_envmaps_assets.json"
+HDR_DIR = Path(".")
 EXPECTED_SPECULAR = [
     "specular_0_1024x512.tga",
     "specular_1_512x256.tga",
@@ -31,10 +33,11 @@ EXPECTED_SPECULAR = [
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cmft", type=Path, default=DEFAULT_CMFT)
+    parser.add_argument("--cmft", type=Path, required=True)
+    parser.add_argument("--hdr-dir", type=Path, required=True)
     parser.add_argument("--freeze", type=Path, default=FREEZE)
-    parser.add_argument("--out-root", type=Path, default=OUT_ROOT)
-    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--out-root", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=None)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--check-only", action="store_true")
@@ -121,7 +124,7 @@ def irradiance_command(cmft: Path, source: Path, out_dir: Path, threads: int) ->
 
 def prepare_light(light: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
     asset_id = str(light["asset_id"])
-    source = Path(str(light["source_path"]))
+    source = HDR_DIR / str(light["source_path"])
     if not source.is_file():
         raise FileNotFoundError(source)
     source_hash = sha256_file(source)
@@ -170,6 +173,10 @@ def prepare_light(light: dict[str, Any], args: argparse.Namespace) -> dict[str, 
 
 def main() -> None:
     args = parse_args()
+    global HDR_DIR
+    HDR_DIR = args.hdr_dir
+    if args.manifest is None:
+        args.manifest = args.out_root / "manifest.json"
     freeze = load_json(args.freeze)
     if freeze.get("schema") != "rsce-static-hdr-asset-freeze-v1":
         raise ValueError("Unexpected freeze schema")

@@ -28,4 +28,13 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 |---|---|---|
 | All 847 schedules and 1,064 sensitivities, three asset families | `python verify/reproduce_designs.py <outputs>` | identical |
 | All 99 pooled means and intervals in Figs. 3–5 and Table S13 | `python analysis/collect.py <outputs> coll && python analysis/paper_statistics.py coll s.json && python verify/reproduce_statistics.py s.json` | identical |
-| Re-rendering a sample of evaluations with the cleaned pipeline | `verify/rerender_sample.sh` | pending (pipeline port in progress) |
+| HRAvatar calibration of nf_03 (all sensitivities) | `CRC_OUTPUTS=<tmp> python experiments/hravatar.py calibrate nf_03`, compare with stored | identical |
+| HRAvatar back-end: error table and 176-bit U / R_sh evaluation of nf_03 | `python verify/rerender_hravatar.py <outputs> nf_03` | identical (0.0 relative difference) |
+| GaussianAvatars back-end: 10-bit error table and 590-bit U / R_sh evaluation of nf_03 | `python verify/rerender_gaussianavatars.py <outputs> nf_03` | identical |
+| R3DG back-end: error table and 660-bit U / R_sh evaluation of jugs (stored visibility) | `python verify/rerender_r3dg.py <outputs> jugs` | identical |
+
+The driver stages map to the original output folders as follows: HRAvatar `calibrate` = `.../hravatar/sens`,
+`design` + `evaluate --rate t176` = `.../hravatar/eval`, other rates = `rate_tiers_h3_20261118/hravatar`,
+`--dynamic-bits 8/12` at t144/t208 = `fcgs_placement_h5_20261118`, `headroom` = `.../hravatar/oracle`,
+multi-control designs `M_id`/`M_sh` = `multicontrol_h6_20261118`; GaussianAvatars likewise under `.../ga` and
+`rate_tiers_h3_20261118/ga`; R3DG `--grouping stored` = `r3dg_allocation_h4b_20261119`, `--grouping merged` = `r3dg_allocation_h4_20261118`.

@@ -1,0 +1,236 @@
+{
+  "assignments": {
+    "broad_indoor": {
+      "development": "story_studio_01",
+      "ordered_source_sha256": [
+        "415c570468f03771622cc514d094016ef67128b441596bcddd3d71c1da9c0cb2",
+        "b6178cf04ea2ac9390b8794d3088a04c0254905f335f5f30d2b582c57c40f387"
+      ],
+      "test": "photo_studio_01"
+    },
+    "diffuse_outdoor": {
+      "development": "quadrangle_cloudy",
+      "ordered_source_sha256": [
+        "0278dd3217cd001728c0b9ba42515bbd8a0063c28f498d73acba0a461bd14d90",
+        "f8765ed6d84ecb8c28c0fb0e1291c28fdeeb0865b2bec59e631bc215672986e3"
+      ],
+      "test": "stadium_exterior"
+    },
+    "directional_high_contrast": {
+      "development": "goegap_road",
+      "ordered_source_sha256": [
+        "26761ccbed0b3108f6e23b5bb3ff0419d84d0065b96791d51bccb902d81bd563",
+        "be35af1e825dc7506df48bf86568f9c05f8a8552cf57edf36beb16e54534ec57"
+      ],
+      "test": "spruit_sunrise"
+    }
+  },
+  "avatar_rendering_performed": false,
+  "candidate_manifest_sha256": "e0ed6d0f376026e8b6820fe74aea1830e6c604da88ea5005a625a37cb014dbf2",
+  "formal_files_before_freeze": [],
+  "formal_output_roots": [],
+  "license": {
+    "name": "CC0",
+    "official_url": "https://polyhaven.com/license",
+    "snapshot_sha256": "baf48486f9e3165f25614a85dcf45fc95468468b0371723b03c4d4a2271919d1"
+  },
+  "lights": [
+    {
+      "asset_id": "story_studio_01",
+      "asset_page": "https://polyhaven.com/a/story_studio_01",
+      "author": "Grzegorz Wronkowski",
+      "description": "Indoor studio with softbox, window, and lamp under medium-contrast mixed illumination.",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/story_studio_01_2k.hdr",
+      "preexisting_contamination_matches": [],
+      "radiance_statistics": {
+        "dtype": "float32",
+        "finite": true,
+        "maximum": 137,
+        "mean": 0.7235261736738418,
+        "minimum": 0.004730224609375,
+        "percentiles": {
+          "p50": 0.5625,
+          "p95": 1.140625,
+          "p99": 7.1875,
+          "p99_9": 18
+        },
+        "positive_dynamic_range": 28962.683870967743,
+        "shape": [
+          1024,
+          2048,
+          3
+        ]
+      },
+      "role": "development",
+      "source_bytes": 5599807,
+      "source_path": "story_studio_01_2k.hdr",
+      "source_sha256": "415c570468f03771622cc514d094016ef67128b441596bcddd3d71c1da9c0cb2",
+      "stratum": "broad_indoor"
+    },
+    {
+      "asset_id": "photo_studio_01",
+      "asset_page": "https://polyhaven.com/a/photo_studio_01",
+      "author": "Sergej Majboroda",
+      "description": "Indoor studio with soft white surroundings and medium-contrast fluorescent illumination.",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/photo_studio_01_2k.hdr",
+      "preexisting_contamination_matches": [],
+      "radiance_statistics": {
+        "dtype": "float32",
+        "finite": true,
+        "maximum": 428,
+        "mean": 0.66411980932268,
+        "minimum": 0.0048828125,
+        "percentiles": {
+          "p50": 0.43359375,
+          "p95": 0.8515625,
+          "p99": 1.1484375,
+          "p99_9": 74.5
+        },
+        "positive_dynamic_range": 87654.4,
+        "shape": [
+          1024,
+          2048,
+          3
+        ]
+      },
+      "role": "test",
+      "source_bytes": 6375901,
+      "source_path": "photo_studio_01_2k.hdr",
+      "source_sha256": "b6178cf04ea2ac9390b8794d3088a04c0254905f335f5f30d2b582c57c40f387",
+      "stratum": "broad_indoor"
+    },
+    {
+      "asset_id": "quadrangle_cloudy",
+      "asset_page": "https://polyhaven.com/a/quadrangle_cloudy",
+      "author": "Savva Zakharov",
+      "description": "Low-contrast overcast outdoor courtyard at midday.",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/quadrangle_cloudy_2k.hdr",
+      "preexisting_contamination_matches": [],
+      "radiance_statistics": {
+        "dtype": "float32",
+        "finite": true,
+        "maximum": 15.125,
+        "mean": 0.7149973313231991,
+        "minimum": 0.0009765625,
+        "percentiles": {
+          "p50": 0.1884765625,
+          "p95": 2.484375,
+          "p99": 3.703125,
+          "p99_9": 5.53125
+        },
+        "positive_dynamic_range": 15488,
+        "shape": [
+          1024,
+          2048,
+          3
+        ]
+      },
+      "role": "development",
+      "source_bytes": 6612646,
+      "source_path": "quadrangle_cloudy_2k.hdr",
+      "source_sha256": "0278dd3217cd001728c0b9ba42515bbd8a0063c28f498d73acba0a461bd14d90",
+      "stratum": "diffuse_outdoor"
+    },
+    {
+      "asset_id": "stadium_exterior",
+      "asset_page": "https://polyhaven.com/a/stadium_exterior",
+      "author": "Grzegorz Wronkowski",
+      "description": "Soft low-contrast overcast outdoor illumination at a stadium plaza.",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/stadium_exterior_2k.hdr",
+      "preexisting_contamination_matches": [],
+      "radiance_statistics": {
+        "dtype": "float32",
+        "finite": true,
+        "maximum": 29.75,
+        "mean": 0.674247237489908,
+        "minimum": 0.00390625,
+        "percentiles": {
+          "p50": 0.1591796875,
+          "p95": 2.21875,
+          "p99": 3.90625,
+          "p99_9": 7.03125
+        },
+        "positive_dynamic_range": 7616,
+        "shape": [
+          1024,
+          2048,
+          3
+        ]
+      },
+      "role": "test",
+      "source_bytes": 6563566,
+      "source_path": "stadium_exterior_2k.hdr",
+      "source_sha256": "f8765ed6d84ecb8c28c0fb0e1291c28fdeeb0865b2bec59e631bc215672986e3",
+      "stratum": "diffuse_outdoor"
+    },
+    {
+      "asset_id": "goegap_road",
+      "asset_page": "https://polyhaven.com/a/goegap_road",
+      "author": "Greg Zaal",
+      "description": "High-contrast sunrise with warm directional sun and long shadows.",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/goegap_road_2k.hdr",
+      "preexisting_contamination_matches": [],
+      "radiance_statistics": {
+        "dtype": "float32",
+        "finite": true,
+        "maximum": 229376,
+        "mean": 0.6141263794852421,
+        "minimum": 0,
+        "percentiles": {
+          "p50": 0.11328125,
+          "p95": 0.65625,
+          "p99": 1.5390625,
+          "p99_9": 4.65625
+        },
+        "positive_dynamic_range": 45278269.686746985,
+        "shape": [
+          1024,
+          2048,
+          3
+        ]
+      },
+      "role": "development",
+      "source_bytes": 6552456,
+      "source_path": "goegap_road_2k.hdr",
+      "source_sha256": "26761ccbed0b3108f6e23b5bb3ff0419d84d0065b96791d51bccb902d81bd563",
+      "stratum": "directional_high_contrast"
+    },
+    {
+      "asset_id": "spruit_sunrise",
+      "asset_page": "https://polyhaven.com/a/spruit_sunrise",
+      "author": "Greg Zaal",
+      "description": "High-contrast clear sunrise with a crisp directional sun.",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/spruit_sunrise_2k.hdr",
+      "preexisting_contamination_matches": [],
+      "radiance_statistics": {
+        "dtype": "float32",
+        "finite": true,
+        "maximum": 335872,
+        "mean": 0.7813805344612774,
+        "minimum": 0,
+        "percentiles": {
+          "p50": 0.091796875,
+          "p95": 0.703125,
+          "p99": 2.234375,
+          "p99_9": 7.0625
+        },
+        "positive_dynamic_range": 11005853696,
+        "shape": [
+          1024,
+          2048,
+          3
+        ]
+      },
+      "role": "test",
+      "source_bytes": 5934209,
+      "source_path": "spruit_sunrise_2k.hdr",
+      "source_sha256": "be35af1e825dc7506df48bf86568f9c05f8a8552cf57edf36beb16e54534ec57",
+      "stratum": "directional_high_contrast"
+    }
+  ],
+  "role_rule": "Within each stratum, sort downloaded source SHA256 values lexicographically; assign the lower hash to development and the higher hash to test.",
+  "schema": "rsce-static-hdr-asset-freeze-v1",
+  "sha256": "c9abb00454e6a8703a605863cfc692dac70f6b78b8dd54e7f2ee18e66b5f963a",
+  "source_format": "Poly Haven 2K Radiance HDR",
+  "status": "frozen_unrendered"
+}

@@ -23,6 +23,10 @@ encode      unchanged codec, unchanged bitstream                          ->  co
 | `crc/stats.py` | per-unit ratios, identity-level bootstrap intervals |
 | `crc/protocol.py` | groups, rates, identity splits and control sets used in the paper |
 | `crc/config.py` | paths (`configs/paths.json` or `CRC_*` environment variables) |
+| `crc/codecs/gscodec.py` | GSCodec Studio's scalar quantizer (used unchanged) and PNG channel packets |
+| `crc/assets/` | per-asset back-ends: HRAvatar (export, complete packets, renders), GaussianAvatars, R3DG |
+| `experiments/` | drivers: calibrate, design, evaluate (and headroom / retrace) for each asset family |
+| `preprocessing/` | INSTA → GaussianAvatars conversion, HRAvatar environment maps, teacher training notes |
 | `analysis/` | collect per-unit results, compute the paper's statistics, sensitivity stability |
 | `figures/`, `tables/` | figure and supplementary-table scripts |
 | `verify/` | checks that recompute the paper's schedules and statistics from stored results |
@@ -48,12 +52,31 @@ python analysis/paper_statistics.py collected statistics.json
 python verify/reproduce_statistics.py statistics.json        # every pooled mean and interval in Figs. 3-5 and Table S13
 ```
 
+## Running the experiments
+
+Each asset family has one driver (run the R3DG driver in the R3DG environment, the others in the avatar environment):
+
+```bash
+python experiments/hravatar.py calibrate justin nf_02 person_0004 biden marcel nf_01 nf_03 obama person_0000 yufeng
+python experiments/hravatar.py design   biden marcel nf_01 nf_03 obama person_0000 yufeng
+python experiments/hravatar.py evaluate biden ... --rate t176            # also t144, t152, t208; --dynamic-bits 8/12 for the FC-GS levels
+python experiments/hravatar.py headroom biden marcel nf_01
+python experiments/gaussianavatars.py calibrate|design|evaluate <identities> [--rate b8|bH|b10|b12]
+python experiments/r3dg.py calibrate <scenes> [--grouping stored|merged]; python experiments/r3dg.py design; python experiments/r3dg.py evaluate <scenes>
+python experiments/r3dg.py retrace hotdog air_baloons chair --grouping merged
+```
+
+Data preparation and teacher training are described in `preprocessing/README.md`; which stage produces which figure
+or table is listed in `docs/paper_map.md`.
+
 ## Status
 
-The allocation, calibration, metrics and statistics code and the verification scripts are complete and reproduce the
-paper exactly from stored results. The asset back-ends (encoding, decoding and rendering for HRAvatar,
-GaussianAvatars and R3DG, and the FC-GS comparison) and the preprocessing scripts are being ported into `crc/assets/`
-and `preprocessing/`; until then the end-to-end experiment drivers are not included.
+- Allocation, calibration, metrics and statistics reproduce every schedule and every reported statistic of the paper
+  from stored results (`verify/reproduce_designs.py`, `verify/reproduce_statistics.py`).
+- The three asset back-ends were re-run on the GPU against stored results: error tables and rendered evaluation
+  metrics are bit-identical for HRAvatar, GaussianAvatars and R3DG (`verify/rerender_*.py`).
+- The FC-GS comparison (Fig. 5a,b; Supplementary S11) uses the patched FC-GS checkpoint evaluation of the original
+  study; its adapter is not yet part of this repository.
 
 ## Citation
 
