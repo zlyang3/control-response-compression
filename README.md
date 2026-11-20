@@ -81,3 +81,7 @@ or table is listed in `docs/paper_map.md`.
 ## Citation
 
 To be added on publication.
+
+## Licence
+
+MIT (see LICENSE). Third-party code, models and data keep their own licences (third_party/README.md, preprocessing/README.md).
