@@ -1,5 +1,5 @@
-"""Extended Data Fig. 1: further qualitative examples in the layout of Fig. 2 (two per asset type, including the
-median identities used for the evaluation summaries). Usage: python ed_fig1_examples.py <out stem> <results root>"""
+"""Extended Data Fig. 1: examples on identities and scenes not shown in the main figures, in the layout of Fig. 2.
+Usage: python ed_fig1_examples.py <out stem> <results root>"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -15,12 +15,12 @@ NAMES = ['U', 'P', 'S_sh', 'R_sh']
 TITLE = {'U': 'Uniform bits', 'P': 'Parameter fidelity (P)', 'S_sh': 'Image-guided (S)', 'R_sh': 'Response-guided (R)'}
 MINUS = '−'
 # (directory, row label, rate, key of source control, key of changed control, view index or None, source label, changed label)
-ROWS = [('hr_q', 'HRAvatar\nmedian\nidentity', 176, 'c0', 'c1', None, 'captured light', 'new light'),
-        ('hr2_nf_01', 'HRAvatar\nsecond\nidentity', 176, 'cap_3', 'story_studio_01_3', None, 'captured light', 'new light'),
-        ('ga_all', 'Gaussian-\nAvatars\nmedian', 590, 'f0', 'f3', None, 'anchor expression', 'new expression'),
-        ('ga_nf_03', 'Gaussian-\nAvatars\nsecond', 590, 'f0', 'f4', None, 'anchor expression', 'new expression'),
-        ('r3dg_all', 'Relightable\nscene\nview A', 660, 'original', 'env12', 5, 'learned light', 'new light'),
-        ('r3dg_all', 'Relightable\nscene\nview B', 660, 'original', 'env6', 8, 'learned light', 'new light')]
+ROWS = [('hr2_person_0000', 'HRAvatar\nperson_0000', 176, 'cap_0', 'quadrangle_cloudy_0', None, 'captured light', 'new light'),
+        ('hr2_yufeng', 'HRAvatar\nyufeng', 176, 'cap_1', 'quadrangle_cloudy_1', None, 'captured light', 'new light'),
+        ('ga_person_0004', 'Gaussian-\nAvatars\nperson_0004', 590, 'f0', 'f4', None, 'anchor expression', 'new expression'),
+        ('ga_person_0000', 'Gaussian-\nAvatars\nperson_0000', 590, 'f0', 'f4', None, 'anchor expression', 'new expression'),
+        ('r3dg_chair', 'Relightable\nscene\nchair', 660, 'original', 'env6', 3, 'learned light', 'new light'),
+        ('r3dg_lego', 'Relightable\nscene\nlego', 660, 'original', 'env12', 1, 'learned light', 'new light')]
 
 
 def load(d, k0, k1, v):

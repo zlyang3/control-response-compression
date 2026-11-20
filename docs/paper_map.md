@@ -5,7 +5,7 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 
 | Paper item | Experiment stage | Output folder | Analysis |
 |---|---|---|---|
-| Fig. 1b, Fig. 2, Extended Data Fig. 1 (examples) | qualitative renders | `qualitative_fig_20261119/` | `figures/fig1_concept.py`, `figures/fig2_examples.py`, `figures/ed_fig1_examples.py` |
+| Fig. 1b, Fig. 2, Extended Data Figs. 1 and 4 (examples) | qualitative renders | `qualitative_fig_20261119/` | `figures/fig1_concept.py`, `figures/fig2_examples.py`, `figures/ed_fig1_examples.py`, `figures/ed_fcgs.py` (renders: `figures/q_fcgs_render.py`) |
 | Fig. 3a, Extended Data Table 1, Supplementary Tables S1–S3 | HRAvatar 176 bits: calibration, designs, evaluation | `allocation_headroom_h2_20261118/hravatar/{sens,eval}` | `analysis/collect.py` → `analysis/paper_statistics.py` |
 | | HRAvatar 144 / 152 / 208 bits | `rate_tiers_h3_20261118/hravatar` | same |
 | | GaussianAvatars 590 / 708 bits | `allocation_headroom_h2_20261118/ga/{sens,eval}` | same |
@@ -13,15 +13,15 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 | | R3DG, stored-tensor groups, all rates | `r3dg_allocation_h4b_20261119/{sens,eval}` | same |
 | Fig. 3b (headroom) | local search on three HRAvatar identities | `allocation_headroom_h2_20261118/hravatar/oracle` | `figures/fig3_allocation.py` |
 | Fig. 4 | as Fig. 3a | | `analysis/paper_statistics.py` (`r_vs_s`, `shared_cost`) |
-| Extended Data Tables 4–7 (sensitivity ratios, bit schedules) | calibration and design stages | `.../sens`, `.../eval/*/design.json` | `tables/supplement_tables.py` |
+| Extended Data Figs. 2, 3, 5, 6 (storage, viewpoint, sensitivities, schedules); Supplementary Tables S4–S7 | calibration and design stages | `.../sens`, `.../eval/*/design.json` | `figures/ed_data_figs.py`, `tables/supplement_tables.py` |
 | Fig. 5a,b | GSCodec designs at 144 / 176 / 208 bits (dynamic 8 / 10 / 12 bits) and FC-GS at the same three levels | `fcgs_placement_h5_20261118/hravatar`, `hr_fcgs_multiview_mid_20261112`, `hr_fcgs_endpoints_20261112` | `experiments/hravatar.py evaluate --rate t144 --dynamic-bits 8` etc.; `experiments/fcgs.py evaluate --level low|middle|high`; `figures/fig5_rates.py` |
 | Fig. 5c | codec-heuristic rate (152 / 496 / 552 bits) | `rate_tiers_h3_*`, `r3dg_allocation_h4b_*` (`bH`) | `analysis/paper_statistics.py` (`heuristic`) |
 | Fig. 6a,b | R3DG under one merged and stored-tensor grouping | `r3dg_allocation_h4_20261118`, `r3dg_allocation_h4b_20261119` | `figures/fig6_r3dg.py` |
 | Fig. 6c, Supplementary Table S11 | re-traced visibility (three scenes, 660 bits) | `r3dg_allocation_h4_20261118/retrace` | `figures/fig6_r3dg.py` |
-| Extended Data Table 2 (stability) | leave-one-identity-out on calibration data | `allocation_headroom_h2_20261118/sens_stability_posthoc.json` | `analysis/sensitivity_stability.py` |
-| Extended Data Table 8 (multi-control) | HRAvatar 176 bits, mixed sensitivities | `multicontrol_h6_20261118/hravatar` | `analysis/paper_statistics.py` |
-| Extended Data Table 9 (LPIPS) | rendered with the rate stages | `rate_tiers_h3_*` | `tables/supplement_tables.py` |
-| Extended Data Table 3 (FC-GS checkpoint) | FC-GS checkpoint sweep on development identities, 12-bit sidecars | `hr_fcgs_native_development_20261112` | `experiments/fcgs.py sweep justin nf_02 person_0004` |
+| Supplementary Table S8 (stability) | leave-one-identity-out on calibration data | `allocation_headroom_h2_20261118/sens_stability_posthoc.json` | `analysis/sensitivity_stability.py` |
+| Extended Data Table 3 (multi-control) | HRAvatar 176 bits, mixed sensitivities | `multicontrol_h6_20261118/hravatar` | `analysis/paper_statistics.py` |
+| Extended Data Table 4 (LPIPS) | rendered with the rate stages | `rate_tiers_h3_*` | `figures/ed_data_figs.py`, `tables/supplement_tables.py` |
+| Extended Data Table 2 (FC-GS checkpoint) | FC-GS checkpoint sweep on development identities, 12-bit sidecars | `hr_fcgs_native_development_20261112` | `experiments/fcgs.py sweep justin nf_02 person_0004` |
 
 ## Verification status
 
