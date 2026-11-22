@@ -79,7 +79,7 @@ for r, (d, name, rate, k0, k1, v, c0lab, c1lab) in enumerate(ROWS):
     cb.ax.tick_params(labelsize=5, length=2, color=INK2, labelcolor=INK2); cb.outline.set_visible(False)
 ty = 1 - 0.018
 fig.text(left + cw + gap / 2, ty, 'Uncompressed asset', ha='center', va='top', fontsize=7, fontweight='bold', color=INK)
-fig.text(left + 2 * cw + 2 * gap + split + 2 * cw + 1.5 * gap, ty, 'Response error at matched storage, |ΔÎ − ΔI| (log scale)',
+fig.text(left + 2 * cw + 2 * gap + split + 2 * cw + 1.5 * gap, ty, 'Response error at the same bit budget, |ΔÎ − ΔI| (log scale)',
          ha='center', va='top', fontsize=7, fontweight='bold', color=INK)
 fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=220)
 json.dump(summary, open(out + '_summary.json', 'w'), indent=1)

@@ -1,5 +1,5 @@
 """Fig. 2 (qualitative examples): uncompressed asset under the source and changed control, and response-error maps of
-U / P / S_sh / R_sh at matched storage. Examples chosen from all rendered evaluation controls to show the differences clearly
+U / P / S_sh / R_sh at the same bit budget. Examples chosen from all rendered evaluation controls to show the differences clearly
 (scores in pair_scores.json): HRAvatar nf_01 frame 67 -> quadrangle_cloudy (176 bits); GaussianAvatars nf_03 anchor 1 -> frame 33
 (590 bits); R3DG jugs test view 0, learned light -> envmap6 (660 bits, stored-tensor groups).
 Usage: python figQ_compose.py <out_stem>"""
@@ -79,7 +79,7 @@ for r, (d, name, rate, k0, k1, v, c0lab, c1lab) in enumerate(ROWS):
     cb.ax.tick_params(labelsize=5, length=2, color=INK2, labelcolor=INK2); cb.outline.set_visible(False)
 ty = 1 - 0.018
 fig.text(left + cw + gap / 2, ty, 'Uncompressed asset', ha='center', va='top', fontsize=7, fontweight='bold', color=INK)
-fig.text(left + 2 * cw + 2 * gap + split + 2 * cw + 1.5 * gap, ty, 'Response error at matched storage, |ΔÎ − ΔI| (log scale)',
+fig.text(left + 2 * cw + 2 * gap + split + 2 * cw + 1.5 * gap, ty, 'Response error at the same bit budget, |ΔÎ − ΔI| (log scale)',
          ha='center', va='top', fontsize=7, fontweight='bold', color=INK)
 fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=220)
 json.dump(summary, open(out + '_summary.json', 'w'), indent=1)
