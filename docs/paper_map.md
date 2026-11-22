@@ -20,6 +20,7 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 | Fig. 6a,b | R3DG under one merged and stored-tensor grouping | `r3dg_allocation_h4_20261118`, `r3dg_allocation_h4b_20261119` | `figures/fig6_r3dg.py` |
 | Fig. 6c, Supplementary Table S11 | re-traced visibility (three scenes, 660 bits) | `r3dg_allocation_h4_20261118/retrace` | `figures/fig6_r3dg.py` |
 | Supplementary Table S8 (stability) | leave-one-identity-out on calibration data | `allocation_headroom_h2_20261118/sens_stability_posthoc.json` | `analysis/sensitivity_stability.py` |
+| Results section 2, Supplementary Section S4 (image error under both controls, S$_2$) | S$_2$ schedules from the stored calibration runs; HRAvatar schedules all coincide with evaluated ones, R3DG new schedules rendered with stored visibility (uniform bits re-run, identical) | `crc_verify/both_controls/` | `experiments/both_controls_image.py` → `analysis/both_controls_stats.py` |
 | Results section 5, Discussion, Supplementary S4 (predicted disagreement between the signals) | calibration and design stages | `.../eval/*/design.json`, `r3dg_allocation_h4b_*/sens/*/table.json` | `analysis/signal_disagreement.py` |
 | Extended Data Table 3 (multi-control) | HRAvatar 176 bits, mixed sensitivities | `multicontrol_h6_20261118/hravatar` | `analysis/paper_statistics.py` |
 | Extended Data Table 4 (LPIPS) | rendered with the rate stages | `rate_tiers_h3_*` | `tables/supplement_tables.py` |
