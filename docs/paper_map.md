@@ -10,6 +10,7 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 | | HRAvatar 144 / 152 / 208 bits | `rate_tiers_h3_20261118/hravatar` | same |
 | | GaussianAvatars 590 / 708 bits | `allocation_headroom_h2_20261118/ga/{sens,eval}` | same |
 | | GaussianAvatars 472 / 496 bits | `rate_tiers_h3_20261118/ga` | same |
+| | P_L1 at HRAvatar 176 and GaussianAvatars 590 / 708 bits (added after the first stage; uniform bits re-run and identical to the stored results) | `pl1_fill_20261122/` | `experiments/pl1_fill.py`; same |
 | | R3DG, stored-tensor groups, all rates | `r3dg_allocation_h4b_20261119/{sens,eval}` | same |
 | Fig. 3b (headroom) | local search on three HRAvatar identities | `allocation_headroom_h2_20261118/hravatar/oracle` | `figures/fig3_allocation.py` |
 | Fig. 4 | as Fig. 3a | | `analysis/paper_statistics.py` (`r_vs_s`, `shared_cost`) |

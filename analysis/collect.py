@@ -19,6 +19,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 D = ['U', 'P', 'P_L1', 'S_id', 'S_sh', 'R_id', 'R_sh']
 H2, H3 = R + '/allocation_headroom_h2_20261118', R + '/rate_tiers_h3_20261118'
 H4, H4B = R + '/r3dg_allocation_h4_20261118', R + '/r3dg_allocation_h4b_20261119'
+PL = R + '/pl1_fill_20261122'   # P_L1 at HRAvatar 176 and GaussianAvatars 590 / 708 bits (experiments/pl1_fill.py)
 
 
 def resolve(path):
@@ -65,6 +66,11 @@ for s in sorted(os.listdir(H2 + '/ga/eval')):
                 m = [q for q, v in Rj.items() if 'same_as' not in v and v['schedule'] == Dj[k]]; assert len(m) == 1, (s, k, m); k = m[0]
             r = Rj[k]; r = Rj[r['same_as']] if 'same_as' in r else r
             rows.append(('GaussianAvatars', s, t, n, r['mv_expression_delta']))
+for p in sorted(glob.glob(PL + '/hravatar/t176/*/summary.json')):
+    rows.append(('HRAvatar', p.split('/')[-2], '176', 'P_L1', json.load(open(p))['P_L1']))
+for t in ['b10', 'b12']:
+    for p in sorted(glob.glob(f'{PL}/gaussianavatars/{t}/*/summary.json')):
+        rows.append(('GaussianAvatars', p.split('/')[-2], t, 'P_L1', json.load(open(p))['P_L1']))
 for s in sorted(os.listdir(H4B + '/eval')):
     j = json.load(open(f'{H4B}/eval/{s}/results.json'))
     rows += [('R3DG', s, t, n, j[t][n]['metrics']['relight_delta']) for t in ['b8', 'b10', 'b12'] for n in D if n in j[t]]
