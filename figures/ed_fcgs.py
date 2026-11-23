@@ -13,7 +13,7 @@ S = sys.argv[3] if len(sys.argv) > 3 else 'person_0000'; IDX = int(sys.argv[4]) 
 Q = R / 'qualitative_fig_20261119' / f'fcgs_{S}'
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'pdf.fonttype': 42})
 INK, INK2 = '#0b0b0b', '#52514e'
-COLS = [('U', 'GSCodec, uniform bits', '#8a8984'), ('FCGS', 'FC-GS', '#0b0b0b'), ('R_sh', 'GSCodec + response allocation (R)', '#2a78d6')]
+COLS = [('U', 'GSCodec, uniform bits', '#8a8984'), ('FCGS', 'FC-GS', '#0b0b0b'), ('R_sh', 'GSCodec + ENCORE (R)', '#2a78d6')]
 z = np.load(Q / 'renders.npz'); meta = json.loads((Q / 'meta.json').read_text())
 f = lambda k: z[k].astype(np.float64)
 t0, t1 = f(f'teacher_cap_{IDX}'), f(f'teacher_{L}_{IDX}')

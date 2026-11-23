@@ -36,7 +36,7 @@ T = {n: {t: (1e3 * np.mean([float(r['expr']) for r in F[(n, t)]]), 1e3 * np.mean
 MB = {t: np.mean([float(r['complete_bytes']) for r in F[('U', t)]]) / 1e6 for t in ['low', 'middle', 'high']}
 FMB = {t: np.mean([float(r['complete_bytes']) for r in F[('FCGS', t)]]) / 1e6 for t in ['low', 'middle', 'high']}
 STY = {'U': ('GSCodec, uniform bits', C['U'], 'o', '-', True), 'S_sh': ('+ image allocation (S, shared)', C['S'], 'o', '-', True),
-       'R_sh': ('+ response allocation (R, shared)', C['R'], 'o', '-', True), 'R_id': ('+ response allocation (R, own)', C['R'], 'o', (0, (2, 1.5)), False),
+       'R_sh': ('+ ENCORE (R, shared)', C['R'], 'o', '-', True), 'R_id': ('+ ENCORE (R, own)', C['R'], 'o', (0, (2, 1.5)), False),
        'FCGS': ('FC-GS (feed-forward codec)', C['F'], '^', (0, (1, 1.5)), True)}
 TIERS = ['low', 'middle', 'high']
 fig = plt.figure(figsize=(183 / 25.4, 66 / 25.4))
@@ -74,7 +74,7 @@ for yi, (a, q) in enumerate(rows):
     cx.plot([1 - ci[1], 1 - ci[0]], [y, y], color=INK2, lw=1.0, zorder=3)
     cx.scatter([1 - m], [y], s=30, color=C[q], edgecolors='#fcfcfb', linewidths=1.0, zorder=4)
     cx.text(3.6, y, f'{-m * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6.5, color=INK)
-    cx.text(-0.02, y, {'S': 'image (S)', 'R': 'response (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=cx.get_yaxis_transform())
+    cx.text(-0.02, y, {'S': 'image (S)', 'R': 'ENCORE (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=cx.get_yaxis_transform())
     if q == 'S':
         cx.text(-0.02, y + 0.55, 'Relightable scenes' if a == 'R3DG' else a, va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=cx.get_yaxis_transform())
 cx.set_ylim(-2.1, 5.9); cx.set_xscale('log'); cx.set_xlim(0.15, 3.7); cx.axvline(1, color=INK2, lw=0.8); cx.axvspan(1, 3.7, color='#f3f2ee', lw=0, zorder=0); better(cx, 'left')

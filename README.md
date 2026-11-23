@@ -31,7 +31,7 @@ encode      unchanged codec, unchanged bitstream                          ->  co
 | `results/` | results archive: the per-unit evaluations, schedules, sensitivities and error tables behind every number of the paper (JSON, 4 MB) |
 | `reproduce.sh` | recomputes every statistic, data table and data figure of the paper from `results/`, without a GPU |
 | `analysis/` | collect per-unit results, compute the paper's statistics, sensitivity stability, signal disagreement |
-| `tables/`, `figures/` | Supplementary and Extended Data tables, data figures; `figures/selection/` holds the tools used to choose and render the example figures |
+| `tables/`, `figures/` | Supplementary and Extended Data tables, data figures |
 | `verify/` | checks of schedules and statistics against the published values, and GPU re-runs of the back-ends |
 | `tools/export_results.py` | writes `results/` from the full experiment outputs |
 | `third_party/` | pinned upstream repositories and the one patch applied (FC-GS) |
@@ -60,8 +60,7 @@ it against the published values (`verify/reproduce_statistics.py`), and writes t
 tables and the data figures (Figs. 3–6, Extended Data Figs. 2, 3, 5 and 6) to `out/`. It takes a few minutes.
 
 The archive does not contain renders, compressed packets, trained assets or visibility tensors. The example figures
-(Figs. 1b and 2, Extended Data Figs. 1 and 4) show renders of the avatars and need the trained assets; the scripts that
-chose and rendered them are in `figures/selection/`. The test PSNR of the R3DG scenes (Supplementary Table S11) comes
+(Figs. 1b and 2, Extended Data Figs. 1 and 4) show renders of the avatars and need the trained assets. The test PSNR of the R3DG scenes (Supplementary Table S11) comes
 from training the scenes (`preprocessing/README.md`). Running the experiments below regenerates the archive
 (`tools/export_results.py`).
 

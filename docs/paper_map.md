@@ -6,7 +6,7 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 
 | Paper item | Experiment stage | Output folder | Analysis |
 |---|---|---|---|
-| Fig. 1b, Fig. 2, Extended Data Figs. 1 and 4 (examples) | qualitative renders | `qualitative_fig_20261119/` | `figures/fig1_concept.py`, `figures/fig2_examples.py`, `figures/ed_fig1_examples.py`, `figures/ed_fcgs.py` (renders: `figures/selection/render_fcgs_example.py`; example choice: `figures/selection/score_pairs.py`) |
+| Fig. 1b, Fig. 2, Extended Data Figs. 1 and 4 (examples) | qualitative renders | `qualitative_fig_20261119/` | renders of the trained assets, not in `results/` |
 | Fig. 3a, Extended Data Table 1, Supplementary Tables S2–S4 | HRAvatar 176 bits: calibration, designs, evaluation | `allocation_headroom_h2_20261118/hravatar/{sens,eval}` | `analysis/collect.py` → `analysis/paper_statistics.py` |
 | | HRAvatar 144 / 152 / 208 bits | `rate_tiers_h3_20261118/hravatar` | same |
 | | GaussianAvatars 590 / 708 bits | `allocation_headroom_h2_20261118/ga/{sens,eval}` | same |

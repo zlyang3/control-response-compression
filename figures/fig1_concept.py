@@ -91,7 +91,7 @@ cbar = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap='magma'), cax=cb); cba
 cbar.ax.tick_params(labelsize=6, length=2, colors=INK2); cbar.set_label('per-pixel error (square-root scale)', fontsize=6.5, color=INK2)
 
 # ---------------- c: pipeline ----------------
-head(0.006, 0.235, 'c', 'Response-guided allocation inside an unchanged codec')
+head(0.006, 0.235, 'c', 'ENCORE: response-guided allocation inside an unchanged codec')
 steps = [('1  Calibrate', 'perturb each group\non a few controls', 'sensitivity $s_g$'),
          ('2  Predict', 'weight the codec’s error\ntable $e_g(b)$ by $s_g$', '$s_g\\,e_g(b)$'),
          ('3  Allocate', 'exact integer optimization\nat fixed storage', 'bits $b_g$'),
