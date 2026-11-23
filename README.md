@@ -67,23 +67,77 @@ from training the scenes (`preprocessing/README.md`). Running the experiments be
 
 ## Running the experiments
 
-Each asset family has one driver (run the R3DG driver in the R3DG environment, the others in the avatar environment):
+Each asset family has one driver script with stages run in order. Run the R3DG driver in the R3DG environment and the
+others in the avatar environment. Which stage produces which figure or table is listed in `docs/paper_map.md`; data
+preparation and teacher training are described in `preprocessing/README.md`.
+
+**HRAvatar** (relightable head avatars)
 
 ```bash
-python experiments/hravatar.py calibrate justin nf_02 person_0004 biden marcel nf_01 nf_03 obama person_0000 yufeng
-python experiments/hravatar.py design   biden marcel nf_01 nf_03 obama person_0000 yufeng
-python experiments/hravatar.py evaluate biden ... --rate t176            # also t144, t152, t208; --dynamic-bits 8/12 for the FC-GS levels
+DEV="justin nf_02 person_0004"
+EVAL="biden marcel nf_01 nf_03 obama person_0000 yufeng"
+
+python experiments/hravatar.py calibrate $DEV $EVAL
+python experiments/hravatar.py design $EVAL
+python experiments/hravatar.py evaluate $EVAL --rate t176
 python experiments/hravatar.py headroom biden marcel nf_01
-python experiments/gaussianavatars.py calibrate|design|evaluate <identities> [--rate b8|bH|b10|b12]
-python experiments/r3dg.py calibrate <scenes> [--grouping stored|merged]; python experiments/r3dg.py design; python experiments/r3dg.py evaluate <scenes>
-python experiments/r3dg.py retrace hotdog air_baloons chair --grouping merged
-CRC_FCGS_PYTHON=<FC-GS env python> python experiments/fcgs.py encode|evaluate <identities> [--level low|middle|high]
-python experiments/pl1_fill.py <outputs> hravatar|gaussianavatars <identities>       # P_L1 at the first-stage rates
-python experiments/both_controls_image.py <outputs> hravatar|r3dg <identities|scenes>  # image error under both controls (S_2)
 ```
 
-Data preparation and teacher training are described in `preprocessing/README.md`; which stage produces which figure
-or table is listed in `docs/paper_map.md`.
+`evaluate` also takes `--rate t144`, `t152` and `t208`, and `--dynamic-bits 8` or `12` for the low and high
+FC-GS storage levels.
+
+**GaussianAvatars** (expression-driven head avatars)
+
+```bash
+DEV="biden justin marcel"
+EVAL="nf_01 nf_02 nf_03 obama person_0000 person_0004 yufeng"
+
+python experiments/gaussianavatars.py calibrate $DEV $EVAL
+python experiments/gaussianavatars.py design $EVAL
+python experiments/gaussianavatars.py evaluate $EVAL --rate b10
+```
+
+`evaluate` also takes `--rate b8`, `bH` and `b12`.
+
+**Relightable 3D Gaussians** (relightable scenes, R3DG environment)
+
+```bash
+SCENES="hotdog air_baloons chair jugs lego ficus ship drums"
+
+python experiments/r3dg.py calibrate $SCENES
+python experiments/r3dg.py design
+python experiments/r3dg.py evaluate $SCENES
+python experiments/r3dg.py retrace hotdog air_baloons chair --grouping merged
+```
+
+The first three stages use the stored attribute tensors as groups; add `--grouping merged` to each for the variant
+that merges the two indirect-light tensors (Fig. 6).
+
+**FC-GS reference** (HRAvatar, FC-GS environment for encoding)
+
+```bash
+export CRC_FCGS_PYTHON=/path/to/fcgs-env/bin/python
+
+python experiments/fcgs.py sweep justin nf_02 person_0004
+python experiments/fcgs.py encode $EVAL
+python experiments/fcgs.py evaluate $EVAL --level middle
+```
+
+`evaluate` also takes `--level low` and `--level high`.
+
+**Completions and controls** (read the stored results under `<outputs>`)
+
+```bash
+OUT=/path/to/outputs
+
+python experiments/pl1_fill.py $OUT hravatar $EVAL
+python experiments/both_controls_image.py $OUT hravatar $EVAL
+python experiments/both_controls_image.py $OUT r3dg $SCENES
+```
+
+`pl1_fill.py` evaluates the P_L1 design at the first-stage rates; `both_controls_image.py` evaluates the image design
+that sees both calibration controls (S_2). For GaussianAvatars, run `pl1_fill.py` with `gaussianavatars` and that
+family's evaluation identities.
 
 ## Status
 
