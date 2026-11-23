@@ -88,7 +88,6 @@ for yi, (a, name, q) in enumerate(rows):
     bx.scatter([1 + m], [y], s=40 if q == 'R' else 30, color=C[q], edgecolors='#fcfcfb', linewidths=1.0, zorder=4)
     bx.text(5.3, y, f'{m * 100:+.0f}%'.replace('-', '\u2212'), va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold' if q == 'R' else 'normal')
     bx.text(-0.02, y, {'S': 'image (S)', 'R': 'ENCORE (R)'}[q], va='center', ha='right', fontsize=6, color=INK if q == 'R' else INK2, fontweight='bold' if q == 'R' else 'normal', transform=bx.get_yaxis_transform())
-    if q == 'S' and a == 'R3DG': ax_ = bx; ax_.text(0.015, y + 0.55, '≈ similar on average: source views already lit', va='center', ha='left', fontsize=5.6, color=INK2, fontstyle='italic', bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85), zorder=7, transform=ax_.get_yaxis_transform())
     if q == 'S': bx.text(-0.02, y + 0.55, name, va='center', ha='right', fontsize=6.5, color=INK, fontweight='normal', transform=bx.get_yaxis_transform())
 bx.set_ylim(-2.1, 5.9); bx.set_xscale('log'); bx.set_xlim(0.4, 5.4); bx.axvline(1, color=INK2, lw=0.8, zorder=1); bx.axvspan(1, 5.4, color='#f3f2ee', lw=0, zorder=0); better(bx, 'left')
 bx.xaxis.set_major_locator(FixedLocator([0.5, 1, 2, 3])); bx.xaxis.set_major_formatter(FixedFormatter(['0.5', '1', '2', '3'])); bx.xaxis.set_minor_locator(NullLocator())
