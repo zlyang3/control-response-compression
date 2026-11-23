@@ -1,4 +1,6 @@
-"""Fig. 6 (relightable scenes): (a) R_sh relative to the baseline under one merged and one-per-tensor grouping, per rate; (b) R_sh/S_sh per scene under both groupings; (c) re-traced visibility check.
+"""Fig. 6 (relightable scenes): (a) response error against bits per Gaussian for each design, with the codec's default
+rule at its own budget; (b) every scene's response error under ENCORE relative to uniform bits. The grouping variant and
+the re-traced visibility check are in Supplementary Fig. S1 (figures/supp_fig1_r3dg.py).
 
     python figures/fig6_r3dg.py <collect dir> <out stem>
 """
@@ -7,93 +9,78 @@ from collections import defaultdict
 import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
 coll, out = sys.argv[1], sys.argv[2]
-data = f'{coll}/r3dg.csv'
-plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 0,
-                     'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42})
+plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
+                     'xtick.major.size': 2.5, 'ytick.major.size': 2.5, 'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#52514e',
+                     'pdf.fonttype': 42, 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans'})
 INK, INK2, MUTED, GRID, SH = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1', '#f3f2ee'
+C = {'R': '#2a78d6', 'S': '#1baf7a', 'P': '#eb6834', 'U': '#8a8984', 'H': '#0b0b0b'}
+MINUS = '−'
+BITS = {'b8': 528, 'b10': 660, 'b12': 792}
 
-
-def better(ax, where='left', text='better'):
-    """Grey cue for the favourable direction, inside the axes along the bottom edge."""
-    kw = dict(transform=ax.transAxes, fontsize=6.3, color='#52514e', va='bottom', zorder=6)
-    if where == 'left':
-        ax.text(0.015, 0.02, '← ' + text, ha='left', **kw)
-    elif where == 'right':
-        ax.text(0.985, 0.02, text + ' →', ha='right', **kw)
-    elif where == 'down-left':
-        ax.annotate(text, xy=(0.04, 0.05), xytext=(0.17, 0.17), xycoords='axes fraction', textcoords='axes fraction', fontsize=6.3,
-                    color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
-C = {'R': '#2a78d6', 'S': '#1baf7a'}
-v = defaultdict(dict)
-for r in csv.DictReader(open(data)): v[(r['set'], r['unit'], r['tier'])][r['design']] = float(r['resp'])
-scenes = sorted({k[1] for k in v if k[0] == 'native'})
-def boot(x):
-    rng = np.random.default_rng(1711); b = np.array([rng.choice(x, len(x)).mean() for _ in range(20000)]); return np.percentile(b, [2.5, 97.5]).tolist()
-def style(ax):
-    ax.set_yticks([])
-    for s in ['top', 'right', 'left']: ax.spines[s].set_visible(False)
+u = defaultdict(dict)
+for r in csv.DictReader(open(f'{coll}/units.csv')):
+    if r['asset'] == 'R3DG': u[(r['unit'], r['rate'])][r['design']] = float(r['resp'])
+h = defaultdict(dict)
+for r in csv.DictReader(open(f'{coll}/heuristic.csv')):
+    if r['asset'] == 'R3DG': h[r['unit']][r['design']] = float(r['resp'])
+q = defaultdict(dict)
+for r in csv.DictReader(open(f'{coll}/r3dg.csv')): q[(r['set'], r['unit'], r['tier'])][r['design']] = float(r['resp'])
+scenes = sorted({k[0] for k in u})
 stats = {}
-fig = plt.figure(figsize=(183 / 25.4, 64 / 25.4))
-G = [fig.add_gridspec(1, 1, left=l, right=r, top=0.72, bottom=0.21) for l, r in [(0.085, 0.33), (0.47, 0.66), (0.80, 0.985)]]
-# a
-ax = fig.add_subplot(G[0][0, 0]); rows = [('b8', 'U', '528 bits'), ('b10', 'U', '660'), ('b12', 'U', '792'), ('bH', 'H', '552')]
-for yi, (t, base, lab) in enumerate(rows):
-    y = len(rows) - 1 - yi
-    for gi, (g, filled, dy) in enumerate([('merged', False, 0.17), ('native', True, -0.17)]):
-        r = np.array([v[(g, s, t)]['R_sh'] / v[(g, s, t)][base] for s in scenes]); m = r.mean(); ci = boot(r)
-        stats[f'a|{g}|{t}|R_sh_vs_{base}'] = dict(mean_ratio=float(m), ci=ci, better=int((r < 1).sum()), n=len(r))
-        ax.scatter(r, np.full(len(r), y + dy), s=6, color=C['R'], alpha=0.3, linewidths=0, zorder=2)
-        ax.plot(ci, [y + dy] * 2, color=INK2, lw=0.9, zorder=3)
-        ax.scatter([m], [y + dy], s=24, color=C['R'] if filled else '#fcfcfb', edgecolors=C['R'], linewidths=1.0, zorder=4)
-        ax.text(9.5, y + dy, f'{(m - 1) * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6, color=INK)
-    ax.text(-0.02, y, t if base == 'U' else 'bH', va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=ax.get_yaxis_transform())
-    ax.text(-0.02, y - 0.32, lab, va='center', ha='right', fontsize=5.5, color=INK2, transform=ax.get_yaxis_transform())
-ax.set_xscale('log'); ax.set_xlim(0.02, 10); ax.set_ylim(-0.95, 3.6); ax.axvline(1, color=INK2, lw=0.8); ax.axvspan(1, 10, color=SH, lw=0, zorder=0); better(ax, 'left')
-ax.xaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1, 3])); ax.xaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1', '3'])); ax.xaxis.set_minor_locator(NullLocator())
-for x in [0.03, 0.1, 0.3, 3]: ax.axvline(x, color=GRID, lw=0.5, zorder=0)
-style(ax); ax.set_xlabel('R design / baseline (log)', color=INK2)
-ax.set_title('Grouping decides the gain', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=24)
-ax.text(0, 1.03, 'open: indirect light as one group (48 ch.)\nfilled: stored tensors (DC 3 + rest 45)', transform=ax.transAxes, fontsize=5.8, color=INK2, va='bottom')
+
+fig = plt.figure(figsize=(183 / 25.4, 66 / 25.4))
+G = [fig.add_gridspec(1, 1, left=l, right=r, top=0.76, bottom=0.2) for l, r in [(0.075, 0.44), (0.62, 0.90)]]
+
+# a: rate-distortion over the eight scenes
+ax = fig.add_subplot(G[0][0, 0])
+LINES = [('U', 'uniform bits', C['U'], '-', 1.1), ('P', 'parameter fidelity (P)', C['P'], '-', 1.1), ('S_sh', 'image-guided (S)', C['S'], (0, (3, 1.5)), 1.1),
+         ('R_sh', 'ENCORE (R)', C['R'], '-', 1.8)]
+for d, lab, col, ls, lw in LINES:
+    ys = [1e4 * np.mean([u[(s, t)][d] for s in scenes]) for t in BITS]; stats[f'a|{d}'] = ys
+    ax.plot(list(BITS.values()), ys, color=col, ls=ls, lw=lw, zorder=3 + (d == 'R_sh'))
+    ax.scatter(list(BITS.values()), ys, s=16 if d != 'R_sh' else 22, color=col, edgecolors='#fcfcfb', linewidths=0.7, zorder=4 + (d == 'R_sh'))
+hH = 1e4 * np.mean([h[s]['H'] for s in scenes]); hR = 1e4 * np.mean([h[s]['R_sh'] for s in scenes]); stats['a|H'] = hH; stats['a|R_sh@H'] = hR
+ax.scatter([552], [hH], s=26, marker='s', color=C['H'], zorder=5); ax.scatter([552], [hR], s=22, color=C['R'], edgecolors='#fcfcfb', linewidths=0.7, zorder=5)
+ax.annotate('', xy=(552, hR * 1.08), xytext=(552, hH * 0.92), arrowprops=dict(arrowstyle='-|>', color=INK2, lw=0.7, mutation_scale=6))
+ax.text(552, hR / 1.8, f'{MINUS}{(1 - np.mean([h[s]["R_sh"] / h[s]["H"] for s in scenes])) * 100:.0f}% vs\ndefault rule',
+        fontsize=5.8, color=INK, va='top', ha='center', fontweight='bold', linespacing=1.1, zorder=8,
+        bbox=dict(boxstyle='round,pad=0.15', fc='white', ec='none', alpha=0.9))
+red = 1 - np.mean([np.mean([u[(s, t)]['R_sh'] / u[(s, t)]['U'] for t in BITS]) for s in scenes]); stats['a|R_vs_U'] = red
+top = 1.6 * max(max(stats[f'a|{d}']) for d, *_ in LINES)
+ax.set_yscale('log'); ax.set_xlim(500, 815); ax.set_ylim(0.012, top)
+ax.yaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100])); ax.yaxis.set_major_formatter(FixedFormatter(['0.1', '1', '10', '100'])); ax.yaxis.set_minor_locator(NullLocator())
+ax.set_xticks([528, 660, 792]); ax.set_xlabel('Bits per Gaussian', color=INK2); ax.set_ylabel('Response error (×10$^{-4}$, log)', color=INK2)
+for s_ in ['top', 'right']: ax.spines[s_].set_visible(False)
+for y in [0.1, 1, 10]: ax.axhline(y, color=GRID, lw=0.5, zorder=0)
+ax.set_title(f'ENCORE: {MINUS}{red * 100:.0f}% vs uniform bits', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=12)
+hd = [Line2D([], [], color=c, ls=ls, lw=lw, marker='o', ms=3.5, mfc=c, mec='#fcfcfb') for _, _, c, ls, lw in LINES] + [Line2D([], [], ls='none', marker='s', ms=4, color=C['H'])]
+leg = ax.legend(hd, [l for _, l, _, _, _ in LINES] + ['default rule'], loc='lower left', frameon=False, fontsize=5.6, handlelength=2.0, borderaxespad=0.2, labelspacing=0.3)
+[t.set_fontweight('bold') for t in leg.get_texts() if 'ENCORE' in t.get_text()]
 fig.text(0.005, 0.93, 'a', fontsize=9, fontweight='bold', color=INK)
-# b
+
+# b: every scene
 bx = fig.add_subplot(G[1][0, 0])
-for yi, (g, filled, lab) in enumerate([('merged', False, 'one group'), ('native', True, 'stored tensors')]):
-    y = 1 - yi; per = []
-    for s in scenes:
-        rr = [v[(g, s, t)]['R_sh'] / v[(g, s, t)]['S_sh'] for t in ['b8', 'b10', 'b12']]; per.append(np.mean(rr))
-        bx.scatter(rr, y + np.random.default_rng(len(s) + yi).uniform(-0.12, 0.12, 3), s=7, color=C['R'], alpha=0.35, linewidths=0, zorder=2)
-    per = np.array(per); red = 1 - per; m = red.mean(); ci = boot(red)
-    stats[f'b|{g}|R_sh_vs_S_sh'] = dict(mean_reduction=float(m), ci_identity_level=ci, n=len(per))
-    bx.plot([1 - ci[1], 1 - ci[0]], [y, y], color=INK2, lw=0.9, zorder=3)
-    bx.scatter([1 - m], [y], s=26, color=C['R'] if filled else '#fcfcfb', edgecolors=C['R'], linewidths=1.0, zorder=4)
-    bx.text(1.95, y, f'{-m * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6, color=INK)
-    bx.text(-0.02, y, lab, va='center', ha='right', fontsize=6, color=INK2, transform=bx.get_yaxis_transform())
-bx.set_xscale('log'); bx.set_xlim(0.45, 2.0); bx.set_ylim(-0.95, 1.6); bx.axvline(1, color=INK2, lw=0.8); bx.axvspan(1, 2.0, color=SH, lw=0, zorder=0); better(bx, 'left', 'favours R'); better(bx, 'right', 'favours S')
-bx.xaxis.set_major_locator(FixedLocator([0.5, 1, 1.5])); bx.xaxis.set_major_formatter(FixedFormatter(['0.5', '1', '1.5'])); bx.xaxis.set_minor_locator(NullLocator())
-style(bx); bx.set_xlabel('R design / S design (log)', color=INK2)
-bx.set_title('Response vs image', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=24)
-bx.text(0, 1.03, '8 scenes × 3 rates; mean,\n95% CI over scenes', transform=bx.transAxes, fontsize=5.8, color=INK2, va='bottom')
-fig.text(0.37, 0.93, 'b', fontsize=9, fontweight='bold', color=INK)
-# c
-cx = fig.add_subplot(G[2][0, 0]); rsc = sorted({k[1] for k in v if k[0] == 'retrace'}); rows = [(s, q) for s in rsc for q in ['S', 'R']]
-for yi, (s, q) in enumerate(rows):
-    y = len(rows) - 1 - yi - (yi // 2) * 0.5
-    fz = v[('merged', s, 'b10')][f'{q}_sh'] / v[('merged', s, 'b10')]['U']
-    rt = np.mean([v[('retrace', s, f'rep{i}')][f'{q}_sh'] / v[('retrace', s, f'rep{i}')]['U'] for i in range(3)])
-    stats[f'c|{s}|{q}_sh_vs_U'] = dict(frozen=float(fz), retraced=float(rt))
-    cx.plot([fz, rt], [y, y], color=GRID, lw=1.5, zorder=1)
-    cx.scatter([fz], [y], s=22, color=C[q], zorder=3, edgecolors='#fcfcfb', linewidths=0.8)
-    cx.scatter([rt], [y], s=22, color='#fcfcfb', edgecolors=C[q], linewidths=1.0, zorder=3)
-    cx.text(-0.02, y, {'S': 'image (S)', 'R': 'response (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=cx.get_yaxis_transform())
-    if q == 'S': cx.text(-0.02, y + 0.55, s.replace('_', ' '), va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=cx.get_yaxis_transform())
-cx.set_xscale('log'); cx.set_xlim(0.03, 1.05); cx.set_ylim(-1.6, 5.9); cx.axvline(1, color=INK2, lw=0.8); better(cx, 'left')
-cx.xaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1])); cx.xaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1'])); cx.xaxis.set_minor_locator(NullLocator())
-for x in [0.1, 0.3]: cx.axvline(x, color=GRID, lw=0.5, zorder=0)
-style(cx); cx.set_xlabel('Design / uniform bits (log)', color=INK2)
-cx.set_title('Re-traced visibility', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=24)
-cx.text(0, 1.03, 'filled: frozen teacher visibility\nopen: re-traced from decoded geometry', transform=cx.transAxes, fontsize=5.8, color=INK2, va='bottom')
-fig.text(0.70, 0.93, 'c', fontsize=9, fontweight='bold', color=INK)
-fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=300); json.dump(stats, open(out + '_summary.json', 'w'), indent=1)
-for k, x in stats.items(): print(k, x)
+per = {s: [u[(s, t)]['R_sh'] / u[(s, t)]['U'] for t in BITS] for s in scenes}
+order = sorted(scenes, key=lambda s: np.mean(per[s]))
+for yi, s in enumerate(order):
+    y = len(order) - 1 - yi; r = per[s]; m = np.mean(r); stats[f'b|{s}'] = dict(per_rate=r, mean=m)
+    bx.plot([min(r), max(r)], [y, y], color=GRID, lw=2.2, zorder=1, solid_capstyle='round')
+    bx.scatter(r, [y] * 3, s=8, color=C['R'], alpha=0.45, linewidths=0, zorder=2)
+    bx.scatter([m], [y], s=30, color=C['R'], edgecolors='#fcfcfb', linewidths=0.8, zorder=3)
+    bx.text(3.3, y, f'{MINUS}{(1 - m) * 100:.0f}%', va='center', ha='right', fontsize=6.3, color=INK, fontweight='bold')
+    bx.text(-0.02, y, s.replace('_', ' '), va='center', ha='right', fontsize=6.2, color=INK, transform=bx.get_yaxis_transform())
+bx.set_xscale('log'); bx.set_xlim(0.015, 3.4); bx.set_ylim(-0.7, len(order) - 0.3); bx.axvline(1, color=INK2, lw=0.8)
+bx.text(1, 1.01, 'uniform', ha='center', va='bottom', fontsize=5.6, color=INK2, transform=bx.get_xaxis_transform())
+bx.xaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1])); bx.xaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1'])); bx.xaxis.set_minor_locator(NullLocator())
+for x in [0.03, 0.1, 0.3]: bx.axvline(x, color=GRID, lw=0.5, zorder=0)
+bx.set_yticks([]); [bx.spines[s_].set_visible(False) for s_ in ['top', 'right', 'left']]
+bx.set_xlabel('ENCORE / uniform bits (log)', color=INK2)
+bx.set_title('Every scene improves', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=12)
+bx.text(0.015, 0.02, '← better', transform=bx.transAxes, fontsize=6.3, color=INK2, va='bottom')
+fig.text(0.53, 0.93, 'b', fontsize=9, fontweight='bold', color=INK)
+
+fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=300); json.dump(stats, open(out + '_summary.json', 'w'), indent=1, default=float)
+print(json.dumps({k: v for k, v in stats.items() if k.startswith(('a|R_vs', 'a|H', 'a|R_sh@'))}, default=float))

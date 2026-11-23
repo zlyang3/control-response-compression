@@ -23,12 +23,15 @@ mb = {l: np.mean([res[s][l]['natural_bytes'] for s in res]) / 1e6 for l in LAMBD
 err = {(l, k): 1e3 * np.mean([res[s][l]['metrics'][k] for s in res]) for l in LAMBDAS for k in KEYS}
 best = {k: min(err[(l, k)] for l in LAMBDAS) for k in KEYS}
 cell = lambda l, k: (f'\\textbf{{{err[(l, k)]:.5f}}}' if err[(l, k)] == best[k] else f'{err[(l, k)]:.5f}')
-lines = [r'\begin{table}[htbp]', r'\centering',
-         r'\caption{Native FC-GS checkpoint comparison on three development identities with 12-bit material and dynamic attributes. '
-         r'Errors are MAE multiplied by $10^3$; storage is in decimal MB. Bold values mark the lowest errors.}',
-         r'\label{tab:lambda}', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{@{}rrrrrr@{}}', r'\toprule',
-         r'$\lambda$ & MB & \shortstack{Captured\\image} & \shortstack{Relit\\image} & \shortstack{Expression\\response} & \shortstack{Relighting\\response}\\',
+lines = [r'\begin{table}[p]', r'\centering',
+         r'\caption{\textbf{FC-GS is compared at its best checkpoint, chosen without the evaluation identities.} '
+         r'Four FC-GS checkpoints ($\lambda$) on the three development identities, with material and dynamic attributes at 12 bits. '
+         r'$\lambda=10^{-4}$ gives the lowest error on every metric and is used at all three storage levels of Fig.~\ref{fig:rates}a,b. '
+         r'Storage barely changes with $\lambda$ because FC-GS codes only the geometry. '
+         r'Errors are MAE multiplied by $10^3$; storage is in decimal MB. Arrows mark columns where lower is better; bold values mark the lowest errors.}',
+         r'\label{tab:lambda}', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrr@{}}', r'\toprule',
+         r'$\lambda$ & MB & \shortstack{Captured\\image $\downarrow$} & \shortstack{Relit\\image $\downarrow$} & \shortstack{Expression\\response $\downarrow$} & \shortstack{Relighting\\response $\downarrow$}\\',
          r'\midrule']
 lines += [f'{l} & {mb[l]:.3f} & ' + ' & '.join(cell(l, k) for k in KEYS) + r'\\' for l in LAMBDAS]
-lines += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
+lines += [r'\bottomrule', r'\end{tabular*}', r'\end{table}']
 (OUTD / 'lambda-table.tex').write_text('\n'.join(lines) + '\n'); print('wrote lambda-table.tex')

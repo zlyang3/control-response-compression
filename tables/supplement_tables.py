@@ -112,12 +112,13 @@ for t, lab in [('b8', 'b8'), ('b10_lpips', 'b10'), ('b12_lpips', 'b12')]:
     for n in ['U', 'S_sh', 'R_sh']: LP['GaussianAvatars'][(lab, n)] = float(np.mean([lp_ga(f'{H3}/ga/{s}/{t}/results.json', n) for s in ga_ids]))
 for t in ['b8', 'b10', 'b12']:
     for n in ['U', 'S_sh', 'R_sh']: LP['R3DG'][(t, n)] = float(np.mean([json.load(open(f'{H4B}/eval/{s}/results.json'))[t][n]['lpips_relit'] for s in scenes]))
-lines = ['\\begin{table}[htbp]\\centering\\footnotesize', '\\caption{Mean LPIPS (AlexNet; $\\times10^{3}$) of relit (HRAvatar, R3DG) or expression (GaussianAvatars) images relative to the uncompressed asset. R3DG uses the LPIPS implementation bundled with its code; absolute values are comparable only within an asset.}',
-         '\\label{tab:lpips}', '\\begin{tabular}{@{}llrrr@{}}', '\\toprule', 'Asset & Rate & U & S$_{\\mathrm{sh}}$ & R$_{\\mathrm{sh}}$\\\\', '\\midrule']
+lines = ['\\begin{table}[p]\\centering\\footnotesize', '\\caption{\\textbf{Perceptual error follows response error.} Mean LPIPS (AlexNet; $\\times10^{3}$) of relit (HRAvatar, R3DG) or expression (GaussianAvatars) images relative to the uncompressed asset. R3DG uses the LPIPS implementation bundled with its code; absolute values are comparable only within an asset. Lower is better; bold marks the lowest value in each row.}',
+         '\\label{tab:lpips}', '\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llrrr@{}}', '\\toprule', 'Asset & Rate & U $\\downarrow$ & S$_{\\mathrm{sh}}$ $\\downarrow$ & R$_{\\mathrm{sh}}$ $\\downarrow$\\\\', '\\midrule']
 for a in ['HRAvatar', 'GaussianAvatars', 'R3DG']:
     for i, t in enumerate(sorted({k[0] for k in LP[a]}, key=lambda x: int(''.join(c for c in x if c.isdigit())))):
-        lines.append(f'{a if i == 0 else ""} & {t} & ' + ' & '.join(f'{LP[a][(t, n)] * 1e3:.3f}' for n in ['U', 'S_sh', 'R_sh']) + '\\\\')
+        vals = [f'{LP[a][(t, n)] * 1e3:.3f}' for n in ['U', 'S_sh', 'R_sh']]; low = min(vals, key=float)
+        lines.append(f'{a if i == 0 else ""} & {t} & ' + ' & '.join(f'\\textbf{{{v}}}' if v == low else v for v in vals) + '\\\\')
     lines.append('\\addlinespace[2pt]')
-lines += ['\\bottomrule', '\\end{tabular}', '\\end{table}']
+lines += ['\\bottomrule', '\\end{tabular*}', '\\end{table}']
 w('lpips.tex', '\n'.join(lines) + '\n')
 json.dump({a: {f'{k[0]}|{k[1]}': x for k, x in d.items()} for a, d in LP.items()}, open(os.path.join(OUTD, 'lpips_means.json'), 'w'), indent=1)

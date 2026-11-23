@@ -23,9 +23,9 @@ y0 = int(np.clip(cy - half, 0, H - 2 * half)); x0 = int(np.clip(cx - half, 0, W 
 LEVELS = [('low', '144 bits, 8-bit dynamics'), ('middle', '176 bits, 10-bit dynamics')]
 
 
-def tag(ax, x, s, ha, bold=False):
-    ax.text(x, 0.035, s, transform=ax.transAxes, color='white', fontsize=6.2, ha=ha, va='bottom', fontweight='bold' if bold else 'normal',
-            bbox=dict(boxstyle='round,pad=0.18,rounding_size=0.15', fc='black', ec='none', alpha=0.55))
+def tag(ax, x, s, ha, bold=False, hi=False):
+    ax.text(x, 0.035, s, transform=ax.transAxes, color='white', fontsize=6.2, ha=ha, va='bottom', fontweight='bold' if (bold or hi) else 'normal',
+            bbox=dict(boxstyle='round,pad=0.18,rounding_size=0.15', fc='#2a78d6' if hi else 'black', ec='none', alpha=0.9 if hi else 0.55))
 
 
 fig = plt.figure(figsize=(183 / 25.4, 78 / 25.4), facecolor='white')
@@ -45,7 +45,7 @@ for r, (lv, desc) in enumerate(LEVELS):
             ax.imshow(np.clip((t0, t1)[j][cr], 0, 1)); ax.text(0.5, -0.03, ('captured light', 'new light')[j], transform=ax.transAxes, ha='center', va='top', fontsize=5.8, color=INK2)
         else:
             n, title, col = COLS[j - 2]; im = ax.imshow(np.maximum(E[n][cr], vmax / 300), cmap='magma', norm=norm)
-            tag(ax, 0.035, f'{mae[n] * 1e4:.2f}', 'left', True)
+            tag(ax, 0.035, f'{mae[n] * 1e4:.2f}', 'left', True, hi=(n == 'R_sh'))
             mb = meta['bytes'][f'{lv}_{n}'] / 1e6; tag(ax, 0.965, f'{mb:.1f} MB', 'right')
             if r == 0: ax.set_title(title, fontsize=6.4, color=col, fontweight='bold', pad=3)
         if j == 0:

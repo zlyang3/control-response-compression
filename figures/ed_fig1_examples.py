@@ -12,7 +12,7 @@ plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'pdf.font
 INK, INK2 = '#0b0b0b', '#52514e'
 C = {'R_sh': '#2a78d6', 'S_sh': '#1baf7a', 'P': '#eb6834', 'U': '#8a8984'}
 NAMES = ['U', 'P', 'S_sh', 'R_sh']
-TITLE = {'U': 'Uniform bits', 'P': 'Parameter fidelity (P)', 'S_sh': 'Image-guided (S)', 'R_sh': 'Response-guided (R)'}
+TITLE = {'U': 'Uniform bits', 'P': 'Parameter fidelity (P)', 'S_sh': 'Image-guided (S)', 'R_sh': 'ENCORE (R)'}
 MINUS = '−'
 # (directory, row label, rate, key of source control, key of changed control, view index or None, source label, changed label)
 ROWS = [('hr2_person_0000', 'HRAvatar\nperson_0000', 176, 'cap_0', 'quadrangle_cloudy_0', None, 'captured light', 'new light'),
@@ -39,9 +39,9 @@ def crop_of(t0, bgval):
     return slice(y0, y0 + s), slice(x0, x0 + s)
 
 
-def tag(ax, x, y, s, ha, bold=False):
-    ax.text(x, y, s, transform=ax.transAxes, color='white', fontsize=6.2, ha=ha, va='bottom', fontweight='bold' if bold else 'normal',
-            bbox=dict(boxstyle='round,pad=0.18,rounding_size=0.15', fc='black', ec='none', alpha=0.55))
+def tag(ax, x, y, s, ha, bold=False, hi=False):
+    ax.text(x, y, s, transform=ax.transAxes, color='white', fontsize=6.2, ha=ha, va='bottom', fontweight='bold' if (bold or hi) else 'normal',
+            bbox=dict(boxstyle='round,pad=0.18,rounding_size=0.15', fc=C['R_sh'] if hi else 'black', ec='none', alpha=0.9 if hi else 0.55))
 
 
 FW, FH = 183 / 25.4, 190 / 25.4
@@ -70,7 +70,7 @@ for r, (d, name, rate, k0, k1, v, c0lab, c1lab) in enumerate(ROWS):
             n = NAMES[j - 2]; im = ax.imshow(np.maximum(E[n][cr], vmax / 300), cmap='magma', norm=norm, interpolation='lanczos')
             tag(ax, 0.035, 0.035, f'{mae[n] * 1e4:.2f}', 'left', bold=True)
             if n != 'U':
-                dd = (mae[n] / mae['U'] - 1) * 100; tag(ax, 0.965, 0.035, f'{dd:+.0f}%'.replace('-', MINUS), 'right')
+                dd = (mae[n] / mae['U'] - 1) * 100; tag(ax, 0.965, 0.035, f'{dd:+.0f}%'.replace('-', MINUS), 'right', hi=(n == 'R_sh'))
             if r == 0: ax.set_title(TITLE[n], fontsize=6.6, color=C[n], fontweight='bold', pad=3)
         if j == 0:
             ax.text(-0.08, 0.58, name, transform=ax.transAxes, ha='right', va='center', fontsize=6.6, fontweight='bold', color=INK, linespacing=1.15)

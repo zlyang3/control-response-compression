@@ -36,7 +36,7 @@ T = {n: {t: (1e3 * np.mean([float(r['expr']) for r in F[(n, t)]]), 1e3 * np.mean
 MB = {t: np.mean([float(r['complete_bytes']) for r in F[('U', t)]]) / 1e6 for t in ['low', 'middle', 'high']}
 FMB = {t: np.mean([float(r['complete_bytes']) for r in F[('FCGS', t)]]) / 1e6 for t in ['low', 'middle', 'high']}
 STY = {'U': ('GSCodec, uniform bits', C['U'], 'o', '-', True), 'S_sh': ('+ image allocation (S, shared)', C['S'], 'o', '-', True),
-       'R_sh': ('+ ENCORE (R, shared)', C['R'], 'o', '-', True), 'R_id': ('+ ENCORE (R, own)', C['R'], 'o', (0, (2, 1.5)), False),
+       'R_sh': ('+ ENCORE (R, shared)', C['R'], 'o', '-', True),
        'FCGS': ('FC-GS (feed-forward codec)', C['F'], '^', (0, (1, 1.5)), True)}
 TIERS = ['low', 'middle', 'high']
 fig = plt.figure(figsize=(183 / 25.4, 66 / 25.4))
@@ -46,7 +46,7 @@ for pi, (mi, ttl) in enumerate([(1, 'Relighting response'), (0, 'Expression resp
     ax = fig.add_subplot(gs[0, pi])
     for n, (lab, col, mk, ls, filled) in STY.items():
         xs = [FMB[t] if n == 'FCGS' else MB[t] for t in TIERS]; ys = [T[n][t][mi] for t in TIERS]
-        ax.plot(xs, ys, color=col, lw=1.2 if n != 'R_id' else 1.0, ls=ls, zorder=3)
+        ax.plot(xs, ys, color=col, lw=1.7 if n == 'R_sh' else (1.2 if n != 'R_id' else 1.0), ls=ls, zorder=3)
         ax.scatter(xs, ys, s=18, marker=mk, color=col if filled else '#fcfcfb', edgecolors='#fcfcfb' if filled else col, linewidths=0.8 if filled else 1.0, zorder=4)
     ax.set_yscale('log'); ax.set_ylim(0.025, 1.8); ax.set_xlim(43, 71); better(ax, 'down-left')
     ax.yaxis.set_major_locator(FixedLocator([0.03, 0.1, 0.3, 1])); ax.yaxis.set_major_formatter(FixedFormatter(['0.03', '0.1', '0.3', '1'])); ax.yaxis.set_minor_locator(NullLocator())
@@ -58,7 +58,8 @@ for pi, (mi, ttl) in enumerate([(1, 'Relighting response'), (0, 'Expression resp
     ax.text(0, 1.03, 'HRAvatar, 7 identities', transform=ax.transAxes, fontsize=6, color=INK2, va='bottom')
     fig.text(0.005 if pi == 0 else 0.275, 0.93, 'ab'[pi], fontsize=9, fontweight='bold', color=INK)
 h = [plt.Line2D([], [], color=c, ls=ls, marker=mk, ms=4, mfc=c if f else '#fcfcfb', mec=c, lw=1.1) for (_, c, mk, ls, f) in STY.values()]
-fig.legend(h, [s[0] for s in STY.values()], loc='lower left', bbox_to_anchor=(0.05, -0.01), ncol=3, frameon=False, fontsize=6, handlelength=2.6, columnspacing=1.2)
+leg = fig.legend(h, [s[0] for s in STY.values()], loc='lower left', bbox_to_anchor=(0.05, -0.01), ncol=2, frameon=False, fontsize=6, handlelength=2.6, columnspacing=1.2)
+[t.set_fontweight('bold') for t in leg.get_texts() if 'ENCORE' in t.get_text()]
 # c: vs heuristic at its own rate (one rate per asset; unit = identity/scene)
 v = defaultdict(dict)
 for r in csv.DictReader(open(f'{coll}/heuristic.csv')): v[(r['asset'], r['unit'])][r['design']] = float(r['resp'])
@@ -72,11 +73,13 @@ for yi, (a, q) in enumerate(rows):
     stats[f'{a}|{q}_sh_vs_H'] = dict(n=int(len(r)), mean_reduction=float(m), ci=ci, better=int((r < 1).sum()))
     cx.scatter(r, y + np.random.default_rng(5 + yi).uniform(-0.15, 0.15, len(r)), s=8, color=C[q], alpha=0.4, linewidths=0, zorder=2)
     cx.plot([1 - ci[1], 1 - ci[0]], [y, y], color=INK2, lw=1.0, zorder=3)
-    cx.scatter([1 - m], [y], s=30, color=C[q], edgecolors='#fcfcfb', linewidths=1.0, zorder=4)
-    cx.text(3.6, y, f'{-m * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6.5, color=INK)
-    cx.text(-0.02, y, {'S': 'image (S)', 'R': 'ENCORE (R)'}[q], va='center', ha='right', fontsize=6, color=INK2, transform=cx.get_yaxis_transform())
+    hi = q == 'R'
+    cx.scatter([1 - m], [y], s=40 if hi else 30, color=C[q], edgecolors='#fcfcfb', linewidths=1.0, zorder=4)
+    cx.text(3.6, y, f'{-m * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold' if hi else 'normal')
+    cx.text(-0.02, y, {'S': 'image (S)', 'R': 'ENCORE (R)'}[q], va='center', ha='right', fontsize=6, color=INK if hi else INK2, fontweight='bold' if hi else 'normal', transform=cx.get_yaxis_transform())
+    if q == 'S' and a == 'R3DG': ax_ = cx; ax_.text(0.015, y + 0.55, '≈ equivalent: source views already lit', va='center', ha='left', fontsize=5.6, color=INK2, fontstyle='italic', bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85), zorder=7, transform=ax_.get_yaxis_transform())
     if q == 'S':
-        cx.text(-0.02, y + 0.55, 'Relightable scenes' if a == 'R3DG' else a, va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold', transform=cx.get_yaxis_transform())
+        cx.text(-0.02, y + 0.55, 'Relightable scenes' if a == 'R3DG' else a, va='center', ha='right', fontsize=6.5, color=INK, fontweight='normal', transform=cx.get_yaxis_transform())
 cx.set_ylim(-2.1, 5.9); cx.set_xscale('log'); cx.set_xlim(0.15, 3.7); cx.axvline(1, color=INK2, lw=0.8); cx.axvspan(1, 3.7, color='#f3f2ee', lw=0, zorder=0); better(cx, 'left')
 cx.xaxis.set_major_locator(FixedLocator([0.2, 0.5, 1, 2])); cx.xaxis.set_major_formatter(FixedFormatter(['0.2', '0.5', '1', '2'])); cx.xaxis.set_minor_locator(NullLocator())
 for xv in [0.2, 0.5, 2]: cx.axvline(xv, color=GRID, lw=0.5, zorder=0)

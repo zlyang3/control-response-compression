@@ -69,7 +69,7 @@ for (x, col, name, f, who), (bx, cw) in zip(crit, BX):
 
 # ---------------- b: equal storage, error maps ----------------
 head(0.515, 0.995, 'b', 'Same storage, different allocation (relit HRAvatar)')
-L = {'U': ('Uniform bits', C['U']), 'S_sh': ('Image-guided', C['S']), 'R_sh': ('Response-guided', C['R'])}
+L = {'U': ('Uniform bits', C['U']), 'S_sh': ('Image-guided', C['S']), 'R_sh': ('ENCORE', C['R'])}
 bw_ = 0.118; gx = 0.012; bx0 = 0.615; by_top = 0.915 - th(bw_)
 norm = PowerNorm(0.5, vmin=0, vmax=vmax)
 r_cap = cap['R_sh'].mean() / cap['S_sh'].mean() - 1; r_res = resp['R_sh'].mean() / resp['S_sh'].mean() - 1

@@ -57,7 +57,7 @@ bash reproduce.sh results out          # PYTHON=<interpreter> to choose the inte
 This recomputes every bit schedule and sensitivity and checks them against the published ones
 (`verify/reproduce_designs.py`), recomputes every pooled statistic of Figs. 3–5 and Extended Data Table 1 and checks
 it against the published values (`verify/reproduce_statistics.py`), and writes the Supplementary and Extended Data
-tables and the data figures (Figs. 3–6, Extended Data Figs. 2, 3, 5 and 6) to `out/`. It takes a few minutes.
+tables and the data figures (Figs. 3–6, Extended Data Figs. 2, 3, 5, 6 and 7, Supplementary Fig. S1) to `out/`. It takes a few minutes.
 
 The archive does not contain renders, compressed packets, trained assets or visibility tensors. The example figures
 (Figs. 1b and 2, Extended Data Figs. 1 and 4) show renders of the avatars and need the trained assets. The test PSNR of the R3DG scenes (Supplementary Table S11) comes
@@ -110,7 +110,7 @@ python experiments/r3dg.py retrace hotdog air_baloons chair --grouping merged
 ```
 
 The first three stages use the stored attribute tensors as groups; add `--grouping merged` to each for the variant
-that merges the two indirect-light tensors (Fig. 6).
+that merges the two indirect-light tensors (Supplementary Fig. S1).
 
 **FC-GS reference** (HRAvatar, FC-GS environment for encoding)
 

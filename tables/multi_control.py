@@ -37,10 +37,11 @@ lines = []
 for i, (lab, (r, x, m)) in enumerate([('Shared', ('R_sh', 'Rx_sh', 'M_sh')), ('Own', ('R_id', 'Rx_id', 'M_id'))]):
     if i:
         lines.append(r'\addlinespace[2pt]')
-    for j, (d, name) in enumerate([(r, 'R (relighting)'), (x, 'X (expression)'), (m, 'M (mixed)')]):
-        cells = []
-        for k in ['mv_relight_delta', 'mv_expression_delta', 'mv_captured']:
-            reg = np.mean([err(E[s][d], k) / min(err(E[s][r], k), err(E[s][x], k)) - 1 for s in E])
-            cells.append(f'${100 * reg:+.1f}\\%$')
+    designs = [(r, 'R (relighting)'), (x, 'X (expression)'), (m, 'M (mixed)')]
+    K = ['mv_relight_delta', 'mv_expression_delta', 'mv_captured']
+    txt = {(d, k): f'{100 * np.mean([err(E[s][d], k) / min(err(E[s][r], k), err(E[s][x], k)) - 1 for s in E]):+.1f}' for d, _ in designs for k in K}
+    low = {k: min((txt[(d, k)] for d, _ in designs), key=float) for k in K}
+    for j, (d, name) in enumerate(designs):
+        cells = [(f'$\\mathbf{{{txt[(d, k)]}\\%}}$' if txt[(d, k)] == low[k] else f'${txt[(d, k)]}\\%$') for k in K]
         lines.append(f'{lab if j == 0 else ""} & {name} & ' + ' & '.join(cells) + r'\\')
 (OUTD / 'multi-control-rows.tex').write_text('\n'.join(lines) + '\n'); print('wrote multi-control-rows.tex')

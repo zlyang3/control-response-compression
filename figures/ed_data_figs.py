@@ -36,7 +36,7 @@ def better(ax, where='left', text='better'):
         ax.annotate(text, xy=(0.04, 0.05), xytext=(0.17, 0.17), xycoords='axes fraction', textcoords='axes fraction', fontsize=6.3,
                     color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'U': '#8a8984', 'H': '#0b0b0b', 'P': '#eb6834', 'S_sh': '#1baf7a', 'R_sh': '#2a78d6'}
-LAB = {'U': 'uniform bits', 'H': 'codec default rule', 'P': 'parameter fidelity (P)', 'S_sh': 'image-guided (S)', 'R_sh': 'response-guided (R)'}
+LAB = {'U': 'uniform bits', 'H': 'codec default rule', 'P': 'parameter fidelity (P)', 'S_sh': 'image-guided (S)', 'R_sh': 'ENCORE (R)'}
 ASSETS = [('HRAvatar', 'HRAvatar', 'relighting response'), ('GaussianAvatars', 'GaussianAvatars', 'expression response'),
           ('R3DG', 'Relightable scenes', 'relighting response')]
 BUDGET = {'HRAvatar': {'144': 144, '176': 176, '208': 208}, 'GaussianAvatars': {'b8': 472, 'b10': 590, 'b12': 708},
