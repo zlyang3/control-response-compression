@@ -41,7 +41,7 @@ def unit_means(a, f):
 def boot(x):
     rng = np.random.default_rng(1711); b = np.array([rng.choice(x, len(x)).mean() for _ in range(20000)]); return np.percentile(b, [2.5, 97.5]).tolist()
 stats = {}
-H = 100   # mm; panels a and b keep their former 62 mm layout in the upper part
+H = 118   # mm; panels a and b keep their former 62 mm layout in the upper part; panel c below
 fig = plt.figure(figsize=(183 / 25.4, H / 25.4))
 ty = lambda f: ((H - 62) + f * 62) / H   # former vertical figure fraction -> new one
 ga = fig.add_gridspec(1, 1, left=0.17, right=0.49, top=ty(0.74), bottom=ty(0.22)); gb = fig.add_gridspec(1, 1, left=0.69, right=0.985, top=ty(0.74), bottom=ty(0.22))
@@ -106,7 +106,7 @@ CROWS = [('HRAvatar', 'relighting', bc['HRAvatar']['response'].get('S2_sh/S_sh')
          ('GaussianAvatars', 'expression', None, bc['GaussianAvatars']['response']['R_sh/S2_sh']),
          ('HRAvatar', 'expression*', None, hx['Rx_sh_vs_S_sh|expr']),
          ('Relightable scenes', 'relighting', bc['R3DG']['response']['S2_sh/S_sh'], bc['R3DG']['response']['R_sh/S2_sh'])]
-gc = fig.add_gridspec(1, 2, left=0.17, right=0.985, top=0.30, bottom=0.135, wspace=0.42)
+gc = fig.add_gridspec(1, 2, left=0.215, right=0.985, top=0.36, bottom=0.11, wspace=0.34)
 for ci_, (title, sub, col, xlim, ticks) in enumerate([('Seeing the control', 'S$_2$ vs S: image error under source and calibration control', '#1baf7a', (-30, 16), [-20, -10, 0, 10]),
                                                       ('Measuring the change', 'R vs S$_2$: response vs image under the same controls', C['R'], (-80, 26), [-60, -40, -20, 0])]):
     cx = fig.add_subplot(gc[0, ci_])
@@ -114,17 +114,17 @@ for ci_, (title, sub, col, xlim, ticks) in enumerate([('Seeing the control', 'S$
         y = len(CROWS) - 1 - yi
         d = d1 if ci_ == 0 else d2
         if ci_ == 0:
-            cx.text(-0.02, y, f'{name}, {ctrl}', va='center', ha='right', fontsize=6.3, color=INK, transform=cx.get_yaxis_transform())
+            cx.text(-0.02, y, f'{name}, {ctrl}', va='center', ha='right', fontsize=7, color=INK, transform=cx.get_yaxis_transform())
         if d is None:
-            cx.text(0, y, 'S$_2$ = S', va='center', ha='center', fontsize=6, color=INK2, fontstyle='italic',
+            cx.text(0, y, 'S$_2$ = S', va='center', ha='center', fontsize=7, color=INK2, fontstyle='italic',
                     bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none'), zorder=5)
             stats[f'c|{name}|{ctrl}|{"S2_vs_S" if ci_ == 0 else "R_vs_S2"}'] = 'S2 = S'
             continue
         m, lo, hi = 100 * d['mean'], 100 * d['ci'][0], 100 * d['ci'][1]
         stats[f'c|{name}|{ctrl}|{"S2_vs_S" if ci_ == 0 else "R_vs_S2"}'] = dict(mean=m, ci=[lo, hi])
-        cx.plot([lo, hi], [y, y], color=INK2, lw=1.0, zorder=3)
-        cx.scatter([m], [y], s=34, color=col, edgecolors='#fcfcfb', linewidths=1.0, zorder=4)
-        cx.text(xlim[1], y + 0.02, (f'{m:+.1f}%' if abs(m) >= 0.05 else '0.0%').replace('-', '−'), va='center', ha='right', fontsize=6.5, color=INK,
+        cx.plot([lo, hi], [y, y], color=INK2, lw=1.4, zorder=3)
+        cx.scatter([m], [y], s=62, color=col, edgecolors='#fcfcfb', linewidths=1.2, zorder=4)
+        cx.text(xlim[1], y + 0.02, (f'{m:+.1f}%' if abs(m) >= 0.05 else '0.0%').replace('-', '−'), va='center', ha='right', fontsize=8, color=INK,
                 fontweight='bold' if ci_ == 1 else 'normal')
     cx.set_ylim(-0.6, len(CROWS) - 0.4); cx.set_xlim(*xlim); cx.axvline(0, color=INK2, lw=0.8, zorder=1)
     cx.axvspan(0, xlim[1], color='#f3f2ee', lw=0, zorder=0); better(cx, 'left')
@@ -133,9 +133,9 @@ for ci_, (title, sub, col, xlim, ticks) in enumerate([('Seeing the control', 'S$
         if t: cx.axvline(t, color=GRID, lw=0.5, zorder=0)
     cx.set_yticks([]); [cx.spines[k].set_visible(False) for k in ['top', 'right', 'left']]
     cx.set_xlabel('Change in response error', color=INK2)
-    cx.set_title(title, fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=13)
-    cx.text(0, 1.04, sub, transform=cx.transAxes, fontsize=6, color=INK2, va='bottom')
-fig.text(0.005, 0.385, 'c', fontsize=9, fontweight='bold', color=INK)
-fig.text(0.17, 0.008, '* allocation calibrated on the expression response; ENCORE on HRAvatar is calibrated on relighting', fontsize=5.6, color=INK2, fontstyle='italic')
+    cx.set_title(title, fontsize=9, loc='left', color=INK, fontweight='bold', pad=16)
+    cx.text(0, 1.04, sub, transform=cx.transAxes, fontsize=6.8, color=INK2, va='bottom')
+fig.text(0.005, 0.44, 'c', fontsize=9, fontweight='bold', color=INK)
+fig.text(0.215, 0.008, '* allocation calibrated on the expression response; ENCORE on HRAvatar is calibrated on relighting', fontsize=6.3, color=INK2, fontstyle='italic')
 fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=300); json.dump(stats, open(out + '_summary.json', 'w'), indent=1)
 for k, x in stats.items(): print(k, x)

@@ -27,7 +27,7 @@ def better(ax, where='left', text='better'):
                     color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'R': '#2a78d6', 'P': '#eb6834', 'S': '#1baf7a'}          # categorical slots 1-3, validated all-pairs (light)
 ROWS = [('P_L1', 'Parameter fidelity:\nraw L1 (P$_{L1}$)', 'P', 'D'), ('P', 'Parameter fidelity:\nnormalized MSE (P)', 'P', 's'),
-        ('S_sh', 'Captured-view image\nsensitivity (S)', 'S', 'o'), ('R_sh', 'ENCORE: response\nsensitivity (R)', 'R', 'o')]
+        ('S_sh', 'Image\nsensitivity (S)', 'S', 'o'), ('R_sh', 'ENCORE: response\nsensitivity (R)', 'R', 'o')]
 ASSETS = [('HRAvatar', 'HRAvatar', 'relighting response', 'rates 144/176/208'), ('GaussianAvatars', 'GaussianAvatars', 'expression response', 'rates 472/590/708'),
           ('R3DG', 'Relightable scenes (R3DG)', 'relighting response', 'rates 528/660/792')]
 v = defaultdict(dict)
