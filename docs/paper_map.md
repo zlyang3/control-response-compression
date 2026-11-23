@@ -15,14 +15,14 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 | | R3DG, stored-tensor groups, all rates | `r3dg_allocation_h4b_20261119/{sens,eval}` | same |
 | Fig. 3b (headroom) | local search on three HRAvatar identities | `allocation_headroom_h2_20261118/hravatar/oracle` | `figures/fig3_allocation.py` (`analysis_oracle.json`) |
 | Fig. 4 | as Fig. 3a | | `analysis/paper_statistics.py` (`r_vs_s`, `shared_cost`) |
-| Extended Data Figs. 2, 3, 5, 6 (storage, viewpoint, sensitivities, schedules); Supplementary Tables S5, S6, S8, S9 | calibration and design stages | `.../sens`, `.../eval/*/design.json` | `figures/ed_data_figs.py`, `tables/supplement_tables.py` |
+| Extended Data Figs. 2, 3, 5, 6 (storage, viewpoint, sensitivities, schedules); Supplementary Tables S5–S8 | calibration and design stages | `.../sens`, `.../eval/*/design.json` | `figures/ed_data_figs.py`, `tables/supplement_tables.py` |
 | Fig. 5a,b | GSCodec designs at 144 / 176 / 208 bits (dynamic 8 / 10 / 12 bits) and FC-GS at the same three levels | `fcgs_placement_h5_20261118/hravatar`, `hr_fcgs_multiview_mid_20261112`, `hr_fcgs_endpoints_20261112` | `experiments/hravatar.py evaluate --rate t144 --dynamic-bits 8` etc.; `experiments/fcgs.py evaluate --level low|middle|high`; `analysis/collect.py` (`fcgs.csv`) → `figures/fig5_rates.py` |
 | Fig. 5c | codec-heuristic rate (152 / 496 / 552 bits) | `rate_tiers_h3_*`, `r3dg_allocation_h4b_*` (`bH`) | `analysis/paper_statistics.py` (`heuristic`) |
 | Fig. 6a,b | R3DG under one merged and stored-tensor grouping | `r3dg_allocation_h4_20261118`, `r3dg_allocation_h4b_20261119` | `figures/fig6_r3dg.py` |
 | Fig. 6c, Supplementary Table S12 | re-traced visibility (three scenes, 660 bits) | `r3dg_allocation_h4_20261118/retrace` | `figures/fig6_r3dg.py` |
 | Supplementary Table S10 (stability) | leave-one-identity-out on calibration data | `allocation_headroom_h2_20261118/{sens,eval}` | `analysis/sensitivity_stability.py` |
-| Results section 2, Supplementary Section S4 and Table S7 (image error under both controls, S$_2$) | S$_2$ schedules from the stored calibration runs; HRAvatar schedules all coincide with evaluated ones, R3DG new schedules rendered with stored visibility (uniform bits re-run, identical) | `both_controls_20261123/` | `experiments/both_controls_image.py` → `analysis/both_controls_stats.py` |
-| Results section 5, Discussion, Supplementary S4 (predicted disagreement between the signals) | calibration and design stages | `.../eval/*/design.json`, `r3dg_allocation_h4b_*/sens/*/table.json` | `analysis/signal_disagreement.py` (with `analysis/collect.py` output for the measured counterpart) |
+| Results section 2, Supplementary Section S4 and Table S9 (image error under both controls, S$_2$) | S$_2$ schedules from the stored calibration runs; HRAvatar schedules all coincide with evaluated ones, R3DG new schedules rendered with stored visibility (uniform bits re-run, identical) | `both_controls_20261123/` | `experiments/both_controls_image.py` → `analysis/both_controls_stats.py` |
+| Results section 4, Supplementary S4 (predicted disagreement between the signals) | calibration and design stages | `.../eval/*/design.json`, `r3dg_allocation_h4b_*/sens/*/table.json` | `analysis/signal_disagreement.py` (with `analysis/collect.py` output for the measured counterpart) |
 | Extended Data Table 3 (multi-control) | HRAvatar 176 bits: R and X with the 176-bit stage, M with mixed sensitivities | `allocation_headroom_h2_20261118/hravatar/eval`, `multicontrol_h6_20261118/hravatar` | `tables/multi_control.py` |
 | Extended Data Table 4 (LPIPS) | rendered with the rate stages | `rate_tiers_h3_*`, `r3dg_allocation_h4b_*` | `tables/supplement_tables.py` |
 | Supplementary Table S13 (comparisons by rate group) | all rate stages, LPIPS from the rate stages | as above | `tables/rate_groups.py` |
@@ -36,7 +36,7 @@ Experiments write one folder per stage under `outputs/`. The folder names below 
 | All 847 schedules and 1,064 sensitivities, three asset families | `python verify/reproduce_designs.py <outputs>` | identical |
 | All 99 pooled means and intervals in Figs. 3–5 and Extended Data Table 1 | `python analysis/collect.py <outputs> coll && python analysis/paper_statistics.py coll s.json && python verify/reproduce_statistics.py s.json` | identical |
 | Everything above from the archive alone | `bash reproduce.sh results out`, compared with the same run on the full outputs | identical statistics and tables; figures identical pixel for pixel |
-| Supplementary Tables S2–S6, S8, S9, S13 and Extended Data Tables 2–4 against the manuscript | `reproduce.sh` output compared with the LaTeX sources | identical |
+| Supplementary Tables S2–S8, S13 and Extended Data Tables 2–4 against the manuscript | `reproduce.sh` output compared with the LaTeX sources | identical |
 | HRAvatar calibration of nf_03 (all sensitivities) | `CRC_OUTPUTS=<tmp> python experiments/hravatar.py calibrate nf_03`, compare with stored | identical |
 | HRAvatar back-end: error table and 176-bit U / R_sh evaluation of nf_03 | `python verify/rerender_hravatar.py <outputs> nf_03` | identical (0.0 relative difference) |
 | GaussianAvatars back-end: 10-bit error table and 590-bit U / R_sh evaluation of nf_03 | `python verify/rerender_gaussianavatars.py <outputs> nf_03` | identical |
