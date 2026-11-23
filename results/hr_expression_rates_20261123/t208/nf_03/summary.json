@@ -1,0 +1,103 @@
+{
+ "S_sh": {
+  "schedule": {
+   "xyz": 15,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 0.00017405254310629502,
+  "relight": 5.0550112716989465e-05,
+  "captured": 0.00011538218326453122
+ },
+ "Rx_sh": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 14,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 0.0001729094662578938,
+  "relight": 5.0227660783171e-05,
+  "captured": 0.00011546349254890578
+ },
+ "Rx_id": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 14,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 0.0001729094662578938,
+  "relight": 5.0227660783171e-05,
+  "captured": 0.00011546349254890578
+ },
+ "S_id_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 0.00017281642943804907,
+  "relight": 5.005724795607888e-05,
+  "captured": 0.0001152866021881378
+ },
+ "S_sh_stored": {
+  "schedule": {
+   "xyz": 15,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 0.00017405254310629502,
+  "relight": 5.0550112716989465e-05,
+  "captured": 0.00011538218326453122
+ },
+ "R_sh_stored": {
+  "schedule": {
+   "xyz": 15,
+   "rotation": 12,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 0.00017379615348319709,
+  "relight": 4.874579688999991e-05,
+  "captured": 0.0001158811956180923
+ },
+ "U_stored": {
+  "schedule": {
+   "xyz": 13,
+   "rotation": 13,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 13,
+   "roughness": 13,
+   "reflectance": 13
+  },
+  "expr": 0.0002242227096532119,
+  "relight": 7.459136610512505e-05,
+  "captured": 0.00015343202516008566
+ },
+ "_check": {
+  "S_sh_rel_diff": 0.0
+ }
+}

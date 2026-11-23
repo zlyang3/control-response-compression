@@ -1,0 +1,103 @@
+{
+ "S_sh": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 8.164801664452583e-05,
+  "relight": 3.1113640869553537e-05,
+  "captured": 6.038971552509518e-05
+ },
+ "Rx_sh": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 14,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 7.933915215650157e-05,
+  "relight": 2.6874210283272302e-05,
+  "captured": 5.8812705665284356e-05
+ },
+ "Rx_id": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 14,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 7.933915215650157e-05,
+  "relight": 2.6874210283272302e-05,
+  "captured": 5.8812705665284356e-05
+ },
+ "S_id_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 7.926028104182911e-05,
+  "relight": 2.6355827716358447e-05,
+  "captured": 5.8551120992349314e-05
+ },
+ "S_sh_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 8.164801664452583e-05,
+  "relight": 3.1113640869553537e-05,
+  "captured": 6.038971552509518e-05
+ },
+ "R_sh_stored": {
+  "schedule": {
+   "xyz": 15,
+   "rotation": 12,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 7.994342184483263e-05,
+  "relight": 2.5844155927656148e-05,
+  "captured": 5.874258765258376e-05
+ },
+ "U_stored": {
+  "schedule": {
+   "xyz": 13,
+   "rotation": 13,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 13,
+   "roughness": 13,
+   "reflectance": 13
+  },
+  "expr": 0.00010721967399203844,
+  "relight": 3.5841896780784544e-05,
+  "captured": 7.990710877615233e-05
+ },
+ "_check": {
+  "S_sh_rel_diff": 0.0
+ }
+}

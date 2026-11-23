@@ -1,0 +1,103 @@
+{
+ "S_sh": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 6.456868036675955e-05,
+  "relight": 3.6950794005214615e-05,
+  "captured": 5.3205336504287905e-05
+ },
+ "Rx_sh": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 14,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 6.205002718682486e-05,
+  "relight": 2.8385877965714158e-05,
+  "captured": 5.124779593694912e-05
+ },
+ "Rx_id": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 12,
+   "scaling": 14,
+   "opacity": 15,
+   "albedo": 13,
+   "roughness": 8,
+   "reflectance": 8
+  },
+  "expr": 6.266348592916022e-05,
+  "relight": 2.958876932837647e-05,
+  "captured": 5.5797263465664095e-05
+ },
+ "S_id_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 6.200659536166579e-05,
+  "relight": 2.8072473542288306e-05,
+  "captured": 5.070447163720163e-05
+ },
+ "S_sh_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 6.456868036675955e-05,
+  "relight": 3.6950794005214615e-05,
+  "captured": 5.3205336504287905e-05
+ },
+ "R_sh_stored": {
+  "schedule": {
+   "xyz": 15,
+   "rotation": 12,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 6.260863340756272e-05,
+  "relight": 2.723409639714913e-05,
+  "captured": 5.119680989780334e-05
+ },
+ "U_stored": {
+  "schedule": {
+   "xyz": 13,
+   "rotation": 13,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 13,
+   "roughness": 13,
+   "reflectance": 13
+  },
+  "expr": 9.237238386891863e-05,
+  "relight": 4.1908439236555784e-05,
+  "captured": 7.554770235494303e-05
+ },
+ "_check": {
+  "S_sh_rel_diff": 0.0
+ }
+}

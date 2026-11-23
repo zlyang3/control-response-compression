@@ -1,0 +1,103 @@
+{
+ "S_sh": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 0.00024132764529139237,
+  "relight": 0.00012850022607518505,
+  "captured": 0.00014952264096102026
+ },
+ "Rx_sh": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 14,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 0.00023991583667166142,
+  "relight": 0.00012931073228828095,
+  "captured": 0.00015017613011202046
+ },
+ "Rx_id": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 12,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 13,
+   "roughness": 9,
+   "reflectance": 9
+  },
+  "expr": 0.00023869993991827544,
+  "relight": 0.00012535708199623455,
+  "captured": 0.00015303549320304328
+ },
+ "S_id_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 0.00023881355546595133,
+  "relight": 0.00012841714619009505,
+  "captured": 0.0001488977355094783
+ },
+ "S_sh_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 15,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 0.00024132764529139237,
+  "relight": 0.00012850022607518505,
+  "captured": 0.00014952264096102026
+ },
+ "R_sh_stored": {
+  "schedule": {
+   "xyz": 16,
+   "rotation": 11,
+   "scaling": 14,
+   "opacity": 13,
+   "albedo": 14,
+   "roughness": 9,
+   "reflectance": 10
+  },
+  "expr": 0.00023881355546595133,
+  "relight": 0.00012841714619009505,
+  "captured": 0.0001488977355094783
+ },
+ "U_stored": {
+  "schedule": {
+   "xyz": 13,
+   "rotation": 13,
+   "scaling": 13,
+   "opacity": 13,
+   "albedo": 13,
+   "roughness": 13,
+   "reflectance": 13
+  },
+  "expr": 0.0002893490928329234,
+  "relight": 0.000140926135253185,
+  "captured": 0.00018325942083065793
+ },
+ "_check": {
+  "S_sh_rel_diff": 0.0
+ }
+}

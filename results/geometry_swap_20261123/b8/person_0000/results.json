@@ -1,0 +1,265 @@
+{
+ "res": {
+  "R": {
+   "schedule": {
+    "xyz": 12,
+    "features_dc": 11,
+    "features_rest": 7,
+    "opacity": 13,
+    "scaling": 13,
+    "rotation": 9
+   },
+   "bytes": 16949793,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0011179743524943812,
+     "expression_delta": 0.000701458691890385
+    },
+    "-0.5": {
+     "image": 0.0010809099043342485,
+     "expression_delta": 0.0006726634709105875
+    },
+    "0": {
+     "image": 0.0010698437148126535,
+     "expression_delta": 0.0006726062844251146
+    },
+    "0.5": {
+     "image": 0.0010651803427701148,
+     "expression_delta": 0.0006775147586045213
+    },
+    "1": {
+     "image": 0.001084726214986631,
+     "expression_delta": 0.0007032981746111963
+    }
+   },
+   "mv_image": 0.0010837269058796058,
+   "mv_expression_delta": 0.000685508276088361,
+   "view_delta": 0.0005767895673628231
+  },
+  "R-rot": {
+   "schedule": {
+    "xyz": 12,
+    "features_dc": 11,
+    "features_rest": 7,
+    "opacity": 13,
+    "scaling": 13,
+    "rotation": 6
+   },
+   "bytes": 16476760,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0016322800605128882,
+     "expression_delta": 0.001258537648268998
+    },
+    "-0.5": {
+     "image": 0.0015929160454826766,
+     "expression_delta": 0.0012299477404151087
+    },
+    "0": {
+     "image": 0.0015945445283667445,
+     "expression_delta": 0.0012436309504764154
+    },
+    "0.5": {
+     "image": 0.0016126938418134765,
+     "expression_delta": 0.0012713731839610887
+    },
+    "1": {
+     "image": 0.0016677985768770516,
+     "expression_delta": 0.0013307189157056125
+    }
+   },
+   "mv_image": 0.0016200466106105677,
+   "mv_expression_delta": 0.0012668416877654447,
+   "view_delta": 0.0012455617379766675
+  },
+  "S": {
+   "schedule": {
+    "xyz": 9,
+    "features_dc": 8,
+    "features_rest": 8,
+    "opacity": 10,
+    "scaling": 9,
+    "rotation": 6
+   },
+   "bytes": 16470806,
+   "per_yaw": {
+    "-1": {
+     "image": 0.002705722306931572,
+     "expression_delta": 0.0020593566499158555
+    },
+    "-0.5": {
+     "image": 0.0026800947164692464,
+     "expression_delta": 0.002033408028501308
+    },
+    "0": {
+     "image": 0.002713778913372759,
+     "expression_delta": 0.0020534624313791974
+    },
+    "0.5": {
+     "image": 0.002791381329474992,
+     "expression_delta": 0.0020973559903959917
+    },
+    "1": {
+     "image": 0.0029366024847329677,
+     "expression_delta": 0.002239752259369491
+    }
+   },
+   "mv_image": 0.0027655159501963076,
+   "mv_expression_delta": 0.0020966670719123684,
+   "view_delta": 0.0018406607770439602
+  },
+  "S+dc": {
+   "schedule": {
+    "xyz": 9,
+    "features_dc": 12,
+    "features_rest": 8,
+    "opacity": 10,
+    "scaling": 9,
+    "rotation": 6
+   },
+   "bytes": 16842935,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0020666720988041713,
+     "expression_delta": 0.0017523155807618689
+    },
+    "-0.5": {
+     "image": 0.0020181854319256823,
+     "expression_delta": 0.00171640598421637
+    },
+    "0": {
+     "image": 0.00204390291251381,
+     "expression_delta": 0.0017359757232616364
+    },
+    "0.5": {
+     "image": 0.002134680945745989,
+     "expression_delta": 0.0017932037718774534
+    },
+    "1": {
+     "image": 0.0023118076741856916,
+     "expression_delta": 0.0019571451332360823
+    }
+   },
+   "mv_image": 0.0021150498126350685,
+   "mv_expression_delta": 0.0017910092386706823,
+   "view_delta": 0.001722983750122135
+  },
+  "S+geo": {
+   "schedule": {
+    "xyz": 12,
+    "features_dc": 8,
+    "features_rest": 8,
+    "opacity": 13,
+    "scaling": 13,
+    "rotation": 9
+   },
+   "bytes": 17552767,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0015129641187077898,
+     "expression_delta": 0.0009586275182087434
+    },
+    "-0.5": {
+     "image": 0.0015041972094896512,
+     "expression_delta": 0.0009458893678887156
+    },
+    "0": {
+     "image": 0.001509447472883115,
+     "expression_delta": 0.0009564142487453372
+    },
+    "0.5": {
+     "image": 0.001514543161935459,
+     "expression_delta": 0.000962405994089958
+    },
+    "1": {
+     "image": 0.0015299007666518113,
+     "expression_delta": 0.000981216880911499
+    }
+   },
+   "mv_image": 0.0015142105459335653,
+   "mv_expression_delta": 0.0009609108019688506,
+   "view_delta": 0.0006387626630674011
+  },
+  "S+rot": {
+   "schedule": {
+    "xyz": 9,
+    "features_dc": 8,
+    "features_rest": 8,
+    "opacity": 10,
+    "scaling": 9,
+    "rotation": 9
+   },
+   "bytes": 16943839,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0024215005789831896,
+     "expression_delta": 0.0017574614408649343
+    },
+    "-0.5": {
+     "image": 0.0023930423868686527,
+     "expression_delta": 0.0017288406616605319
+    },
+    "0": {
+     "image": 0.002419166161269004,
+     "expression_delta": 0.0017453831573774892
+    },
+    "0.5": {
+     "image": 0.002490654307297291,
+     "expression_delta": 0.0017811364489214536
+    },
+    "1": {
+     "image": 0.0026239777632052134,
+     "expression_delta": 0.0019058495282315846
+    }
+   },
+   "mv_image": 0.00246966823952467,
+   "mv_expression_delta": 0.0017837342474111984,
+   "view_delta": 0.0014458243282260716
+  },
+  "S+xyz": {
+   "schedule": {
+    "xyz": 12,
+    "features_dc": 8,
+    "features_rest": 8,
+    "opacity": 10,
+    "scaling": 9,
+    "rotation": 6
+   },
+   "bytes": 16708336,
+   "per_yaw": {
+    "-1": {
+     "image": 0.002487818364888502,
+     "expression_delta": 0.0018155253714079815
+    },
+    "-0.5": {
+     "image": 0.002462877210530223,
+     "expression_delta": 0.0017875137777968082
+    },
+    "0": {
+     "image": 0.002491634261019726,
+     "expression_delta": 0.0018095165009910374
+    },
+    "0.5": {
+     "image": 0.002553970457046262,
+     "expression_delta": 0.00184967724254174
+    },
+    "1": {
+     "image": 0.0026681832693971805,
+     "expression_delta": 0.0019333755022141001
+    }
+   },
+   "mv_image": 0.0025328967125763787,
+   "mv_expression_delta": 0.0018391216789903336,
+   "view_delta": 0.0016355182071109199
+  }
+ },
+ "alias": {
+  "S": "S",
+  "R": "R",
+  "S+rot": "S+rot",
+  "S+xyz": "S+xyz",
+  "S+geo": "S+geo",
+  "S+dc": "S+dc",
+  "R-rot": "R-rot"
+ }
+}

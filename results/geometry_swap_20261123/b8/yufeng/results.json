@@ -1,0 +1,121 @@
+{
+ "res": {
+  "R": {
+   "schedule": {
+    "xyz": 13,
+    "features_dc": 11,
+    "features_rest": 7,
+    "opacity": 13,
+    "scaling": 12,
+    "rotation": 9
+   },
+   "bytes": 26342044,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0014982635738114481,
+     "expression_delta": 0.0011557429635762732
+    },
+    "-0.5": {
+     "image": 0.0014780362400053277,
+     "expression_delta": 0.0011303331249554321
+    },
+    "0": {
+     "image": 0.0014644952261030537,
+     "expression_delta": 0.0011242316200908292
+    },
+    "0.5": {
+     "image": 0.0014693557789540624,
+     "expression_delta": 0.0011259658426296764
+    },
+    "1": {
+     "image": 0.0014739907699482858,
+     "expression_delta": 0.00113838542518017
+    }
+   },
+   "mv_image": 0.0014768283177644353,
+   "mv_expression_delta": 0.0011349317952864763,
+   "view_delta": 0.0006870035250279678
+  },
+  "S": {
+   "schedule": {
+    "xyz": 12,
+    "features_dc": 12,
+    "features_rest": 7,
+    "opacity": 13,
+    "scaling": 12,
+    "rotation": 9
+   },
+   "bytes": 26221796,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0015447284945004746,
+     "expression_delta": 0.0012412710180049354
+    },
+    "-0.5": {
+     "image": 0.0015254527249876416,
+     "expression_delta": 0.0012143000758843049
+    },
+    "0": {
+     "image": 0.0015022038337706768,
+     "expression_delta": 0.0011868182222122038
+    },
+    "0.5": {
+     "image": 0.0015212582101788589,
+     "expression_delta": 0.0012064199489345423
+    },
+    "1": {
+     "image": 0.0015350407991676085,
+     "expression_delta": 0.0012309699572597376
+    }
+   },
+   "mv_image": 0.0015257368125210522,
+   "mv_expression_delta": 0.0012159558444591449,
+   "view_delta": 0.000751816466308576
+  },
+  "S+xyz": {
+   "schedule": {
+    "xyz": 13,
+    "features_dc": 12,
+    "features_rest": 7,
+    "opacity": 13,
+    "scaling": 12,
+    "rotation": 9
+   },
+   "bytes": 26380404,
+   "per_yaw": {
+    "-1": {
+     "image": 0.0014809658697651328,
+     "expression_delta": 0.001146743817016296
+    },
+    "-0.5": {
+     "image": 0.0014604575561675936,
+     "expression_delta": 0.001120897387188217
+    },
+    "0": {
+     "image": 0.001447482361241444,
+     "expression_delta": 0.0011145754191034668
+    },
+    "0.5": {
+     "image": 0.0014532981859736874,
+     "expression_delta": 0.001116344407783627
+    },
+    "1": {
+     "image": 0.0014569232800939803,
+     "expression_delta": 0.0011283428973417424
+    }
+   },
+   "mv_image": 0.0014598254506483677,
+   "mv_expression_delta": 0.0011253807856866698,
+   "view_delta": 0.0006861674164933555
+  }
+ },
+ "alias": {
+  "S": "S",
+  "R": "R",
+  "S+rot": "S",
+  "S+xyz": "S+xyz",
+  "S+geo": "S+xyz",
+  "S+dc": "S",
+  "R-rot": "R"
+ }
+}

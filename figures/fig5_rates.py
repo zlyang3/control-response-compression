@@ -37,7 +37,7 @@ MB = {t: np.mean([float(r['complete_bytes']) for r in F[('U', t)]]) / 1e6 for t 
 FMB = {t: np.mean([float(r['complete_bytes']) for r in F[('FCGS', t)]]) / 1e6 for t in ['low', 'middle', 'high']}
 STY = {'U': ('GSCodec, uniform bits', C['U'], 'o', '-', True), 'S_sh': ('+ image allocation (S, shared)', C['S'], 'o', '-', True),
        'R_sh': ('+ ENCORE (R, shared)', C['R'], 'o', '-', True),
-       'FCGS': ('FC-GS (feed-forward codec)', C['F'], '^', (0, (1, 1.5)), True)}
+       'FCGS': ('adapted FC-GS (feed-forward codec)', C['F'], '^', (0, (1, 1.5)), True)}
 TIERS = ['low', 'middle', 'high']
 fig = plt.figure(figsize=(183 / 25.4, 66 / 25.4))
 gs = fig.add_gridspec(1, 2, left=0.065, right=0.50, top=0.80, bottom=0.24, wspace=0.32)
@@ -77,7 +77,7 @@ for yi, (a, q) in enumerate(rows):
     cx.scatter([1 - m], [y], s=40 if hi else 30, color=C[q], edgecolors='#fcfcfb', linewidths=1.0, zorder=4)
     cx.text(3.6, y, f'{-m * 100:+.0f}%'.replace('-', '−'), va='center', ha='right', fontsize=6.5, color=INK, fontweight='bold' if hi else 'normal')
     cx.text(-0.02, y, {'S': 'image (S)', 'R': 'ENCORE (R)'}[q], va='center', ha='right', fontsize=6, color=INK if hi else INK2, fontweight='bold' if hi else 'normal', transform=cx.get_yaxis_transform())
-    if q == 'S' and a == 'R3DG': ax_ = cx; ax_.text(0.015, y + 0.55, '≈ equivalent: source views already lit', va='center', ha='left', fontsize=5.6, color=INK2, fontstyle='italic', bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85), zorder=7, transform=ax_.get_yaxis_transform())
+    if q == 'S' and a == 'R3DG': ax_ = cx; ax_.text(0.015, y + 0.55, '≈ similar on average: source views already lit', va='center', ha='left', fontsize=5.6, color=INK2, fontstyle='italic', bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85), zorder=7, transform=ax_.get_yaxis_transform())
     if q == 'S':
         cx.text(-0.02, y + 0.55, 'Relightable scenes' if a == 'R3DG' else a, va='center', ha='right', fontsize=6.5, color=INK, fontweight='normal', transform=cx.get_yaxis_transform())
 cx.set_ylim(-2.1, 5.9); cx.set_xscale('log'); cx.set_xlim(0.15, 3.7); cx.axvline(1, color=INK2, lw=0.8); cx.axvspan(1, 3.7, color='#f3f2ee', lw=0, zorder=0); better(cx, 'left')

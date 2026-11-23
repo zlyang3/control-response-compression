@@ -94,8 +94,8 @@ cbar.ax.tick_params(labelsize=6, length=2, colors=INK2); cbar.set_label('per-pix
 head(0.006, 0.235, 'c', 'ENCORE: response-guided allocation inside an unchanged codec')
 steps = [('1  Calibrate', 'perturb each group\non a few controls', 'sensitivity $s_g$'),
          ('2  Predict', 'weight the codec’s error\ntable $e_g(b)$ by $s_g$', '$s_g\\,e_g(b)$'),
-         ('3  Allocate', 'exact integer optimization\nat fixed storage', 'bits $b_g$'),
-         ('4  Encode', 'unchanged scalar codec,\nsame bitstream', 'packet')]
+         ('3  Allocate', 'exact integer optimization\nat a fixed bit budget', 'bits $b_g$'),
+         ('4  Encode', 'unchanged scalar codec,\nsame bitstream format', 'packet')]
 sw, sg, sy, sh = 0.205, 0.033, 0.02, 0.165
 for k, (t, d, o) in enumerate(steps):
     x = 0.02 + k * (sw + sg); col = C['R'] if k == 0 else LINE

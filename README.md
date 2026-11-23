@@ -132,10 +132,14 @@ OUT=/path/to/outputs
 python experiments/pl1_fill.py $OUT hravatar $EVAL
 python experiments/both_controls_image.py $OUT hravatar $EVAL
 python experiments/both_controls_image.py $OUT r3dg $SCENES
+python experiments/hr_expression_rates.py $OUT $EVAL
+for r in b8 b10 b12; do python experiments/geometry_swap.py $OUT --rate $r $GA_EVAL; done
 ```
 
 `pl1_fill.py` evaluates the P_L1 design at the first-stage rates; `both_controls_image.py` evaluates the image design
-that sees both calibration controls (S_2). For GaussianAvatars, run `pl1_fill.py` with `gaussianavatars` and that
+that sees both calibration controls (S_2). `hr_expression_rates.py` compares the expression-response design with the
+image design on HRAvatar at 144 and 208 bits, and `geometry_swap.py` sets groups of the GaussianAvatars image design
+to the response design's bit depths (`$GA_EVAL`: GaussianAvatars evaluation identities). For GaussianAvatars, run `pl1_fill.py` with `gaussianavatars` and that
 family's evaluation identities.
 
 ## Status
