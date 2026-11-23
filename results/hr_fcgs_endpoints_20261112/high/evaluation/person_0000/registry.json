@@ -1,0 +1,14 @@
+{
+ "subject": "person_0000",
+ "rate": "high",
+ "lambda_value": 0.0001,
+ "material_bits": 12,
+ "dynamic_bits": 12,
+ "natural_bytes": 71542232,
+ "complete_bytes": 71542232,
+ "reference_natural_bytes": 71969555,
+ "relative_storage_difference": -0.005937552344182251,
+ "packet": "<not distributed>/complete",
+ "runtime": "<not distributed>/runtime",
+ "reused_bitstream": "<not distributed>/0"
+}

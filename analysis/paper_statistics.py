@@ -3,7 +3,7 @@
     python analysis/paper_statistics.py <collect dir> <out.json>
 
 Pooled over the uniform-budget rates, identity- or scene-level 95% bootstrap intervals (crc.stats):
-  vs_uniform   change of each design relative to uniform bits         (Fig. 3a, Supplementary Table S13)
+  vs_uniform   change of each design relative to uniform bits         (Fig. 3a, Extended Data Table 1)
   r_vs_s       reduction of R relative to S, own and shared           (Fig. 4a)
   shared_cost  change when a design uses shared instead of own        (Fig. 4b)
   heuristic    reduction relative to the codec heuristic at its rate  (Fig. 5c)

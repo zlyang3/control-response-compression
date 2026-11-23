@@ -17,7 +17,7 @@ at the commits below into one folder and point `third_party` in `configs/paths.j
 git clone https://github.com/Pixel-Talk/HRAvatar && git -C HRAvatar checkout 2230ce1
 git clone https://github.com/ShenhanQian/GaussianAvatars && git -C GaussianAvatars checkout 29b0021
 git clone https://github.com/JasonLSC/GSCodec_Studio && git -C GSCodec_Studio checkout 810ee4a
-git clone https://github.com/YihangChen-ee/FCGS && git -C FCGS checkout 31e59a4 && git -C FCGS apply ../control-response-compression/third_party/patches/fcgs.patch
+git clone https://github.com/YihangChen-ee/FCGS && git -C FCGS checkout 31e59a4 && git -C FCGS apply ../ENCORE/third_party/patches/fcgs.patch
 git clone --recursive https://github.com/NJU-3DV/Relightable3DGaussian && git -C Relightable3DGaussian checkout a102f14
 git clone https://github.com/MPEGGroup/mpeg-pcc-tmc13 && git -C mpeg-pcc-tmc13 checkout a3d15c5
 ```

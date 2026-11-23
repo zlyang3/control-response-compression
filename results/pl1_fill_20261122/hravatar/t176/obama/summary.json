@@ -1,0 +1,16 @@
+{
+ "schedule": {
+  "xyz": 7,
+  "rotation": 7,
+  "scaling": 13,
+  "opacity": 13,
+  "albedo": 15,
+  "roughness": 15,
+  "reflectance": 15
+ },
+ "U_new": 9.717826077225416e-05,
+ "U_stored": 9.717826077225416e-05,
+ "U_rel_diff": 0.0,
+ "P_L1": 0.0008253784269270888,
+ "P_L1_over_U": 8.493447200721528
+}

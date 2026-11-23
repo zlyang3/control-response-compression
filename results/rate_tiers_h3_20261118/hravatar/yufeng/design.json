@@ -1,0 +1,309 @@
+{
+ "designs": {
+  "t144": {
+   "U": {
+    "xyz": 9,
+    "rotation": 9,
+    "scaling": 9,
+    "opacity": 9,
+    "albedo": 9,
+    "roughness": 9,
+    "reflectance": 9
+   },
+   "P": {
+    "xyz": 8,
+    "rotation": 8,
+    "scaling": 9,
+    "opacity": 10,
+    "albedo": 10,
+    "roughness": 10,
+    "reflectance": 11
+   },
+   "P_L1": {
+    "xyz": 6,
+    "rotation": 6,
+    "scaling": 11,
+    "opacity": 10,
+    "albedo": 12,
+    "roughness": 11,
+    "reflectance": 12
+   },
+   "S_id": {
+    "xyz": 12,
+    "rotation": 7,
+    "scaling": 10,
+    "opacity": 10,
+    "albedo": 9,
+    "roughness": 6,
+    "reflectance": 7
+   },
+   "S_sh": {
+    "xyz": 12,
+    "rotation": 7,
+    "scaling": 10,
+    "opacity": 8,
+    "albedo": 10,
+    "roughness": 6,
+    "reflectance": 6
+   },
+   "R_id": {
+    "xyz": 11,
+    "rotation": 8,
+    "scaling": 10,
+    "opacity": 10,
+    "albedo": 9,
+    "roughness": 6,
+    "reflectance": 6
+   },
+   "R_sh": {
+    "xyz": 11,
+    "rotation": 7,
+    "scaling": 11,
+    "opacity": 8,
+    "albedo": 10,
+    "roughness": 6,
+    "reflectance": 6
+   }
+  },
+  "t152": {
+   "H": {
+    "xyz": 16,
+    "rotation": 8,
+    "scaling": 8,
+    "opacity": 8,
+    "albedo": 8,
+    "roughness": 8,
+    "reflectance": 8
+   },
+   "P": {
+    "xyz": 9,
+    "rotation": 8,
+    "scaling": 10,
+    "opacity": 10,
+    "albedo": 11,
+    "roughness": 10,
+    "reflectance": 10
+   },
+   "P_L1": {
+    "xyz": 6,
+    "rotation": 6,
+    "scaling": 12,
+    "opacity": 11,
+    "albedo": 13,
+    "roughness": 12,
+    "reflectance": 12
+   },
+   "S_id": {
+    "xyz": 12,
+    "rotation": 8,
+    "scaling": 11,
+    "opacity": 9,
+    "albedo": 10,
+    "roughness": 6,
+    "reflectance": 6
+   },
+   "S_sh": {
+    "xyz": 12,
+    "rotation": 8,
+    "scaling": 10,
+    "opacity": 9,
+    "albedo": 11,
+    "roughness": 6,
+    "reflectance": 6
+   },
+   "R_id": {
+    "xyz": 12,
+    "rotation": 8,
+    "scaling": 11,
+    "opacity": 9,
+    "albedo": 10,
+    "roughness": 6,
+    "reflectance": 6
+   },
+   "R_sh": {
+    "xyz": 12,
+    "rotation": 8,
+    "scaling": 11,
+    "opacity": 9,
+    "albedo": 10,
+    "roughness": 6,
+    "reflectance": 6
+   }
+  },
+  "t208": {
+   "U": {
+    "xyz": 13,
+    "rotation": 13,
+    "scaling": 13,
+    "opacity": 13,
+    "albedo": 13,
+    "roughness": 13,
+    "reflectance": 13
+   },
+   "P": {
+    "xyz": 12,
+    "rotation": 12,
+    "scaling": 13,
+    "opacity": 14,
+    "albedo": 14,
+    "roughness": 14,
+    "reflectance": 15
+   },
+   "P_L1": {
+    "xyz": 11,
+    "rotation": 8,
+    "scaling": 16,
+    "opacity": 15,
+    "albedo": 16,
+    "roughness": 16,
+    "reflectance": 16
+   },
+   "S_id": {
+    "xyz": 16,
+    "rotation": 11,
+    "scaling": 14,
+    "opacity": 13,
+    "albedo": 14,
+    "roughness": 9,
+    "reflectance": 10
+   },
+   "S_sh": {
+    "xyz": 16,
+    "rotation": 11,
+    "scaling": 14,
+    "opacity": 13,
+    "albedo": 14,
+    "roughness": 9,
+    "reflectance": 10
+   },
+   "R_id": {
+    "xyz": 16,
+    "rotation": 12,
+    "scaling": 14,
+    "opacity": 13,
+    "albedo": 13,
+    "roughness": 9,
+    "reflectance": 9
+   },
+   "R_sh": {
+    "xyz": 15,
+    "rotation": 11,
+    "scaling": 15,
+    "opacity": 13,
+    "albedo": 14,
+    "roughness": 9,
+    "reflectance": 10
+   }
+  }
+ },
+ "l1_table": {
+  "6": {
+   "xyz": 209.3499822990882,
+   "rotation": 26103.389186647433,
+   "scaling": 25559.54714512825,
+   "opacity": 3926.392193877895,
+   "albedo": 32891.79512972052,
+   "roughness": 10567.152171491733,
+   "reflectance": 11226.440186491549
+  },
+  "7": {
+   "xyz": 104.38533215062309,
+   "rotation": 25939.27914885666,
+   "scaling": 12661.388466119766,
+   "opacity": 1948.6890287717688,
+   "albedo": 16312.320312728734,
+   "roughness": 5308.846051096072,
+   "reflectance": 5583.757273553252
+  },
+  "8": {
+   "xyz": 51.92402501210883,
+   "rotation": 25888.75169105461,
+   "scaling": 6293.819363832474,
+   "opacity": 969.5833333933842,
+   "albedo": 8121.789596338196,
+   "roughness": 2600.3841480455303,
+   "reflectance": 2781.1815179887567
+  },
+  "9": {
+   "xyz": 25.85236357501138,
+   "rotation": 25875.324063209428,
+   "scaling": 3141.376614332199,
+   "opacity": 484.81629534316016,
+   "albedo": 4051.9505042313613,
+   "roughness": 1299.3243308468664,
+   "reflectance": 1386.5121843641032
+  },
+  "10": {
+   "xyz": 12.966376764716399,
+   "rotation": 25872.01736627642,
+   "scaling": 1571.1818482875824,
+   "opacity": 241.69407452020096,
+   "albedo": 2027.0544241291282,
+   "roughness": 651.7742855547986,
+   "reflectance": 689.3270649029068
+  },
+  "11": {
+   "xyz": 6.4603181350973795,
+   "rotation": 25870.90053574578,
+   "scaling": 787.1622884273529,
+   "opacity": 120.2756044951384,
+   "albedo": 1012.8682696923133,
+   "roughness": 327.69937989403843,
+   "reflectance": 345.4523652786961
+  },
+  "12": {
+   "xyz": 3.2287350009535043,
+   "rotation": 25870.352428230275,
+   "scaling": 394.130734205246,
+   "opacity": 60.31619563145796,
+   "albedo": 506.1340724772235,
+   "roughness": 162.61691045956104,
+   "reflectance": 172.95094299603852
+  },
+  "13": {
+   "xyz": 1.615025350779872,
+   "rotation": 25870.06783151638,
+   "scaling": 195.94428944587708,
+   "opacity": 30.17860805307282,
+   "albedo": 253.36896191990672,
+   "roughness": 81.71931262130965,
+   "reflectance": 86.38242239920555
+  },
+  "14": {
+   "xyz": 0.8072351805735547,
+   "rotation": 25870.109873674435,
+   "scaling": 98.1027352809906,
+   "opacity": 15.094553977396572,
+   "albedo": 126.5574032696095,
+   "roughness": 40.76628221650026,
+   "reflectance": 43.10341737422959
+  },
+  "15": {
+   "xyz": 0.4034629275079009,
+   "rotation": 25870.116487666204,
+   "scaling": 49.04726195335388,
+   "opacity": 7.519194197055185,
+   "albedo": 63.36057394231466,
+   "roughness": 20.42506209007115,
+   "reflectance": 21.51823717178877
+  },
+  "16": {
+   "xyz": 0.20172079675448806,
+   "rotation": 25870.121235675102,
+   "scaling": 24.53208041191101,
+   "opacity": 3.7606003763212357,
+   "albedo": 31.61149390007631,
+   "roughness": 10.197047245659633,
+   "reflectance": 10.772599219787935
+  }
+ },
+ "heuristic": {
+  "xyz": 16,
+  "rotation": 8,
+  "scaling": 8,
+  "opacity": 8,
+  "albedo": 8,
+  "roughness": 8,
+  "reflectance": 8
+ }
+}

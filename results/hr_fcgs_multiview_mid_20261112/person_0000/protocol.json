@@ -1,0 +1,33 @@
+{
+ "subject": "person_0000",
+ "controls": {
+  "frames": [
+   29,
+   67,
+   113,
+   161,
+   211
+  ],
+  "lights": [
+   "quadrangle_cloudy",
+   "story_studio_01"
+  ]
+ },
+ "yaws": [
+  -10,
+  -5,
+  0,
+  5,
+  10
+ ],
+ "registry": {
+  "natural_bytes": 59893020,
+  "complete_bytes": 60110801,
+  "reference_bytes": 60110801,
+  "relative_storage_difference": 0.0,
+  "packet": "<not distributed>/complete",
+  "runtime": "<not distributed>/fcgs_transfer"
+ },
+ "teacher": "<not distributed>/teacher",
+ "selection_repeated": false
+}

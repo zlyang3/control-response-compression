@@ -1,3 +1,6 @@
+This patch modifies FC-GS (https://github.com/YihangChen-ee/FCGS), which is licensed under the Apache License 2.0;
+the patch is distributed under the same licence. See third_party/README.md for what it changes.
+
 diff --git a/model/FCGS_model.py b/model/FCGS_model.py
 index d95ce53..f7c6a17 100644
 --- a/model/FCGS_model.py

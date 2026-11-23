@@ -1,0 +1,14 @@
+{
+ "subject": "marcel",
+ "rate": "low",
+ "lambda_value": 0.0001,
+ "material_bits": 8,
+ "dynamic_bits": 8,
+ "natural_bytes": 44733094,
+ "complete_bytes": 44733094,
+ "reference_natural_bytes": 44670218,
+ "relative_storage_difference": 0.001407559730288277,
+ "packet": "<not distributed>/complete",
+ "runtime": "<not distributed>/runtime",
+ "reused_bitstream": "<not distributed>/0"
+}

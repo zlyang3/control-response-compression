@@ -1,0 +1,33 @@
+{
+ "subject": "obama",
+ "controls": {
+  "frames": [
+   29,
+   67,
+   113,
+   161,
+   211
+  ],
+  "lights": [
+   "quadrangle_cloudy",
+   "story_studio_01"
+  ]
+ },
+ "yaws": [
+  -10,
+  -5,
+  0,
+  5,
+  10
+ ],
+ "registry": {
+  "natural_bytes": 56204333,
+  "complete_bytes": 56372383,
+  "reference_bytes": 56372383,
+  "relative_storage_difference": 0.0,
+  "packet": "<not distributed>/complete",
+  "runtime": "<not distributed>/fcgs_transfer"
+ },
+ "teacher": "<not distributed>/teacher",
+ "selection_repeated": false
+}

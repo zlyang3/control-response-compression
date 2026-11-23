@@ -1,6 +1,7 @@
-# Control responses, not parameter fidelity, should guide the compression of controllable 3D assets
+# ENCORE: encoding guided by response
 
-Code for the paper. A controllable 3D asset (a relightable or re-expressible head avatar, a relightable scene)
+Code for the paper *Control responses, not parameter fidelity, should guide the compression of controllable 3D assets*.
+ENCORE is the response-guided allocation of the paper (designs R_id and R_sh). A controllable 3D asset (a relightable or re-expressible head avatar, a relightable scene)
 is compressed by an unchanged scalar codec; only the bit depth of each attribute group changes. Bits are allocated
 by an exact integer optimization that weights each group's quantization error by its measured sensitivity, here
 the sensitivity of the asset's *control response*: how its render changes when the light or the expression changes.
@@ -25,11 +26,14 @@ encode      unchanged codec, unchanged bitstream                          ->  co
 | `crc/config.py` | paths (`configs/paths.json` or `CRC_*` environment variables) |
 | `crc/codecs/gscodec.py` | GSCodec Studio's scalar quantizer (used unchanged) and PNG channel packets |
 | `crc/assets/` | per-asset back-ends: HRAvatar (export, complete packets, renders), GaussianAvatars, R3DG |
-| `experiments/` | drivers: calibrate, design, evaluate (and headroom / retrace) for each asset family |
+| `experiments/` | drivers: calibrate, design, evaluate (and headroom / retrace) for each asset family; P_L1 completion and the S_2 control experiment |
 | `preprocessing/` | INSTA → GaussianAvatars conversion, HRAvatar environment maps, teacher training notes |
-| `analysis/` | collect per-unit results, compute the paper's statistics, sensitivity stability |
-| `figures/`, `tables/` | figure and supplementary-table scripts |
-| `verify/` | checks that recompute the paper's schedules and statistics from stored results |
+| `results/` | results archive: the per-unit evaluations, schedules, sensitivities and error tables behind every number of the paper (JSON, 4 MB) |
+| `reproduce.sh` | recomputes every statistic, data table and data figure of the paper from `results/`, without a GPU |
+| `analysis/` | collect per-unit results, compute the paper's statistics, sensitivity stability, signal disagreement |
+| `tables/`, `figures/` | Supplementary and Extended Data tables, data figures; `figures/selection/` holds the tools used to choose and render the example figures |
+| `verify/` | checks of schedules and statistics against the published values, and GPU re-runs of the back-ends |
+| `tools/export_results.py` | writes `results/` from the full experiment outputs |
 | `third_party/` | pinned upstream repositories and the one patch applied (FC-GS) |
 | `environment/` | conda / pip specifications for the avatar and the R3DG environments |
 | `docs/paper_map.md` | which experiment, output and script produce each figure and table |
@@ -41,16 +45,25 @@ encode      unchanged codec, unchanged bitstream                          ->  co
 3. Obtain the data: INSTA sequences from their authors, Synthetic4Relight and NeRF-Synthetic from their public releases.
 4. Copy `configs/paths.example.json` to `configs/paths.json` and fill in the four folders.
 
-## Checking the published numbers
+## Reproducing the paper's numbers
 
-From the stored per-identity results, without a GPU:
+The results archive in `results/` holds what the paper's numbers are computed from. With Python, NumPy and Matplotlib
+(the avatar environment suffices; no GPU, no data, no upstream code):
 
 ```bash
-python verify/reproduce_designs.py <outputs>                 # every bit schedule and sensitivity of the paper
-python analysis/collect.py <outputs> collected
-python analysis/paper_statistics.py collected statistics.json
-python verify/reproduce_statistics.py statistics.json        # every pooled mean and interval in Figs. 3-5 and Table S13
+bash reproduce.sh results out          # PYTHON=<interpreter> to choose the interpreter
 ```
+
+This recomputes every bit schedule and sensitivity and checks them against the published ones
+(`verify/reproduce_designs.py`), recomputes every pooled statistic of Figs. 3–5 and Extended Data Table 1 and checks
+it against the published values (`verify/reproduce_statistics.py`), and writes the Supplementary and Extended Data
+tables and the data figures (Figs. 3–6, Extended Data Figs. 2, 3, 5 and 6) to `out/`. It takes a few minutes.
+
+The archive does not contain renders, compressed packets, trained assets or visibility tensors. The example figures
+(Figs. 1b and 2, Extended Data Figs. 1 and 4) show renders of the avatars and need the trained assets; the scripts that
+chose and rendered them are in `figures/selection/`. The test PSNR of the R3DG scenes (Supplementary Table S11) comes
+from training the scenes (`preprocessing/README.md`). Running the experiments below regenerates the archive
+(`tools/export_results.py`).
 
 ## Running the experiments
 
@@ -65,6 +78,8 @@ python experiments/gaussianavatars.py calibrate|design|evaluate <identities> [--
 python experiments/r3dg.py calibrate <scenes> [--grouping stored|merged]; python experiments/r3dg.py design; python experiments/r3dg.py evaluate <scenes>
 python experiments/r3dg.py retrace hotdog air_baloons chair --grouping merged
 CRC_FCGS_PYTHON=<FC-GS env python> python experiments/fcgs.py encode|evaluate <identities> [--level low|middle|high]
+python experiments/pl1_fill.py <outputs> hravatar|gaussianavatars <identities>       # P_L1 at the first-stage rates
+python experiments/both_controls_image.py <outputs> hravatar|r3dg <identities|scenes>  # image error under both controls (S_2)
 ```
 
 Data preparation and teacher training are described in `preprocessing/README.md`; which stage produces which figure
@@ -72,11 +87,11 @@ or table is listed in `docs/paper_map.md`.
 
 ## Status
 
-- Allocation, calibration, metrics and statistics reproduce every schedule and every reported statistic of the paper
-  from stored results (`verify/reproduce_designs.py`, `verify/reproduce_statistics.py`).
+- From `results/`, `reproduce.sh` reproduces all 847 schedules, 1,064 sensitivities and 99 pooled statistics exactly,
+  and regenerates the Supplementary and Extended Data tables identical to the published ones.
 - The three asset back-ends were re-run on the GPU against stored results: error tables and rendered evaluation
   metrics are bit-identical for HRAvatar, GaussianAvatars and R3DG (`verify/rerender_*.py`).
-- The FC-GS comparison (Fig. 5a,b; Supplementary S11) is in `experiments/fcgs.py` (FC-GS geometry, uniform material and
+- The FC-GS comparison (Fig. 5a,b; Supplementary Section S11) is in `experiments/fcgs.py` (FC-GS geometry, uniform material and
   dynamic attributes in FC-GS decoder order); see `verify/rerender_fcgs.py`.
 
 ## Citation
@@ -85,4 +100,14 @@ To be added on publication.
 
 ## Licence
 
-MIT (see LICENSE). Third-party code, models and data keep their own licences (third_party/README.md, preprocessing/README.md).
+The MIT licence (`LICENSE`) covers the code written for this work, which is everything in this repository except:
+
+- `third_party/patches/fcgs.patch`, a modification of FC-GS, distributed under FC-GS's Apache 2.0 licence;
+- `results/`, which holds error measurements computed from the INSTA, Synthetic4Relight and NeRF-Synthetic data;
+  its use is subject to the terms of those datasets.
+
+The upstream repositories are not distributed here and keep their own licences, which apply when the experiments are
+run: HRAvatar, GSCodec Studio and FC-GS (Apache 2.0), GaussianAvatars (CC BY-NC-SA 4.0 and the Gaussian-Splatting
+licence), Relightable 3D Gaussians (Gaussian-Splatting licence, non-commercial research) and mpeg-pcc-tmc13 (BSD).
+The FLAME model and the INSTA sequences must be obtained from their providers under their own licences
+(`third_party/README.md`, `preprocessing/README.md`).

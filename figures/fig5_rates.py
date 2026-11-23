@@ -1,11 +1,15 @@
-"""Fig. 4 draft: (a,b) HRAvatar rate-distortion vs FC-GS at the manuscript's three tiers; (c) response allocation vs the codec heuristic at its own rate."""
+"""Fig. 5: (a,b) HRAvatar response error against complete storage for GSCodec designs and FC-GS at three storage levels;
+(c) shared designs relative to the codec's default rule at its storage.
+
+    python figures/fig5_rates.py <collect dir> <out stem>
+"""
 import csv, json, sys
 from collections import defaultdict
 import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
-cdata, out = sys.argv[1], sys.argv[2]
+coll, out = sys.argv[1], sys.argv[2]
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 2.5,
                      'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#52514e', 'pdf.fonttype': 42, 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic', 'mathtext.bf': 'Liberation Sans:bold'})
 INK, INK2, MUTED, GRID = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1'
@@ -23,13 +27,14 @@ def better(ax, where='left', text='better'):
                     color='#52514e', ha='left', va='bottom', zorder=6, arrowprops=dict(arrowstyle='->', color='#52514e', lw=0.7))
 C = {'R': '#2a78d6', 'S': '#1baf7a', 'U': '#8a8984', 'F': '#0b0b0b'}
 APOS = '’'
-# MAE x1e3 (expression response, relighting response). Low/high: H5 (manuscript tier settings); middle: H2' (= manuscript middle GSCodec row). FC-GS: manuscript rows.
-MB = {'low': 46.125, 'middle': 57.485, 'high': 68.737}; FMB = {'low': 46.089, 'middle': 57.206, 'high': 68.323}
-T = {'U':    {'low': (1.3623, 0.6429), 'middle': (0.4290, 0.2060), 'high': (0.1374, 0.0637)},
-     'S_sh': {'low': (0.6188, 0.4159), 'middle': (0.2023, 0.1316), 'high': (0.0622, 0.0376)},
-     'R_sh': {'low': (0.6111, 0.3834), 'middle': (0.2031, 0.1081), 'high': (0.0628, 0.0341)},
-     'R_id': {'low': (0.6253, 0.3682), 'middle': (0.1959, 0.1051), 'high': (0.0601, 0.0332)},
-     'FCGS': {'low': (0.8949, 0.5790), 'middle': (0.4803, 0.4730), 'high': (0.4131, 0.4572)}}
+# a,b: means over the seven evaluation identities of MAE x1e3 (expression response, relighting response) and of complete
+# storage (MB), from fcgs.csv written by analysis/collect.py
+F = defaultdict(list)
+for r in csv.DictReader(open(f'{coll}/fcgs.csv')): F[(r['design'], r['level'])].append(r)
+T = {n: {t: (1e3 * np.mean([float(r['expr']) for r in F[(n, t)]]), 1e3 * np.mean([float(r['relight']) for r in F[(n, t)]])) for t in ['low', 'middle', 'high']}
+     for n in ['U', 'S_sh', 'R_sh', 'R_id', 'FCGS']}
+MB = {t: np.mean([float(r['complete_bytes']) for r in F[('U', t)]]) / 1e6 for t in ['low', 'middle', 'high']}
+FMB = {t: np.mean([float(r['complete_bytes']) for r in F[('FCGS', t)]]) / 1e6 for t in ['low', 'middle', 'high']}
 STY = {'U': ('GSCodec, uniform bits', C['U'], 'o', '-', True), 'S_sh': ('+ image allocation (S, shared)', C['S'], 'o', '-', True),
        'R_sh': ('+ response allocation (R, shared)', C['R'], 'o', '-', True), 'R_id': ('+ response allocation (R, own)', C['R'], 'o', (0, (2, 1.5)), False),
        'FCGS': ('FC-GS (feed-forward codec)', C['F'], '^', (0, (1, 1.5)), True)}
@@ -56,7 +61,7 @@ h = [plt.Line2D([], [], color=c, ls=ls, marker=mk, ms=4, mfc=c if f else '#fcfcf
 fig.legend(h, [s[0] for s in STY.values()], loc='lower left', bbox_to_anchor=(0.05, -0.01), ncol=3, frameon=False, fontsize=6, handlelength=2.6, columnspacing=1.2)
 # c: vs heuristic at its own rate (one rate per asset; unit = identity/scene)
 v = defaultdict(dict)
-for r in csv.DictReader(open(cdata)): v[(r['asset'], r['unit'])][r['design']] = float(r['resp'])
+for r in csv.DictReader(open(f'{coll}/heuristic.csv')): v[(r['asset'], r['unit'])][r['design']] = float(r['resp'])
 def boot(x):
     rng = np.random.default_rng(1711); b = np.array([rng.choice(x, len(x)).mean() for _ in range(20000)]); return np.percentile(b, [2.5, 97.5]).tolist()
 cx = fig.add_subplot(gc[0, 0]); stats = {}

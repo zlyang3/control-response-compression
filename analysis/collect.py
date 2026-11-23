@@ -3,9 +3,10 @@
     python analysis/collect.py <results root> <out dir>
 
 writes
-  units.csv      asset, unit, rate, design, resp   designs at the uniform-budget rates (Figs. 3-4, Supplementary Tables S1-S3, S13)
+  units.csv      asset, unit, rate, design, resp   designs at the uniform-budget rates (Figs. 3-4, Extended Data Table 1, Supplementary Tables S2-S4, S13)
   heuristic.csv  asset, unit, design, resp         designs at the codec-heuristic rate (Fig. 5c)
   r3dg.csv       set, unit, tier, design, resp     R3DG under both groupings and the re-traced visibility check (Fig. 6)
+  fcgs.csv       level, unit, design, expr, relight, complete_bytes   GSCodec designs and FC-GS on HRAvatar (Fig. 5a,b)
 """
 import csv
 import glob
@@ -105,3 +106,19 @@ for s in sorted(os.listdir(f'{H4}/retrace')):
             for i, m in enumerate(reps):
                 rows.append(('retrace', s, f'rep{i}', n, m['relight_delta']))
 write('r3dg.csv', ['set', 'unit', 'tier', 'design', 'resp'], rows)
+
+# ---------------------------------------------------------------- GSCodec designs and FC-GS at the three storage levels (Fig. 5a,b)
+H5 = R + '/fcgs_placement_h5_20261118'
+FM, FE = R + '/hr_fcgs_multiview_mid_20261112', R + '/hr_fcgs_endpoints_20261112'
+rows = []
+for s in sorted(os.listdir(H2 + '/hravatar/eval')):
+    for level in ['low', 'middle', 'high']:   # dynamic attributes at 8 / 10 / 12 bits; the middle level is the 176-bit stage
+        e = resolve(f'{H2}/hravatar/eval/{s}/judge/results.json' if level == 'middle' else f'{H5}/hravatar/{s}/{level}/results.json')
+        rows += [(level, s, n, mae(e[n], 'mv_expression_delta'), mae(e[n], 'mv_relight_delta'), e[n]['complete_bytes'])
+                 for n in ['U', 'S_sh', 'R_sh', 'R_id']]
+        if level == 'middle':
+            m = json.load(open(f'{FM}/{s}/metrics.json')); size = json.load(open(f'{FM}/{s}/protocol.json'))['registry']['complete_bytes']
+        else:
+            m = json.load(open(f'{FE}/{level}/evaluation/{s}/metrics.json')); size = json.load(open(f'{FE}/{level}/evaluation/{s}/registry.json'))['complete_bytes']
+        rows.append((level, s, 'FCGS', sum(v['expression_delta'] for v in m.values()) / len(m), sum(v['relight_delta'] for v in m.values()) / len(m), size))
+write('fcgs.csv', ['level', 'unit', 'design', 'expr', 'relight', 'complete_bytes'], rows)

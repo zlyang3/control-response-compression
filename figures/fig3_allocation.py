@@ -1,11 +1,15 @@
-"""Fig. 2 draft: allocation ladder on three asset types (a) + HRAvatar headroom capture (b). Reads fig2_data.csv and h1 oracle JSON."""
+"""Fig. 3: (a) each design relative to uniform bits on three asset types; (b) share of the local-search improvement captured on three HRAvatar identities.
+
+    python figures/fig3_allocation.py <collect dir> <results root> <out stem>
+"""
 import csv, json, sys
 from collections import defaultdict
 import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
-data, h1, out = sys.argv[1], sys.argv[2], sys.argv[3]
+coll, root, out = sys.argv[1], sys.argv[2], sys.argv[3]
+data, h1 = f'{coll}/units.csv', f'{root}/allocation_headroom_h2_20261118/hravatar/analysis_oracle.json'
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
                      'xtick.major.size': 2.5, 'ytick.major.size': 0, 'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42, 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic', 'mathtext.bf': 'Liberation Sans:bold'})
 INK, INK2, MUTED, GRID = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1'

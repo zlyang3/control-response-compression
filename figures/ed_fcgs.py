@@ -1,5 +1,5 @@
 """Extended Data figure: FC-GS against GSCodec with uniform bits and with shared response allocation, on one HRAvatar
-identity at the low and middle storage levels (renders from qualitative_fig_20261119/fcgs_<identity>, q_fcgs_render.py).
+identity at the low and middle storage levels (renders from qualitative_fig_20261119/fcgs_<identity>, figures/selection/render_fcgs_example.py).
 Usage: python ed_fcgs.py <out stem> <results root> [identity] [frame index] [light]"""
 import json, sys
 from pathlib import Path

@@ -1,16 +1,21 @@
-"""Generate Supplementary LaTeX tables from stored results (read-only). Writes into the directory given as argv[1].
-Tables: per-unit response errors (3 assets, uniform-budget rates + heuristic rate), shared bit schedules, sensitivity ratios, LPIPS means."""
+"""Generate Supplementary LaTeX tables from stored results (read-only).
+
+    python tables/supplement_tables.py <out dir> <results root> <collect dir>
+
+Tables: per-unit response errors (3 assets, uniform-budget rates + default-rule rate), shared bit schedules, sensitivity
+ratios, LPIPS means. <collect dir> is the output of analysis/collect.py."""
 import csv, json, os, sys
 from collections import defaultdict
 import numpy as np
-OUTD, R = sys.argv[1], sys.argv[2]   # usage: supplement_tables.py <out dir> <results root>
+OUTD, R, COLL = sys.argv[1], sys.argv[2], sys.argv[3]   # usage: supplement_tables.py <out dir> <results root> <collect dir>
+os.makedirs(OUTD, exist_ok=True)
 H2, H3, H4B = R + '/allocation_headroom_h2_20261118', R + '/rate_tiers_h3_20261118', R + '/r3dg_allocation_h4b_20261119'
 def w(name, s): open(os.path.join(OUTD, name), 'w').write(s); print('wrote', name)
 def esc(s): return s.replace('_', '\\_')
-# ---------- per-unit response errors ----------
+# ---------- per-unit response errors (from analysis/collect.py) ----------
 v = defaultdict(dict)
-for r in csv.DictReader(open('/tmp/fig2_data.csv')): v[(r['asset'], r['unit'], r['rate'])][r['design']] = float(r['resp'])
-for r in csv.DictReader(open('/tmp/fig4c_data.csv')): v[(r['asset'], r['unit'], 'H')][r['design']] = float(r['resp'])
+for r in csv.DictReader(open(os.path.join(COLL, 'units.csv'))): v[(r['asset'], r['unit'], r['rate'])][r['design']] = float(r['resp'])
+for r in csv.DictReader(open(os.path.join(COLL, 'heuristic.csv'))): v[(r['asset'], r['unit'], 'H')][r['design']] = float(r['resp'])
 RATES = {'HRAvatar': ['144', '176', '208', 'H'], 'GaussianAvatars': ['b8', 'b10', 'b12', 'H'], 'R3DG': ['b8', 'b10', 'b12', 'H']}
 RLAB = {'H': 'heur.'}
 COLS = ['U', 'P', 'P_L1', 'S_sh', 'R_sh', 'S_id', 'R_id']

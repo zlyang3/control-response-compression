@@ -1,4 +1,7 @@
-"""Post-hoc, offline (no rendering): cross-identity stability of source-image (S) vs response (R) sensitivities from H2' calibration.
+"""Cross-identity stability of captured-view image (S) and response (R) sensitivities, from the stored calibrations (Supplementary Table S10).
+
+    python analysis/sensitivity_stability.py <results root> <out.json>
+
 1) spread of log10 relative sensitivities (s_g / geometric mean over groups) across 10 identities
 2) leave-one-out transfer: allocation designed from the other 9 identities' mean sensitivity, scored by the held-out identity's own predicted objective
    (sum_g s_own,g * e_own,g(b_g)) relative to its own optimum. Evaluated on the 7 evaluation identities (tables exist only there).
@@ -6,7 +9,7 @@
 import json, sys
 from pathlib import Path
 import numpy as np
-B = Path(sys.argv[1]) / 'allocation_headroom_h2_20261118'   # usage: sensitivity_stability.py <results root>
+B = Path(sys.argv[1]) / 'allocation_headroom_h2_20261118'; OUT = Path(sys.argv[2])
 ARMS = {
     'hravatar': dict(root=B / 'hravatar', sig={'S': 'S', 'R': 'R'},
                      ids=['justin', 'nf_02', 'person_0004', 'biden', 'marcel', 'nf_01', 'nf_03', 'obama', 'person_0000', 'yufeng'],
@@ -66,4 +69,4 @@ for arm, A in ARMS.items():
         o = out[q]; print(f' {q}: mean sd(log10 rel) {o["mean_sd"]:.3f}  median pairwise Spearman {o["median_pairwise_spearman"]:.3f}')
         print('    per group sd:', ' '.join(f'{g}={v:.3f}' for g, v in o['sd_log10_relative'].items()))
         print('    LOO transfer:', json.dumps(o['loo_transfer']))
-(B / 'sens_stability_posthoc.json').write_text(json.dumps(rep, indent=1))
+OUT.write_text(json.dumps(rep, indent=1))

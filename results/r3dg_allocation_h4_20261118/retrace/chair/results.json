@@ -1,0 +1,70 @@
+{
+ "teacher_retrace": [
+  {
+   "image_original": 1.4520370075539783e-07,
+   "relight_image": 2.417327418000702e-08,
+   "relight_delta": 1.2593629104195258e-07
+  },
+  {
+   "image_original": 2.4932321846939278e-05,
+   "relight_image": 1.2688375663298967e-05,
+   "relight_delta": 2.171462212538166e-05
+  },
+  {
+   "image_original": 2.9363206653821786e-07,
+   "relight_image": 8.732668094758268e-08,
+   "relight_delta": 2.699400105813697e-07
+  }
+ ],
+ "U": [
+  {
+   "image_original": 0.0009016930868856662,
+   "relight_image": 0.0008831895409446864,
+   "relight_delta": 0.0007681191575824829
+  },
+  {
+   "image_original": 0.0009017866833240759,
+   "relight_image": 0.0008832154585650398,
+   "relight_delta": 0.0007681919855649848
+  },
+  {
+   "image_original": 0.0009017022438376125,
+   "relight_image": 0.0008831850634866047,
+   "relight_delta": 0.0007681195435658899
+  }
+ ],
+ "S_sh": [
+  {
+   "image_original": 5.240174756265939e-05,
+   "relight_image": 6.278698551054321e-05,
+   "relight_delta": 5.895757961184038e-05
+  },
+  {
+   "image_original": 8.027914533849071e-05,
+   "relight_image": 7.402564741531326e-05,
+   "relight_delta": 7.508765633682008e-05
+  },
+  {
+   "image_original": 4.497710404316573e-05,
+   "relight_image": 5.797896825783723e-05,
+   "relight_delta": 5.313702872962325e-05
+  }
+ ],
+ "R_sh": [
+  {
+   "image_original": 5.50031026914409e-05,
+   "relight_image": 6.13183997453894e-05,
+   "relight_delta": 5.915797419101544e-05
+  },
+  {
+   "image_original": 5.3365329358008844e-05,
+   "relight_image": 6.058452404782241e-05,
+   "relight_delta": 5.7439885056770036e-05
+  },
+  {
+   "image_original": 6.109334437925251e-05,
+   "relight_image": 6.814958834997186e-05,
+   "relight_delta": 6.643965094929825e-05
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "0.0001": {
+  "lambda_value": "0.0001",
+  "natural_bytes": 50987581,
+  "reference_natural_bytes": 51283932,
+  "relative_storage_difference": -0.00577863257442901,
+  "packet": "<not distributed>/complete",
+  "metrics": {
+   "captured": 0.00023990907120552567,
+   "expression_image": 0.00023809288923075129,
+   "expression_delta": 0.00026012982900662756,
+   "relight_image": 0.00025015507224585194,
+   "relight_delta": 0.0001858993468738922
+  },
+  "status": "evaluated"
+ },
+ "0.0002": {
+  "lambda_value": "0.0002",
+  "natural_bytes": 50941653,
+  "reference_natural_bytes": 51283932,
+  "relative_storage_difference": -0.006674195730545729,
+  "packet": "<not distributed>/complete",
+  "metrics": {
+   "captured": 0.0002824205646626447,
+   "expression_image": 0.0002807324543418441,
+   "expression_delta": 0.0002979727736062191,
+   "relight_image": 0.00030389880276870767,
+   "relight_delta": 0.00022643008041763591
+  },
+  "status": "evaluated"
+ },
+ "0.0004": {
+  "lambda_value": "0.0004",
+  "natural_bytes": 50895394,
+  "reference_natural_bytes": 51283932,
+  "relative_storage_difference": -0.0075762131499589325,
+  "packet": "<not distributed>/complete",
+  "metrics": {
+   "captured": 0.00037236275415508083,
+   "expression_image": 0.0003757022194217731,
+   "expression_delta": 0.00036680396270938407,
+   "relight_image": 0.0004127093028842675,
+   "relight_delta": 0.00031890484527750333
+  },
+  "status": "evaluated"
+ },
+ "0.0008": {
+  "lambda_value": "0.0008",
+  "natural_bytes": 50849824,
+  "reference_natural_bytes": 51283932,
+  "relative_storage_difference": -0.008464795562087568,
+  "packet": "<not distributed>/complete",
+  "metrics": {
+   "captured": 0.0005645776010680814,
+   "expression_image": 0.000559608006724155,
+   "expression_delta": 0.0005751430827135355,
+   "relight_image": 0.000581432161646158,
+   "relight_delta": 0.00043226764333700196
+  },
+  "status": "evaluated"
+ }
+}

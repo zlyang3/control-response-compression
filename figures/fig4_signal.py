@@ -1,11 +1,15 @@
-"""Fig. 3 draft: (a) response vs image sensitivity, per unit, own and shared; (b) transfer cost shared/own for S and R. Pooled over uniform-budget rates. Reads fig2_data.csv."""
+"""Fig. 4: (a) response relative to image sensitivity, per unit, own and shared; (b) cost of shared instead of own sensitivities for S and R. Pooled over uniform-budget rates.
+
+    python figures/fig4_signal.py <collect dir> <out stem>
+"""
 import csv, json, sys
 from collections import defaultdict
 import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
-data, out = sys.argv[1], sys.argv[2]
+coll, out = sys.argv[1], sys.argv[2]
+data = f'{coll}/units.csv'
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 0,
                      'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42})
 INK, INK2, MUTED, GRID = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1'

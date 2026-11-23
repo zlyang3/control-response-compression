@@ -1,0 +1,14 @@
+{
+ "subject": "yufeng",
+ "rate": "high",
+ "lambda_value": 0.0001,
+ "material_bits": 12,
+ "dynamic_bits": 12,
+ "natural_bytes": 61669911,
+ "complete_bytes": 61669911,
+ "reference_natural_bytes": 61976976,
+ "relative_storage_difference": -0.00495450116830487,
+ "packet": "<not distributed>/complete",
+ "runtime": "<not distributed>/runtime",
+ "reused_bitstream": "<not distributed>/0"
+}

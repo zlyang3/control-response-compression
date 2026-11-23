@@ -1,0 +1,79 @@
+{
+ "designs": {
+  "M_id": {
+   "xyz": 14,
+   "rotation": 10,
+   "scaling": 11,
+   "opacity": 11,
+   "albedo": 12,
+   "roughness": 7,
+   "reflectance": 7
+  },
+  "M_sh": {
+   "xyz": 14,
+   "rotation": 9,
+   "scaling": 12,
+   "opacity": 12,
+   "albedo": 12,
+   "roughness": 7,
+   "reflectance": 7
+  },
+  "R_sh": {
+   "xyz": 14,
+   "rotation": 9,
+   "scaling": 12,
+   "opacity": 12,
+   "albedo": 12,
+   "roughness": 7,
+   "reflectance": 7
+  }
+ },
+ "normalizers": {
+  "id": {
+   "R": 0.00035799546012226527,
+   "Rx": 0.00042396028647228613
+  },
+  "sh": {
+   "R": 0.00024693866514288455,
+   "Rx": 0.00036432007526017234
+  }
+ },
+ "h2_designs": {
+  "R_id": {
+   "xyz": 14,
+   "rotation": 10,
+   "scaling": 11,
+   "opacity": 11,
+   "albedo": 12,
+   "roughness": 7,
+   "reflectance": 7
+  },
+  "Rx_id": {
+   "xyz": 14,
+   "rotation": 10,
+   "scaling": 11,
+   "opacity": 12,
+   "albedo": 12,
+   "roughness": 6,
+   "reflectance": 7
+  },
+  "R_sh": {
+   "xyz": 14,
+   "rotation": 9,
+   "scaling": 12,
+   "opacity": 12,
+   "albedo": 12,
+   "roughness": 7,
+   "reflectance": 7
+  },
+  "Rx_sh": {
+   "xyz": 14,
+   "rotation": 10,
+   "scaling": 11,
+   "opacity": 12,
+   "albedo": 12,
+   "roughness": 6,
+   "reflectance": 7
+  }
+ }
+}

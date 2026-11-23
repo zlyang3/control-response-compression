@@ -1,11 +1,12 @@
 """How much the image and response signals disagree, from calibration alone (no evaluation renders).
 
-    python analysis/signal_disagreement.py <results root>
+    python analysis/signal_disagreement.py <results root> [<collect dir>]
 
 For each evaluation identity or scene at the middle rate, the predicted extra response distortion of the image-guided
 schedule is  sum_g s^R_g e_g(b^S_g) / sum_g s^R_g e_g(b^R_g) - 1,  with shared sensitivities and the asset's own
 quantization-error table (Supplementary Section S4). Also counts the units at the uniform-budget rates where the
-shared image and response designs choose identical schedules.
+shared image and response designs choose identical schedules. With the output of analysis/collect.py, it also gives
+the measured counterpart in the same form and at the same rate (response error of S_sh relative to R_sh, minus 1).
 """
 import json
 import sys
@@ -49,3 +50,14 @@ res['Relightable scenes (660 bits)'] = (v, same, n)
 for k, (v, same, n) in res.items():
     print(f'{k:30s} predicted extra response distortion of S: mean {100 * np.mean(v):+.1f}% (range {100 * min(v):+.1f} to {100 * max(v):+.1f}%); '
           f'identical S/R schedules {same}/{n}')
+
+if len(sys.argv) > 2:   # measured counterpart at the same (middle) rate
+    import csv
+    from collections import defaultdict
+    v = defaultdict(dict)
+    for r in csv.DictReader(open(Path(sys.argv[2]) / 'units.csv')):
+        v[(r['asset'], r['unit'], r['rate'])][r['design']] = float(r['resp'])
+    for a, rate, units in [('HRAvatar', '176', HR), ('GaussianAvatars', 'b10', GA), ('R3DG', 'b10', SC)]:
+        m = [v[(a, u, rate)]['S_sh'] / v[(a, u, rate)]['R_sh'] - 1 for u in units]
+        print(f'{a:30s} measured extra response error of S at the same rate: mean {100 * np.mean(m):+.1f}% '
+              f'(range {100 * min(m):+.1f} to {100 * max(m):+.1f}%)')

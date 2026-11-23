@@ -1,0 +1,336 @@
+{
+ "designs": {
+  "b8": {
+   "U": {
+    "xyz": 8,
+    "normal": 8,
+    "scaling": 8,
+    "rotation": 8,
+    "opacity": 8,
+    "base_color": 8,
+    "roughness": 8,
+    "incidents": 8
+   },
+   "P": {
+    "xyz": 7,
+    "normal": 10,
+    "scaling": 8,
+    "rotation": 7,
+    "opacity": 8,
+    "base_color": 8,
+    "roughness": 9,
+    "incidents": 8
+   },
+   "P_L1": {
+    "xyz": 8,
+    "normal": 15,
+    "scaling": 13,
+    "rotation": 6,
+    "opacity": 12,
+    "base_color": 12,
+    "roughness": 12,
+    "incidents": 7
+   },
+   "S_id": {
+    "xyz": 16,
+    "normal": 15,
+    "scaling": 13,
+    "rotation": 11,
+    "opacity": 15,
+    "base_color": 12,
+    "roughness": 13,
+    "incidents": 6
+   },
+   "S_sh": {
+    "xyz": 16,
+    "normal": 14,
+    "scaling": 14,
+    "rotation": 12,
+    "opacity": 13,
+    "base_color": 12,
+    "roughness": 11,
+    "incidents": 6
+   },
+   "R_id": {
+    "xyz": 16,
+    "normal": 15,
+    "scaling": 13,
+    "rotation": 11,
+    "opacity": 14,
+    "base_color": 12,
+    "roughness": 14,
+    "incidents": 6
+   },
+   "R_sh": {
+    "xyz": 16,
+    "normal": 14,
+    "scaling": 14,
+    "rotation": 12,
+    "opacity": 13,
+    "base_color": 12,
+    "roughness": 11,
+    "incidents": 6
+   }
+  },
+  "bH": {
+   "H": {
+    "xyz": 16,
+    "normal": 8,
+    "scaling": 8,
+    "rotation": 8,
+    "opacity": 8,
+    "base_color": 8,
+    "roughness": 8,
+    "incidents": 8
+   },
+   "P": {
+    "xyz": 8,
+    "normal": 11,
+    "scaling": 10,
+    "rotation": 8,
+    "opacity": 10,
+    "base_color": 9,
+    "roughness": 12,
+    "incidents": 8
+   },
+   "P_L1": {
+    "xyz": 7,
+    "normal": 13,
+    "scaling": 11,
+    "rotation": 6,
+    "opacity": 10,
+    "base_color": 10,
+    "roughness": 11,
+    "incidents": 8
+   },
+   "S_id": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 15,
+    "rotation": 13,
+    "opacity": 15,
+    "base_color": 14,
+    "roughness": 14,
+    "incidents": 6
+   },
+   "S_sh": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 13,
+    "opacity": 14,
+    "base_color": 14,
+    "roughness": 12,
+    "incidents": 6
+   },
+   "R_id": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 15,
+    "rotation": 13,
+    "opacity": 15,
+    "base_color": 14,
+    "roughness": 14,
+    "incidents": 6
+   },
+   "R_sh": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 13,
+    "opacity": 13,
+    "base_color": 14,
+    "roughness": 13,
+    "incidents": 6
+   }
+  },
+  "b10": {
+   "U": {
+    "xyz": 10,
+    "normal": 10,
+    "scaling": 10,
+    "rotation": 10,
+    "opacity": 10,
+    "base_color": 10,
+    "roughness": 10,
+    "incidents": 10
+   },
+   "P": {
+    "xyz": 9,
+    "normal": 12,
+    "scaling": 10,
+    "rotation": 9,
+    "opacity": 10,
+    "base_color": 10,
+    "roughness": 11,
+    "incidents": 10
+   },
+   "P_L1": {
+    "xyz": 7,
+    "normal": 14,
+    "scaling": 12,
+    "rotation": 6,
+    "opacity": 12,
+    "base_color": 11,
+    "roughness": 12,
+    "incidents": 10
+   },
+   "S_id": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 14,
+    "opacity": 16,
+    "base_color": 15,
+    "roughness": 15,
+    "incidents": 8
+   },
+   "S_sh": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 14,
+    "opacity": 15,
+    "base_color": 16,
+    "roughness": 13,
+    "incidents": 8
+   },
+   "R_id": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 14,
+    "opacity": 16,
+    "base_color": 15,
+    "roughness": 15,
+    "incidents": 8
+   },
+   "R_sh": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 15,
+    "opacity": 14,
+    "base_color": 15,
+    "roughness": 13,
+    "incidents": 8
+   }
+  },
+  "b12": {
+   "U": {
+    "xyz": 12,
+    "normal": 12,
+    "scaling": 12,
+    "rotation": 12,
+    "opacity": 12,
+    "base_color": 12,
+    "roughness": 12,
+    "incidents": 12
+   },
+   "P": {
+    "xyz": 11,
+    "normal": 14,
+    "scaling": 12,
+    "rotation": 11,
+    "opacity": 12,
+    "base_color": 12,
+    "roughness": 13,
+    "incidents": 12
+   },
+   "P_L1": {
+    "xyz": 10,
+    "normal": 16,
+    "scaling": 14,
+    "rotation": 7,
+    "opacity": 13,
+    "base_color": 14,
+    "roughness": 13,
+    "incidents": 12
+   },
+   "S_id": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 15,
+    "rotation": 13,
+    "opacity": 15,
+    "base_color": 14,
+    "roughness": 14,
+    "incidents": 11
+   },
+   "S_sh": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 13,
+    "opacity": 14,
+    "base_color": 14,
+    "roughness": 12,
+    "incidents": 11
+   },
+   "R_id": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 15,
+    "rotation": 13,
+    "opacity": 15,
+    "base_color": 14,
+    "roughness": 14,
+    "incidents": 11
+   },
+   "R_sh": {
+    "xyz": 16,
+    "normal": 16,
+    "scaling": 16,
+    "rotation": 13,
+    "opacity": 13,
+    "base_color": 14,
+    "roughness": 13,
+    "incidents": 11
+   }
+  }
+ },
+ "sens_id": {
+  "S": {
+   "xyz": 0.0033558476387244465,
+   "normal": 5.241896938674512e-06,
+   "scaling": 9.659048685029698e-06,
+   "rotation": 6.097512228325427e-05,
+   "opacity": 0.00017421246644317234,
+   "base_color": 4.287912042811692e-06,
+   "roughness": 4.69170437084363e-06,
+   "incidents": 1.9538565254036012e-06
+  },
+  "R": {
+   "xyz": 0.0019995812292018878,
+   "normal": 4.030639973682875e-06,
+   "scaling": 6.986555402573404e-06,
+   "rotation": 3.520533875719451e-05,
+   "opacity": 7.188704340602457e-05,
+   "base_color": 2.2948832754768315e-06,
+   "roughness": 3.3791762907414252e-06,
+   "incidents": 2.4629963642216985e-06
+  }
+ },
+ "sens_shared": {
+  "S": {
+   "xyz": 0.0033378911003906636,
+   "normal": 3.5753690241927804e-06,
+   "scaling": 1.3302720898329561e-05,
+   "rotation": 6.839510672701278e-05,
+   "opacity": 3.4234123218965424e-05,
+   "base_color": 5.4542467716457065e-06,
+   "roughness": 1.2484228454730664e-06,
+   "incidents": 6.334149305897874e-07
+  },
+  "R": {
+   "xyz": 0.0023332559227484803,
+   "normal": 2.7239069973972023e-06,
+   "scaling": 1.0349880362678054e-05,
+   "rotation": 5.136235871161109e-05,
+   "opacity": 2.201710903321259e-05,
+   "base_color": 2.941656704288436e-06,
+   "roughness": 9.407096704483181e-07,
+   "incidents": 1.8286473162167247e-06
+  }
+ }
+}

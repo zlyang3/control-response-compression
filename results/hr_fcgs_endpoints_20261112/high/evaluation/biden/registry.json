@@ -1,0 +1,14 @@
+{
+ "subject": "biden",
+ "rate": "high",
+ "lambda_value": 0.0001,
+ "material_bits": 12,
+ "dynamic_bits": 12,
+ "natural_bytes": 67003158,
+ "complete_bytes": 67003158,
+ "reference_natural_bytes": 67385239,
+ "relative_storage_difference": -0.005670099352174107,
+ "packet": "<not distributed>/complete",
+ "runtime": "<not distributed>/runtime",
+ "reused_bitstream": "<not distributed>/0"
+}

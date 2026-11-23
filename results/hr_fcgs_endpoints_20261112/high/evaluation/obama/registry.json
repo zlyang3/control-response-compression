@@ -1,0 +1,14 @@
+{
+ "subject": "obama",
+ "rate": "high",
+ "lambda_value": 0.0001,
+ "material_bits": 12,
+ "dynamic_bits": 12,
+ "natural_bytes": 67122145,
+ "complete_bytes": 67122145,
+ "reference_natural_bytes": 67485745,
+ "relative_storage_difference": -0.005387804491155834,
+ "packet": "<not distributed>/complete",
+ "runtime": "<not distributed>/runtime",
+ "reused_bitstream": "<not distributed>/0"
+}

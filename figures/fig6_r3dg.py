@@ -1,11 +1,15 @@
-"""Fig. 5 draft (R3DG): (a) R_sh vs baseline under merged (H4) and native (H4b) grouping, per tier; (b) R_sh/S_sh per unit under both groupings; (c) re-traced visibility check (H4, b10)."""
+"""Fig. 6 (relightable scenes): (a) R_sh relative to the baseline under one merged and one-per-tensor grouping, per rate; (b) R_sh/S_sh per scene under both groupings; (c) re-traced visibility check.
+
+    python figures/fig6_r3dg.py <collect dir> <out stem>
+"""
 import csv, json, sys
 from collections import defaultdict
 import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
-data, out = sys.argv[1], sys.argv[2]
+coll, out = sys.argv[1], sys.argv[2]
+data = f'{coll}/r3dg.csv'
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 0,
                      'axes.edgecolor': '#52514e', 'xtick.color': '#52514e', 'ytick.color': '#0b0b0b', 'pdf.fonttype': 42})
 INK, INK2, MUTED, GRID, SH = '#0b0b0b', '#52514e', '#8a8984', '#e6e5e1', '#f3f2ee'

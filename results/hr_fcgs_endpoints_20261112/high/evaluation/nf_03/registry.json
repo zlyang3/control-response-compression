@@ -1,0 +1,14 @@
+{
+ "subject": "nf_03",
+ "rate": "high",
+ "lambda_value": 0.0001,
+ "material_bits": 12,
+ "dynamic_bits": 12,
+ "natural_bytes": 80304398,
+ "complete_bytes": 80304398,
+ "reference_natural_bytes": 80775842,
+ "relative_storage_difference": -0.005836447981563575,
+ "packet": "<not distributed>/complete",
+ "runtime": "<not distributed>/runtime",
+ "reused_bitstream": "<not distributed>/0"
+}
