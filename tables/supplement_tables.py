@@ -24,7 +24,7 @@ CTRL = {'HRAvatar': 'relighting', 'GaussianAvatars': 'expression', 'R3DG': 'reli
 for a, tag in [('HRAvatar', 'hr'), ('GaussianAvatars', 'ga'), ('R3DG', 'r3dg')]:
     units = sorted({k[1] for k in v if k[0] == a})
     lines = ['\\begin{table}[htbp]\\centering\\footnotesize',
-             f'\\caption{{Per-unit {CTRL[a]}-response MAE ($\\times10^{{4}}$) on {esc(a) if a != "R3DG" else "R3DG scenes"}. Rows: identity or scene and rate (bits per Gaussian for HRAvatar; uniform depth for the others); ``heur.\'\' is the storage of the default rule, whose first column is the default rule H instead of U. Dashes: parameter-fidelity designs are not evaluated at that storage. Lowest value per row in bold.}}',
+             f'\\caption{{Per-unit {CTRL[a]}-response MAE ($\\times10^{{4}}$) on {esc(a) if a != "R3DG" else "R3DG scenes"}. Rows: identity or scene and rate (bits per Gaussian for HRAvatar; uniform depth for the others); ``heur.\'\' is the default rule\'s bit budget, whose first column is the default rule H instead of U. Dashes: parameter-fidelity designs are not evaluated at that budget. Lowest value per row in bold.}}',
              f'\\label{{tab:units-{tag}}}', '\\setlength{\\tabcolsep}{3.5pt}', '\\begin{tabular}{@{}llrrrrrrr@{}}', '\\toprule',
              'Unit & Rate & ' + ' & '.join('H/U' if c == 'U' else CLAB[c] for c in COLS) + '\\\\', '\\midrule']
     for u in units:

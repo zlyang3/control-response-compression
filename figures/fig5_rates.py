@@ -1,5 +1,5 @@
 """Fig. 5: (a,b) HRAvatar response error against complete storage for GSCodec designs and FC-GS at three storage levels;
-(c) shared designs relative to the codec's default rule at its storage.
+(c) shared designs relative to the codec's default rule at its bit budget.
 
     python figures/fig5_rates.py <collect dir> <out stem>
 """
@@ -86,7 +86,7 @@ cx.set_yticks([])
 for s in ['top', 'right', 'left']: cx.spines[s].set_visible(False)
 cx.set_xlabel('Response error / codec default rule (log)', color=INK2)
 cx.set_title(f'Against the codec{APOS}s default rule', fontsize=7.5, loc='left', color=INK, fontweight='bold', pad=12)
-cx.text(0, 1.03, f'at the default rule{APOS}s storage, shared sensitivities, 95% CI', transform=cx.transAxes, fontsize=6, color=INK2, va='bottom')
+cx.text(0, 1.03, f'at the default rule{APOS}s bit budget, shared sensitivities, 95% CI', transform=cx.transAxes, fontsize=6, color=INK2, va='bottom')
 fig.text(0.545, 0.93, 'c', fontsize=9, fontweight='bold', color=INK)
 fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=300); json.dump(stats, open(out + '_summary.json', 'w'), indent=1)
 for k, x in stats.items(): print(k, x)
