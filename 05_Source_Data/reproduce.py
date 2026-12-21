@@ -155,6 +155,44 @@ def intervention_results(ga, shifts):
         print(f"Fig. 5d   {budget} bits: geometry and opacity recovered {recovery[-1]:.1f}%.")
 
 
+def example_maps():
+    """Compare single-edit map means with the full-frame measurements in Fig. 3c."""
+    errors = {}
+    for rep, asset, control, yaw, start, end, encoder, method, recorded, n, crop, m, outside, full in read("Fig3", "3c Avatar errors"):
+        check(n + m, 512 * 512)
+        value = (n * crop + m * outside) / (n + m)
+        np.testing.assert_allclose([full, recorded], value, rtol=1e-8, atol=1e-14)
+        errors[rep, asset, encoder, method] = value
+    for scene, engine, level, method, view, light, packet, recorded, full, diff in read("Fig3", "3c Scene errors"):
+        np.testing.assert_allclose(full, recorded, rtol=1e-8, atol=1e-14)
+        errors["R3DG", scene, {"gs": "GSCodec-based", "draco": "Draco"}[engine], method] = full
+    for rep, asset in (("HRAvatar", "nf_01"), ("R3DG", "jugs"), ("GaussianAvatars", "obama")):
+        for encoder in ("GSCodec-based", "Draco"):
+            p, r = (errors[rep, asset, encoder, method] for method in ("P", "R"))
+            print(f"Fig. 3c   {rep} {encoder}   full-frame MAE P {p:.6g}, R {r:.6g}, reduction {reduction(r, p):.2f}%")
+
+
+def preset_two():
+    """Supplementary Note 3 uses only the identities that fit at preset 2."""
+    rows = read("Supplementary_Tables", "Note 3 L-GSC preset 2")
+    matched = []
+    for asset, preset, limit, six_bit, status, size, ref, test, gain in rows:
+        if preset != 2 or status != ("Matched" if six_bit <= limit else "Unmatched"):
+            raise ValueError(f"Inconsistent preset or match status for {asset}")
+        if status == "Unmatched":
+            if any(x is not None for x in (size, test, gain)):
+                raise ValueError(f"Unmatched identity {asset} has a paired result")
+            continue
+        if size > limit:
+            raise ValueError(f"ENCORE exceeds the preset 2 limit for {asset}")
+        check(reduction(test, ref), gain)
+        matched.append((ref, test))
+    check([len(rows), len(matched)], [7, 3])
+    ref, test = map(mean, zip(*matched))
+    print(f"Note 3   GaussianAvatars preset 2, {len(matched)}/{len(rows)} matched. "
+          f"Mean animation response MAE   L-GSC {ref:.7f}, ENCORE {test:.7f}.")
+
+
 def main():
     trials = read("Fig1", "1c Trials")
     for attr, symbol, value in read("Fig1", "1c Sensitivity"):
@@ -172,6 +210,7 @@ def main():
         check(v, [recorded[a] for a in sorted(recorded)])
         check(mean(v), estimates[key][0][6])
     print(f"Fig. 3   Recalculated {len(fig3_pairs)} group means from paired MAEs.")
+    example_maps()
 
     files = read("Fig4", "4c Pairs")
     pairs = group(files, lambda r: (r[0], r[2]))
@@ -192,6 +231,7 @@ def main():
     print("Fig. 4a,b   Recalculated both curves for each method from paired files.")
 
     book = "Supplementary_Tables"
+    preset_two()
     paired = group(read(book, "S2 Paired errors"), lambda r: tuple(r[:4]))
     fig5 = {tuple(r[:3]): r[3:6] for r in read("Fig5", "5a Calibration")}
     for row in read(book, "S2 Fidelity"):

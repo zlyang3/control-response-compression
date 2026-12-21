@@ -6,13 +6,13 @@ The [source data guide](../05_Source_Data/README.md) describes the columns, unit
 | --- | --- | --- |
 | Fig. 1 | [Calibration](../05_Source_Data/Source_Data_Fig1.xlsx) | Synthetic example and sensitivity measurements for HRAvatar relighting |
 | Fig. 2 | [File rankings](../05_Source_Data/Source_Data_Fig2.xlsx) | Common images, different pairings and the lighting pair in panel d |
-| Fig. 3 | [Encoder transfer](../05_Source_Data/Source_Data_Fig3.xlsx) | Nominal bit budgets for GSCodec-based encoding and complete file limits for Draco. R3DG includes 6,272 bytes of environment data per file. |
+| Fig. 3 | [Encoder transfer](../05_Source_Data/Source_Data_Fig3.xlsx) | Nominal bit budgets for GSCodec-based encoding and complete file limits for Draco. R3DG includes 6,272 bytes of environment data per file. The two 3c worksheets cover all twelve example maps. |
 | Fig. 4 | [Two controls](../05_Source_Data/Source_Data_Fig4.xlsx) | Relighting and facial animation on the same HRAvatar files |
 | Fig. 5 | [Calibration and bit allocation](../05_Source_Data/Source_Data_Fig5.xlsx) | Relative sensitivities, budget shifts and interventions with extra storage |
 | Table 1 | [Codec comparisons](../05_Source_Data/Source_Data_Table1.xlsx) | First-delivery limits and paired errors for all three controls |
 | Extended Data Fig. 1 | [Rankings across budgets](../05_Source_Data/Source_Data_Extended_Data_Fig1.xlsx) | View-specific and pooled errors |
 | Extended Data Fig. 2 | [Decoder costs](../05_Source_Data/Source_Data_Extended_Data_Fig2.xlsx) | First delivery, shared decoder and cached decoder |
-| Supplementary Tables 1–3 and Note 4 | [Settings and paired errors](../05_Source_Data/Source_Data_Supplementary_Tables.xlsx) | Original and changed lighting, endpoint weights, five shared test identities and colour allocation |
+| Supplementary Tables 1–3 and Notes 3–4 | [Settings and paired errors](../05_Source_Data/Source_Data_Supplementary_Tables.xlsx) | L-GSC preset 2 for the three matched identities, original and changed lighting, endpoint weights, five shared test identities and colour allocation |
 
 For Fig. 5a–c and Supplementary Table 2, [the GaussianAvatars replay](../06_Review_Code/reproduce_ga.py) independently selects bit depths from the [calibration and cost data](../06_Review_Code/examples/gaussianavatars). The [validation notes](../06_Review_Code/VALIDATION.md) explain which outputs use archived render measurements.
 
