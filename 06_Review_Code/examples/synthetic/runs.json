@@ -1,0 +1,182 @@
+{
+  "a": {
+    "base": [
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.1
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.1
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.11
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.11
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.09
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.09
+        }
+      }
+    ],
+    "change": [
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 1
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 1
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 1.1
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 1.1
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.9
+        }
+      },
+      {
+        "realized": 1,
+        "metrics": {
+          "S": 0.5,
+          "R": 0.9
+        }
+      }
+    ]
+  },
+  "b": {
+    "base": [
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 0.2
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 0.2
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 0.22
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 0.22
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 0.18
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 0.18
+        }
+      }
+    ],
+    "change": [
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 2
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 2
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 2.2
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 2.2
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 1.8
+        }
+      },
+      {
+        "realized": 2,
+        "metrics": {
+          "S": 1,
+          "R": 1.8
+        }
+      }
+    ]
+  }
+}

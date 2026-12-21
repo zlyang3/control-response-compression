@@ -1,0 +1,10 @@
+{
+  "bits_per_gaussian": 14,
+  "channels": {"base": 1, "change": 1},
+  "weights": {"base": 0.1, "change": 1.0},
+  "errors": {
+    "6": {"base": 0.5, "change": 0.4},
+    "7": {"base": 0.25, "change": 0.2},
+    "8": {"base": 0.125, "change": 0.1}
+  }
+}

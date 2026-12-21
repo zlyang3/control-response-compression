@@ -1,0 +1,18 @@
+{
+  "byte_cap": 94,
+  "overhead": 10,
+  "fixed": {"position": 16},
+  "weights": {"position": 1.0, "base": 0.1, "change": 1.0},
+  "errors": {
+    "6": {"base": 0.5, "change": 0.4},
+    "7": {"base": 0.25, "change": 0.2},
+    "8": {"base": 0.125, "change": 0.1},
+    "16": {"position": 0.01, "base": 0.001, "change": 0.002}
+  },
+  "prices": {
+    "6": {"position": 40, "base": 18, "change": 19},
+    "7": {"position": 40, "base": 21, "change": 22},
+    "8": {"position": 40, "base": 26, "change": 25},
+    "16": {"position": 40, "base": 53, "change": 56}
+  }
+}
