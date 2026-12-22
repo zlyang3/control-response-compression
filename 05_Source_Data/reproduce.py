@@ -55,6 +55,20 @@ def by_asset(rows, asset_col, gain):
     return [mean(gain(row) for row in groups[asset]) for asset in sorted(groups)]
 
 
+def fig3_avatar_draws():
+    """Replay the nominal-budget bootstrap in the original comparison order."""
+    rng = np.random.default_rng(0)
+    draws = {}
+    for rep, control in (("HRAvatar", "relighting"), ("HRAvatar", "animation"),
+                         ("GaussianAvatars", "animation")):
+        # Four consecutive blocks covered U, P and two auxiliary comparisons.
+        # Only the first two enter Fig. 3. All four advance the same random stream.
+        indices = rng.integers(7, size=(4, 20_000, 7))
+        for ref, block in zip(("U", "P"), indices[:2]):
+            draws[rep, control, "GSCodec-based", ref] = block
+    return draws
+
+
 def pairing_results(book, panel):
     """Average MAEs within a file before taking the L versus E reduction."""
     raw = read(book, panel + " Observations")
@@ -119,8 +133,8 @@ def paired_images():
     pairs = read("Fig2", "2c Pairs")
     count = 0
     for yaw, frame, *x in pairs:
-        l, s = x[3::2], x[4::2]
-        gains = [reduction(v, w) for v, w in zip(l, s)]
+        l, image = x[3::2], x[4::2]
+        gains = [reduction(v, w) for v, w in zip(l, image)]
         check(gains, x[:3])
         records = images[176, identity, yaw]
         check(l, [records["Image", a, frame, None, None], records["Image", b, frame, None, None],
@@ -128,9 +142,9 @@ def paired_images():
         count += int(gains[0] < 0 and gains[1] < 0 and gains[2] > 0)
         if yaw == 10 and frame == 211:
             check(l, full["L"])
-            check(s, full["S2"])
+            check(image, full["I"])
     check([len(pairs), count], [25, 25])
-    print(f"Fig. 2c,d   S2 wins on both images and L wins on the change in {count}/{len(pairs)} pairs.")
+    print(f"Fig. 2c,d   File I wins on both images and file L wins on the change in {count}/{len(pairs)} pairs.")
 
 
 def intervention_results(ga, shifts):
@@ -204,12 +218,20 @@ def main():
 
     fig3_pairs = group(read("Fig3", "3ab Pairs"), lambda r: tuple(r[:4]))
     estimates = group(read("Fig3", "3ab Asset means"), lambda r: tuple(r[:4]))
+    avatar_draws = fig3_avatar_draws()
     for key, rows in fig3_pairs.items():
         v = by_asset(rows, 4, lambda r: reduction(r[8], r[7]))
         recorded = {r[4]: r[5] for r in estimates[key]}
         check(v, [recorded[a] for a in sorted(recorded)])
-        check(mean(v), estimates[key][0][6])
-    print(f"Fig. 3   Recalculated {len(fig3_pairs)} group means from paired MAEs.")
+        rep, _, encoder, _ = key
+        if rep != "R3DG" and encoder == "GSCodec-based":
+            draws = np.asarray(v)[avatar_draws[key]].mean(axis=1)
+        else:
+            seed = 20261209 if rep == "R3DG" else 42
+            draws = np.random.default_rng(seed).choice(v, (20_000, len(v))).mean(axis=1)
+        stats = [mean(v), *np.percentile(draws, [2.5, 97.5])]
+        check([r[6:9] for r in estimates[key]], stats)
+    print(f"Fig. 3   Recalculated {len(fig3_pairs)} group means and 95% bootstrap intervals from paired MAEs.")
     example_maps()
 
     files = read("Fig4", "4c Pairs")
@@ -333,18 +355,25 @@ def main():
     first = group(read("Table1", "Relighting and animation"), lambda r: (r[0], r[2], r[1]))
     views = group(read("Table1", "Viewpoint pairs"), lambda r: (r[0], r[1], "Viewpoint change"))
     rows = read("Table1", "Controls")
+    reported = {tuple(r[:3]): r for r in read("Table1", "Reported estimates")}
+    start = {"Relighting": 5, "Animation": 8, "Viewpoint change": 11}
     for row in rows:
         key = tuple(row[1:4])
         data, col = (views[key], 2) if key in views else (first[key], 3)
         v = by_asset(data, col, lambda r: reduction(r[-2], r[-3]))
-        check([len(v), len(data), mean(v)], [row[4], row[6], row[11]])
+        check([len(v), len(data)], [row[4], row[6]])
+        draws = np.random.default_rng(20261215).choice(v, (50_000, len(v))).mean(axis=1)
+        stats = [mean(v), *np.percentile(draws, [2.5, 97.5])]
+        check(stats, row[11:14])
+        j = start[row[3]]
+        check(stats, reported[tuple(row[:3])][j:j + 3])
     limits = [("Fig. 4", files, 3), ("Table 1", read("Table1", "Relighting and animation"), 5),
              ("Table 1 views", read("Table1", "Viewpoint pairs"), 4),
              ("ED Fig. 2", read("Extended_Data_Fig2", "ED2 Pairs"), 5)]
     for label, records, col in limits:
         if any(r[col+1] > r[col] for r in records):
             raise ValueError(f"{label}: an ENCORE file exceeds its paired limit")
-    print(f"Table 1   Recalculated all {len(rows)} control comparisons.")
+    print(f"Table 1   Recalculated all {len(rows)} control comparisons and their 95% bootstrap intervals.")
     print("Verified file size limits for Fig. 4, Table 1 and Extended Data Fig. 2.")
 
 

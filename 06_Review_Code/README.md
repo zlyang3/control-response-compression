@@ -32,6 +32,8 @@ The replay runs offline and writes no files. It computes the shared sensitivitie
 | Sw | Image error weighted by each image's frequency as a pair endpoint |
 | R | Error in signed changes between the anchor and each other expression |
 
+In this replay, **S** corresponds to the image-guided baseline **I** in the manuscript and source data (Supplementary Table 2a). **Sw** denotes image guidance with matched endpoint weights (Supplementary Table 2b). **R** denotes response guidance in both comparisons.
+
 **How to read the output.** The six rows of sensitivities correspond to the static attribute groups in Fig. 5b. The allocation checks compare all six selected depths with each archived policy. The GSCodec-based solver must meet the exact nominal budget. The Draco solver must match the recorded byte count and stay within the file size limit. The Fig. 5c output gives the median fraction of bits reassigned when switching from S to R.
 
 The final four rows report mean reductions in image and response MAE with 95% confidence intervals. Positive values favour R. The script uses measured errors from the original decoded renders after checking the allocations. It does not re-encode files or render images. See [Validation](VALIDATION.md) for expected results and [Inputs](INPUTS.md) for the data layout.

@@ -12,7 +12,7 @@ Keep the nine workbooks and `reproduce.py` in the same directory. Run the follow
 python -B reproduce.py
 ```
 
-The script reads the supplied Excel files directly. It checks the calibration sensitivities, file rankings, paired gains and selected group estimates against the recorded values. It recomputes Fig. 5d recovery from per-identity errors and checks the bootstrap intervals for Fig. 5a, Supplementary Table 2 and Extended Data Fig. 2. It runs on a CPU and leaves the files unchanged. The [reviewer code](../06_Review_Code/README.md) also reproduces the GaussianAvatars bit allocations for Fig. 5 and Supplementary Table 2 from measured calibration and cost data.
+The script reads the supplied Excel files directly. It checks the calibration sensitivities, file rankings, paired gains and selected group estimates against the recorded values. It recomputes Fig. 5d recovery from per-identity errors and checks the 95% bootstrap intervals for Figs. 3a,b and 5a, Table 1, Supplementary Table 2 and Extended Data Fig. 2. It runs on a CPU and leaves the files unchanged. The [reviewer code](../06_Review_Code/README.md) also reproduces the GaussianAvatars bit allocations for Fig. 5 and Supplementary Table 2 from measured calibration and cost data.
 
 ## Interpretation
 
@@ -24,6 +24,15 @@ For Fig. 2b and Extended Data Fig. 1, average the response MAEs for each file be
 
 Fig. 5a and Supplementary Table 2a share the same paired data and bootstrap draws. For Fig. 5d, average each file's response MAE over the seven identities at a given budget. With I, R and M denoting those means for image guidance, response guidance and the intervention, the fraction recovered in percent is 100 × (I − M) / (I − R).
 
+## Reproducing confidence intervals in Fig. 3 and Table 1
+
+For each comparison, average paired percentage reductions over budgets within each asset and sort the asset means by identity or scene name. Resample whole assets with replacement, keeping the original number of assets in each draw. The limits are the 2.5th and 97.5th percentiles of the bootstrap means. The script uses NumPy's `default_rng` with the following settings.
+
+- **Fig. 3a, avatars.** Use one random stream seeded with 0 for HRAvatar relighting, HRAvatar animation and GaussianAvatars animation, in that order. Each control uses four consecutive blocks of 20,000 draws over seven identities. The first two blocks correspond to uniform precision (U) and parameter guidance (P). The other two belong to auxiliary comparisons. The script advances past these blocks to reproduce the original draw sequence without using any auxiliary measurements.
+- **Fig. 3b, avatars.** Restart with seed 42 for each comparison and use 20,000 draws.
+- **Fig. 3a,b, R3DG.** Restart with seed 20261209 for each comparison and use 20,000 draws.
+- **Table 1.** Restart with seed 20261215 for each comparison and use 50,000 draws. The script checks both Controls and Reported estimates.
+
 ## Workbook contents
 
 ### [Source_Data_Fig1.xlsx](Source_Data_Fig1.xlsx)
@@ -34,9 +43,11 @@ Fig. 5a and Supplementary Table 2a share the same paired data and bootstrap draw
 
 ### [Source_Data_Fig2.xlsx](Source_Data_Fig2.xlsx)
 
+In **2b Rankings** and **ED1 Rankings**, each entry in **L bit depths** and **E bit depths** lists bits per channel in this order: position (xyz), rotation, scale, opacity, albedo, roughness and reflectance. The corresponding channel counts are 3, 4, 3, 1, 3, 1 and 1. Multiply each depth by its channel count and sum to recover the static bits per Gaussian.
+
 - **2b Rankings** (7 rows). L denotes relighting guidance and E denotes expression guidance. Positive reductions favour L. The middle budget uses 176 static bits per Gaussian. A reversal means L wins relighting and E wins animation.
 - **2b Viewpoints** (35 rows). Yaw in degrees. L denotes relighting guidance and E expression guidance. The last column converts the animation gain to the plotted L versus E direction. Compute gains from the mean MAEs at each yaw. For the overall ranking, average MAEs across views before computing gains.
-- **2c Pairs** (25 rows). Identity 5 at 176 static bits per Gaussian. Light A is quadrangle_cloudy and light B is story_studio_01. Each reduction is 100 times (1 minus L MAE divided by S2 MAE). L uses relighting guidance and S2 uses image guidance. The pair at +10 degrees and frame 211 is enlarged in Fig. 2d.
+- **2c Pairs** (25 rows). Identity 5 at 176 static bits per Gaussian. Light A is quadrangle_cloudy and light B is story_studio_01. Each reduction is 100 times (1 minus the MAE of file L divided by that of file I). File L uses relighting guidance and file I uses image guidance. The pair at +10 degrees and frame 211 is enlarged in Fig. 2d.
 - **2d Regions** (4 rows). Pixel coordinates describe the full image or the enlarged detail. All errors are unscaled MAEs.
 - **2b Observations** (1225 rows). Unscaled full-image MAEs for the relighting-guided file (L) and expression-guided file (E). Each identity, budget and view has 10 single images, 5 relighting pairs and 20 animation pairs. The second endpoint is blank for single images. Pair errors measure signed RGB changes before taking absolute values. Rows can share images and are not independent replicates.
 
@@ -73,7 +84,7 @@ Fig. 5a and Supplementary Table 2a share the same paired data and bootstrap draw
 
 ### [Source_Data_Extended_Data_Fig1.xlsx](Source_Data_Extended_Data_Fig1.xlsx)
 
-- **ED1 Rankings** (28 rows). L denotes relighting guidance and E denotes expression guidance. Positive reductions favour L. The 152-bit budget was exploratory.
+- **ED1 Rankings** (28 rows). L denotes relighting guidance and E denotes expression guidance. Positive reductions favour L. The 152-bit budget was exploratory. The two bit-depth columns follow the attribute order given for 2b Rankings above.
 - **ED1 Viewpoints** (140 rows). Yaw in degrees. L denotes relighting guidance and E expression guidance. The last column converts the animation gain to the plotted L versus E direction. Compute gains from the mean MAEs at each yaw. For the overall ranking, average MAEs across views before computing gains.
 - **ED1 Observations** (4900 rows). Unscaled full-image MAEs for the relighting-guided file (L) and expression-guided file (E). Each identity, budget and view has 10 single images, 5 relighting pairs and 20 animation pairs. The second endpoint is blank for single images. Pair errors measure signed RGB changes before taking absolute values. Rows can share images and are not independent replicates.
 
