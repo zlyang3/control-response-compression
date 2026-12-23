@@ -6,7 +6,7 @@ Run the GaussianAvatars experiment on a CPU to recover the bit depths selected f
 
 ## System requirements and installation
 
-We tested the 21 December 2026 review version on Windows 11 (build 26300, x64) with Python 3.11.5 and NumPy 1.26.4. NumPy is the only dependency outside the Python standard library. Both examples run on a standard CPU without a GPU or other specialised hardware. The [MIT License](LICENSE) covers the ENCORE review code.
+We tested the review code on Windows 11 (build 26300, x64) with Python 3.11.5 and NumPy 1.26.4. NumPy is the only dependency outside the Python standard library. Both examples run on a standard CPU without a GPU or other specialised hardware. The [MIT License](LICENSE) covers the ENCORE review code.
 
 Run the commands below from `06_Review_Code` in a Python 3.11 environment. If NumPy 1.26.4 is already installed, skip installation.
 
@@ -45,6 +45,9 @@ The final four rows report mean reductions in image and response MAE with 95% co
 | Fig. 5a and Supplementary Table 2a,b | `reproduce_ga.py` compares R with S and Sw | Supplementary Tables workbook, `S2 Paired errors` and `S2 Fidelity` |
 | Fig. 5b | `encore/sensitivity.py` averages normalised perturbation errors across calibration identities | Fig. 5 workbook, `5bc Attributes` |
 | Fig. 5c | `encore/allocation.py` selects nominal depths and `reproduce_ga.py` sums positive shifts | Fig. 5 workbook, `5c Reassignment` and `5c Medians` |
+| Supplementary Algorithm 1, lines 1–10 | [review.py](review.py) calls [sensitivity.py](encore/sensitivity.py) to pool sensitivities from measured trials | [Calibration inputs](INPUTS.md#1-calibration) |
+| Supplementary Algorithm 1, lines 11–17 | [allocation.py](encore/allocation.py) selects depths at an exact bit budget. [delivery.py](encore/delivery.py) selects depths under a byte limit. | [Encoder errors and storage costs](INPUTS.md#2-allocation) |
+| Supplementary Algorithm 1, lines 18–20 | An external encoder writes the file. With variable headers, `delivery.select` can call `measure` to check the complete file size and reselect depths. | [External software](INPUTS.md#4-what-requires-external-software) |
 | Methods, equations (1)–(4) | `encore/metrics.py`, `domains.py`, `sensitivity.py`, `allocation.py` and `delivery.py` | [Input conventions](INPUTS.md) |
 
 The replay covers GaussianAvatars animation. To recalculate results across the three representations, keep the [Source Data](../05_Source_Data/README.md) directory next to this one and run `python -B ../05_Source_Data/reproduce.py`. It reads the nine supplied workbooks, including the measurements for Fig. 5d and the shared identities in Supplementary Note 4. It took about 2 seconds on the test desktop.

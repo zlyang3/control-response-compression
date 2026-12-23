@@ -8,7 +8,7 @@ ENCORE allocates bits to preserve how a 3D Gaussian model responds when someone 
 
 ## Reproduce the current manuscript
 
-The 21 December 2026 review version includes two complementary CPU workflows. The [figure and table guide](docs/paper_map.md) links individual results to the relevant data and scripts.
+The review package includes two complementary CPU workflows. The [manuscript guide](docs/paper_map.md) links figures and tables to their data and scripts. For a walkthrough of calibration and bit allocation, see [Supplementary Algorithm 1](docs/paper_map.md#supplementary-algorithm-1).
 
 | Goal | Start here |
 | --- | --- |

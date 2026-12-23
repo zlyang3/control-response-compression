@@ -16,6 +16,18 @@ The [source data guide](../05_Source_Data/README.md) describes the columns, unit
 
 For Fig. 5a–c and Supplementary Table 2, [the GaussianAvatars replay](../06_Review_Code/reproduce_ga.py) independently selects bit depths from the [calibration and cost data](../06_Review_Code/examples/gaussianavatars). The [validation notes](../06_Review_Code/VALIDATION.md) explain which outputs use archived render measurements.
 
+## Supplementary Algorithm 1
+
+The algorithm on page S3 separates calibration from bit allocation. When switching encoders, keep the sensitivities from line 10 and supply the new encoder's errors and storage costs in line 12.
+
+| Lines | Operation | Implementation |
+| --- | --- | --- |
+| 1–10 | Calibrate response sensitivities | [domains.py](../06_Review_Code/encore/domains.py) defines the attribute coordinates. [metrics.py](../06_Review_Code/encore/metrics.py) compares signed changes between paired renders. [sensitivity.py](../06_Review_Code/encore/sensitivity.py) normalises errors by the realised perturbation norms and pools sensitivities across assets. For joint static and deformation allocation, `joint_shared` applies the normalisation in line 8. |
+| 11–17 | Select bit depths | [allocation.py](../06_Review_Code/encore/allocation.py) uses an exact bit budget per Gaussian. [delivery.py](../06_Review_Code/encore/delivery.py) keeps the best allocations under measured byte limits. Both solvers retain the selected depths with each state, so line 17 requires no separate traceback pass. |
+| 18–20 | Encode the asset and check the file size | The [external encoder](../06_Review_Code/INPUTS.md#4-what-requires-external-software) writes the file. For variable headers, pass a callback that measures the complete file to `delivery.select(states, cap, measure=...)`. If the file exceeds the cap, the solver tightens the limit and selects again. |
+
+The [GaussianAvatars replay](../06_Review_Code/reproduce_ga.py) uses recorded perturbation trials and encoder measurements to recompute sensitivities and bit depths. It evaluates the allocations using archived render errors. See the [review guide](../06_Review_Code/README.md#connections-to-the-paper) for the input files and expected comparisons.
+
 ## Earlier experiment map
 
 The following table refers to the [archived experiment guide](../README_experiments.md) and its earlier figure numbering.
